@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { MapContainer, TileLayer, CircleMarker } from "react-leaflet";
+import { CircleMarker, Tooltip } from "react-leaflet";
+import InonaraLeafletMap from "../components/InonaraLeafletMap";
 import { ArrowLeft } from "lucide-react";
 import { fetchDiaspora, fetchDiasporaOne } from "../lib/api";
 import { useTranslated } from "../lib/useTranslated";
@@ -198,11 +199,9 @@ export const DiasporaDetail = () => {
         <div className="grid lg:grid-cols-3 gap-10">
           {coords && (
             <div className="lg:col-span-2 aspect-[16/9]">
-              <MapContainer center={coords} zoom={4} className="w-full h-full" style={{ background: "#0A0908" }}>
-                <TileLayer url="https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png" attribution='&copy; OSM &copy; CARTO' subdomains="abcd" />
-                <TileLayer url="https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png" subdomains="abcd" opacity={0.6} />
-                <CircleMarker center={coords} radius={10} pathOptions={{ color: "#D4AF37", fillColor: "#D4AF37", fillOpacity: 0.85, weight: 2 }} />
-              </MapContainer>
+              <InonaraLeafletMap bounds={[[Math.max(-80,coords[0]-8),Math.max(-180,coords[1]-10)],[Math.min(80,coords[0]+8),Math.min(180,coords[1]+10)]]} minZoom={2} maxZoom={12} scrollWheelZoom={false} ariaLabel={name} className="w-full h-full min-h-[280px]">
+                <CircleMarker center={coords} radius={8} pathOptions={{ color: "#77551E", fillColor: "#D4AF37", fillOpacity: 0.9, weight: 2 }}><Tooltip>{name}</Tooltip></CircleMarker>
+              </InonaraLeafletMap>
             </div>
           )}
           <div className="space-y-6">

@@ -1,7 +1,22 @@
-import { useEffect, useState } from "react";
-import { CircleMarker, MapContainer, TileLayer, Tooltip, useMap, useMapEvents } from "react-leaflet";
+import { useEffect, useMemo, useState } from "react";
+import { CircleMarker, GeoJSON, MapContainer, Pane, TileLayer, Tooltip, useMap, useMapEvents } from "react-leaflet";
 
-const CARTO_LIGHT = "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png";
+import { feature } from "topojson-client";
+import { geoBounds } from "d3-geo";
+import worldTopo from "../data/world-countries-50m.json";
+
+// Use the standard OSM map for ordinary interactive, on-demand viewing.
+// A production tile provider can be configured without changing the map component.
+const TILE_URL = process.env.REACT_APP_MAP_TILE_URL || "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+const TILE_ATTRIBUTION = process.env.REACT_APP_MAP_TILE_ATTRIBUTION || '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+let backgroundFeatures;
+function baseGeography(bounds) {
+  backgroundFeatures ||= feature(worldTopo, worldTopo.objects.countries).features.map(item => ({item, extent:geoBounds(item)}));
+  if (!bounds) return {type:"FeatureCollection", features: []};
+  const [[south,west],[north,east]] = bounds;
+  const margin = 12;
+  return {type:"FeatureCollection",features:backgroundFeatures.filter(({extent:[[w,s],[e,n]]}) => n >= south-margin && s <= north+margin && ((e < w) || (e >= west-margin && w <= east+margin))).map(({item})=>item)};
+}
 
 function FitBounds({ bounds }) {
   const map = useMap();
@@ -43,6 +58,7 @@ export default function InonaraLeafletMap({
   scrollWheelZoom = true,
   ariaLabel,
 }) {
+  const base = useMemo(() => baseGeography(bounds), [bounds]);
   return (
     <div className="inonara-atlas-map overflow-hidden rounded-xl border border-[#b8cad8] bg-[#eef5f8]" aria-label={ariaLabel}>
       <MapContainer
@@ -53,10 +69,10 @@ export default function InonaraLeafletMap({
         className={className}
       >
         <FitBounds bounds={bounds} />
-        <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
-          url={CARTO_LIGHT}
-        />
+        <Pane name="native-geography" style={{ zIndex: 190 }}>
+          <GeoJSON data={base} interactive={false} style={{color:"#a1aba4",weight:1,fillColor:"#e6e5d7",fillOpacity:1}} attribution="Natural Earth" />
+        </Pane>
+        <TileLayer attribution={TILE_ATTRIBUTION} url={TILE_URL} keepBuffer={1} noWrap />
         {children}
       </MapContainer>
     </div>
