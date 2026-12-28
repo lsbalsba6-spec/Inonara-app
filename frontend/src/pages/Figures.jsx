@@ -1,3 +1,4 @@
+import EditorialDossier from "../components/EditorialDossier";
 import { useEffect, useState, useMemo } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
@@ -181,6 +182,7 @@ export const FigureDetail = () => {
         </div>
       </div>
       <div className="max-w-3xl mx-auto px-6 py-16 space-y-14">
+        <EditorialDossier dossierId={id}/>
         {searchableText(f.name).includes("rosa parks") && <Link to="/story/rosa-parks-montgomery-detroit" className="museum-card block p-6 text-gold hover:border-gold/50"><p className="overline">{lang==="fr"?"Parcours cartographique":"Map-based story"}</p><p className="font-serif text-2xl text-bone mt-2">{lang==="fr"?"De Montgomery à Detroit":"From Montgomery to Detroit"} →</p></Link>}
         {story && (
           <section>
@@ -224,3 +226,4 @@ export const FigureDetail = () => {
     </div>
   );
 };
+

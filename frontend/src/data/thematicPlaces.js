@@ -1,0 +1,15 @@
+// Reference points, not statements of exclusive ethnic territory or exact itineraries.
+// Geographic coordinates are approximate place centres; current borders are context.
+const p=(id,name,lat,lon,kind,href,year)=>({id,name,lat,lon,kind,href,year});
+export const COUNTRY_PLACES={
+ GA:[p("ogooue","Ogooué · Lambaréné",-0.70,10.24,"river"),p("estuaire","Estuaire du Gabon",0.30,9.43,"coast"),p("mayumba","Mayumba",-3.43,10.66,"city"),p("makokou","Makokou",0.57,12.86,"city"),p("mouila","Mouila",-1.87,11.06,"city"),p("tchibanga","Tchibanga",-2.85,11.03,"city")],
+ US:[p("washington","Washington, D.C.",38.90,-77.04,"capital"),p("montgomery","Montgomery",32.38,-86.30,"heritage","/story/rosa-parks-montgomery-detroit"),p("detroit","Detroit",42.33,-83.05,"city","/story/rosa-parks-montgomery-detroit"),p("chicago","Chicago",41.88,-87.63,"city"),p("new-york","New York",40.71,-74.00,"city"),p("charleston","Charleston",32.78,-79.93,"heritage"),p("new-orleans","New Orleans",29.95,-90.07,"heritage","/story/how-jazz-was-born"),p("atlanta","Atlanta",33.75,-84.39,"city"),p("los-angeles","Los Angeles",34.05,-118.24,"city"),p("mississippi","Mississippi · New Orleans",29.95,-90.07,"river"),p("honolulu","Honolulu",21.31,-157.86,"city"),p("anchorage","Anchorage",61.22,-149.90,"city")]
+};
+export const FANG_POINTS=[p("oyem","Oyem, Gabon",1.60,11.58,"community","/country/gabon"),p("bitam","Bitam, Gabon",2.08,11.50,"community"),p("ebebiyin","Ebebiyín, Guinée équatoriale",2.15,11.33,"community","/countries"),p("e bol owa","Ebolowa, Cameroun",2.91,11.15,"community","/countries"),p("mongomo","Mongomo, Guinée équatoriale",1.63,11.31,"community")];
+export const MALI_POINTS=[p("timbuktu","Tombouctou",16.77,-3.01,"heritage",null,1300),p("gao","Gao",16.27,-0.05,"exchange",null,1300),p("djenne","Djenné",13.91,-4.55,"exchange",null,1300),p("cairo","Le Caire",30.04,31.24,"exchange",null,1324),p("mecca","La Mecque",21.42,39.83,"exchange",null,1324)];
+export const STORY_POINTS={
+ "mansa-musa-hajj":[p("manden","Manden · région historique (point indicatif)",12.0,-9.6,"story","/civilization/mali"),p("cairo","Le Caire",30.04,31.24,"story"),p("mecca","La Mecque",21.42,39.83,"story"),p("timbuktu","Tombouctou · héritage savant",16.77,-3.01,"story")],
+ "great-migration-us-story":[p("mississippi","Mississippi · Jackson",32.30,-90.18,"story","/country/united-states"),p("chicago","Chicago",41.88,-87.63,"story"),p("harlem","Harlem",40.81,-73.95,"story"),p("detroit","Detroit",42.33,-83.05,"story","/story/rosa-parks-montgomery-detroit")],
+ "how-jazz-was-born":[p("senegal","Afrique de l'Ouest · exemple, Dakar",14.69,-17.44,"story"),p("congo-square","Congo Square, New Orleans",29.96,-90.07,"story"),p("new-orleans","New Orleans",29.95,-90.07,"story"),p("chicago","Chicago · diffusion",41.88,-87.63,"story")],
+ "out-of-africa":[p("jebel-irhoud","Jebel Irhoud · Maroc",31.86,-8.87,"story"),p("arabia","Péninsule Arabique · repère régional",23.5,46,"story"),p("levant","Levant · repère régional",32,35,"story"),p("africa","Afrique · repère continental",0,20,"story")]
+};

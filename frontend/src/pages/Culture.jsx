@@ -1,3 +1,5 @@
+import EditorialDossier from "../components/EditorialDossier";
+import { Link } from "react-router-dom";
 import { useEffect, useState, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { fetchCulture } from "../lib/api";
@@ -44,6 +46,7 @@ const Culture = () => {
       <h1 className="font-serif text-5xl md:text-6xl text-bone mt-3 tracking-tight" data-testid="culture-title">{t("page.culture.title")}</h1>
       <p className="text-bone/70 max-w-2xl mt-6 font-light">{t("page.culture.lead")}</p>
 
+      {searchParams.get("topic")==="soul-food"?<EditorialDossier dossierId="soul-food"/>:<Link to="/culture?topic=soul-food" className="museum-card block mt-8 p-5"><p className="overline">Dossier</p><p className="font-serif text-2xl text-gold mt-2">Soul food — {lang==="fr"?"la cuisine comme mémoire":"food as memory"} →</p></Link>}
       <section className="mt-10 grid gap-4 md:grid-cols-3">
         <div className="rounded-xl border border-gold/20 bg-gold/[0.05] p-5">
           <p className="overline text-gold">{t("culture.corpus.label")}</p>
@@ -112,3 +115,4 @@ const Culture = () => {
 };
 
 export default Culture;
+

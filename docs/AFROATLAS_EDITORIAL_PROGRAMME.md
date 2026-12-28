@@ -1,0 +1,39 @@
+# AfroAtlas — programme éditorial et cartographique
+
+## Contrat éditorial
+Le monde de l'Afrique et de ses diasporas, dans INONARA, conserve la charte visuelle et les routes publiques existantes. Il ne faut pas multiplier des prototypes concurrents.
+
+Chaque entrée doit suivre le modèle d'un dossier documentaire, avec :
+- identifiant stable, noms et alias, catégorie, rattachements géographiques, chronologie et dates incertaines ;
+- introduction substantielle puis chapitres différenciés : contexte antérieur, histoire longue, transformations, culture, mémoires et enjeux contemporains pertinents ;
+- sources identifiables au niveau du chapitre, bibliographie, distinction entre faits établis, hypothèses et débats ;
+- archives, photographies ou objets avec légende, provenance et licence vérifiée ; schémas interprétatifs explicitement signalés ;
+- renvois vers les dossiers détaillés des figures, lieux, peuples, pays, pratiques, civilisations et récits, sans dupliquer tous les développements ;
+- validation éditoriale, accessibilité clavier, test mobile, FR/EN ; traduction signalée lorsqu'elle manque.
+
+## Cartographie
+| Module | Données attendues | Règle |
+|---|---|---|
+| Atlas | Époques géologiques, paléogéographie, préhistoire, monde historique et contemporain | Les déplacements de contours actuels sont un schéma, pas un modèle paléogéographique scientifique. Prévoir ultérieurement des données tectoniques vérifiées, sous licence. |
+| Pays | Frontières modernes, régions, villes, eaux, reliefs, littoraux, patrimoine | Carte de territoire centrée sur le pays. Fond OSM ; couches de points documentés ; ne pas inventer une géométrie manquante. |
+| Peuples | Implantations, villages, réseaux et déplacements transfrontaliers | Les points n'impliquent ni propriété ni homogénéité ethnique des territoires. Représenter les incertitudes. |
+| Diasporas | Origines, trajets documentés, lieux d'installation | Séparer migration forcée, volontaire, mixte ; noter origine/embarquement/installation. |
+| Civilisations | Périodes, centres historiques, zones d'influence, échanges | Pas de frontière historique sans polygone et source ; dates de repères ne valent pas dates de souveraineté. |
+| Récits | Étapes et lieux associés aux chapitres | Carte narrative, synchronisation lecture ; ne pas inventer un trajet exact. |
+
+Zoom progressif : couches de labels du fond cartographique, seuils des marqueurs et infobulles. Les couches thématiques sont distinctes du fond. Les routes et dates non documentées restent à compléter. Les sources de tuiles doivent être surveillées ; passer à un fournisseur de production approprié si le trafic croît.
+
+## État de cette livraison
+- Répertoire géographique mondial : 249 codes ISO présents dans les données locales ; deux ensembles, Afrique et monde/diasporas, tri alphabétique, recherche. Un index ne vaut pas dossier historique. Certains petits territoires n'ont pas de polygone dans Natural Earth 50m.
+- Dossiers approfondis FR : Gabon, États-Unis, Fang, diaspora afro-américaine, Mali médiéval, Rosa Parks, soul food, origines humaines. Des visuels d'archives/licences ont été ajoutés aux dossiers Gabon, Mali et Rosa Parks ; les autres nécessitent des illustrations supplémentaires. Traductions éditoriales complètes à faire.
+- Carte narrative synchronisée pour les récits localement renseignés ; autres récits et trajets historiques encore à documenter.
+- Comparaison : repères chronologiques des fiches et essai Mali–Songhaï ; les autres paires nécessitent des analyses éditoriales originales.
+- Aucun corpus exhaustif ne peut être considéré comme achevé : les dossiers et données préexistants sont conservés.
+
+## Ordre de mise en œuvre
+1. Achever dossiers Afrique, pays par pays et peuples associés, région par région ; approfondir en parallèle les références majeures des diasporas.
+2. Diasporas historiques et contemporaines par pays, en distinguant les statuts historiques et auto-identifications, puis communautés et itinéraires d'origine.
+3. Civilisations, figures, lieux, cultures et récits, reliés au corpus déjà écrit ; vérification indépendante des chronologies et cartes.
+4. Illustrations ouvertes, traductions et contrôle éditorial systématique ; index des sources et couverture réelle.
+
+Pour chaque fiche : état de recherche (à documenter / géographie seule / éditorial partiel / vérifié), chapitres, visuels, cartes et relations. Ne jamais afficher une fiche comme complète si un élément manque.

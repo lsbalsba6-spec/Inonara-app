@@ -35,9 +35,12 @@ const COLORS = {
  *
  * Fully responsive to the actual container size via ResizeObserver.
  */
-const WorldMap = ({ onProjectionReady, onGeoProjectionReady, onZoomChange, highlightAfrica = true, geoFusion = null, children }) => {
+const PALETTE={"Africa":"#d4ab59","Europe":"#75a5b1","Asia":"#8eaa76","North America":"#b58eac","South America":"#55a994","Oceania":"#d49272","Antarctica":"#d6e6e9"};
+const WorldMap = ({ variant, modernBorders=true, onProjectionReady, onGeoProjectionReady, onZoomChange, highlightAfrica = true, geoFusion = null, children }) => {
   const containerRef = useRef(null);
   const svgRef = useRef(null);
+  const zoomRef=useRef(null);
+  const colorful=variant==="atlas";
   const [size, setSize] = useState({ width: 1000, height: 560 });
   const [transform, setTransform] = useState(zoomIdentity);
 
@@ -82,6 +85,7 @@ const WorldMap = ({ onProjectionReady, onGeoProjectionReady, onZoomChange, highl
     return groups;
   }, [countries]);
 
+  const countryPaths=useMemo(()=>new Map(countries.map(c=>[c,pathGen(c)])),[countries,pathGen]);
   const groupCentroids = useMemo(() => {
     const out = {};
     for (const [group, feats] of Object.entries(groupedCountries)) {
@@ -102,6 +106,7 @@ const WorldMap = ({ onProjectionReady, onGeoProjectionReady, onZoomChange, highl
     const zoomBehavior = d3zoom()
       .scaleExtent([1, 8])
       .on("zoom", (event) => setTransform(event.transform));
+    zoomRef.current=zoomBehavior;
     svg.call(zoomBehavior);
     return () => svg.on(".zoom", null);
   }, []);
@@ -178,14 +183,14 @@ const WorldMap = ({ onProjectionReady, onGeoProjectionReady, onZoomChange, highl
   );
 
   return (
-    <div ref={containerRef} className="w-full h-full" data-testid="world-map-container">
+    <div ref={containerRef} className="w-full h-full relative" data-testid="world-map-container">
       <svg
         ref={svgRef}
         viewBox={`0 0 ${width} ${height}`}
         width="100%"
         height="100%"
         preserveAspectRatio="xMidYMid meet"
-        style={{ background: COLORS.ocean, touchAction: "none", display: "block" }}
+        style={{ background: colorful?"#163d50":COLORS.ocean, touchAction: "none", display: "block" }}
         data-testid="world-map-svg"
       >
         <g transform={transform.toString()}>
@@ -196,11 +201,11 @@ const WorldMap = ({ onProjectionReady, onGeoProjectionReady, onZoomChange, highl
               return (
                 <path
                   key={c.id || name}
-                  d={pathGen(c)}
-                  fill={isAfrica ? COLORS.landAfrica : COLORS.landDefault}
+                  d={countryPaths.get(c)}
+                  fill={colorful?(PALETTE[countryContinentMap[name]]||"#9da998"):(isAfrica ? COLORS.landAfrica : COLORS.landDefault)}
                   stroke={isAfrica ? COLORS.landAfricaBorder : COLORS.landDefaultBorder}
                   strokeWidth={isAfrica ? 0.9 : 0.5}
-                  strokeOpacity={isAfrica ? 0.8 : 0.5}
+                  strokeOpacity={modernBorders?(isAfrica ? 0.8 : 0.5):0.10}
                 />
               );
             })}
@@ -213,15 +218,15 @@ const WorldMap = ({ onProjectionReady, onGeoProjectionReady, onZoomChange, highl
               // borders, per explicit user feedback ("la Pangée n'était pas
               // délimitée, c'était une seule terre"). Borders fade back in
               // progressively as geoFusion decreases toward 0 (modern day).
-              const borderOpacity = Math.max(0, (0.9 - geoFusion) / 0.9) * 0.75;
+              const borderOpacity = colorful?0:Math.max(0, (0.9 - geoFusion) / 0.9) * 0.75;
               const borderWidth = borderOpacity > 0 ? 0.8 : 0;
               return Object.entries(groupedCountries).map(([group, feats]) => (
                 <g key={group} transform={geoGroupTransformStr(group)}>
                   {feats.map((c) => (
                     <path
                       key={c.id || c.properties?.name}
-                      d={pathGen(c)}
-                      fill={COLORS.geological}
+                      d={countryPaths.get(c)}
+                      fill={colorful?"#b9b879":COLORS.geological}
                       stroke={COLORS.geologicalBorder}
                       strokeWidth={borderWidth}
                       strokeOpacity={borderOpacity}
@@ -234,9 +239,13 @@ const WorldMap = ({ onProjectionReady, onGeoProjectionReady, onZoomChange, highl
           {children}
         </g>
       </svg>
+      {colorful&&<div className="absolute right-4 bottom-20 z-[450] flex flex-col gap-1">
+        {[["+",1.5],["−",1/1.5],["↺",0]].map(([label,factor])=><button key={label} aria-label={factor===0?"Reset map / Réinitialiser":factor>1?"Zoom in / Agrandir":"Zoom out / Réduire"} className="bg-[#163d50] border border-white/40 text-white w-10 h-10 rounded shadow" onClick={()=>{if(!zoomRef.current)return;const svg=select(svgRef.current);factor===0?svg.call(zoomRef.current.transform,zoomIdentity):svg.call(zoomRef.current.scaleBy,factor);}}>{label}</button>)}
+      </div>}
     </div>
   );
 };
 
 export default WorldMap;
 export { COLORS as WORLD_MAP_COLORS };
+

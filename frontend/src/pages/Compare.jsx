@@ -84,12 +84,16 @@ const ReadingNote = ({ left, right, t, lang }) => {
   const displayLeft = leftName || localizedValue(left.name, lang);
   const displayRight = rightName || localizedValue(right.name, lang);
 
+  const starts=[left.era_start,right.era_start],ends=[left.era_end,right.era_end];const dates=[...starts,...ends].every(Number.isFinite);const min=dates?Math.min(...starts):0,max=dates?Math.max(...ends):1;
+  const overlap=dates?Math.max(0,Math.min(...ends)-Math.max(...starts)):0;
   return (
     <section className="mt-8 rounded-2xl border border-gold/15 bg-gold/[0.03] p-5">
       <p className="overline text-gold">{t("compare.reading.label")}</p>
       <p className="mt-2 text-sm leading-6 text-bone/65">
         {t("compare.reading.copy").replace("{left}", displayLeft).replace("{right}", displayRight)}
       </p>
+      {dates&&<div className="mt-5 space-y-3"><p className="text-xs text-bone/60">{lang==="fr"?"Repères chronologiques des fiches ; coexistence possible, non preuve de contact.":"Dossier date ranges; overlap is not proof of contact."}</p>{[left,right].map((c,i)=><div key={i}><p className="text-sm text-bone mb-1">{i?displayRight:displayLeft} · {c.era_start} — {c.era_end}</p><div className="h-4 bg-bone/10 rounded relative"><div className="absolute h-full rounded" style={{left:((c.era_start-min)/(max-min||1)*100)+"%",width:(Math.max(1,c.era_end-c.era_start)/(max-min||1)*100)+"%",background:i?"#70a99f":"#d4ab59"}}/></div></div>)}<p className="text-sm text-gold">{lang==="fr"?"Chevauchement des périodes indiquées : ":"Overlap of stated periods: "}{overlap} {lang==="fr"?"ans":"years"}</p></div>}
+      {["mali","songhai"].every(id=>[left.id,right.id].includes(id))&&<div lang="fr" className="mt-7 space-y-4 text-bone/80 leading-relaxed"><h3 className="font-serif text-2xl text-gold">Mali et Songhaï : continuité et transformations</h3><p>Le Mali et le Songhaï se développent dans des configurations politiques différentes, autour de réseaux marchands sahéliens en partie communs. Les ressources et les villes du commerce transsaharien constituent une continuité ; la succession des dominations et les formes de contrôle politique varient. Il faut distinguer le rôle des souverains, les activités des marchands, les institutions savantes et les populations locales.</p><p>La représentation du Mali à travers Mansa Musa et l’or ne doit pas servir de classement de richesse entre empires. Les documents ne décrivent pas toujours les mêmes unités et les mêmes périodes. Une comparaison rigoureuse examine aussi les conditions de production des sources.</p><Link className="text-gold underline" to="/civilization/mali">Dossier Mali →</Link> · <Link className="text-gold underline" to="/civilization/songhai">Dossier Songhaï →</Link><p className="text-xs"><a className="underline" href="https://www.metmuseum.org/essays/the-trans-saharan-gold-trade-7th-14th-century" target="_blank" rel="noreferrer">Metropolitan Museum — recherches sur les échanges transsahariens</a></p></div>}
     </section>
   );
 };
@@ -140,3 +144,4 @@ const Compare = () => {
 };
 
 export default Compare;
+

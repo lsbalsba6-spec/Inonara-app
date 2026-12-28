@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useMemo, useState } from "react";
 import { CircleMarker, GeoJSON, Popup, Tooltip, useMap, useMapEvents } from "react-leaflet";
 import { geoBounds } from "d3-geo";
@@ -51,7 +52,8 @@ export function getCountryMapMeta(iso2) {
   if (!outline) return null;
   const [[west, south], [east, north]] = geoBounds(outline);
   // Do not display a misleading cropped territory across the date line.
-  if (![west, south, east, north].every(Number.isFinite) || east <= west || east - west > 180) return null;
+  if (![west, south, east, north].every(Number.isFinite)) return null;
+  if(east<=west || east-west>180){const meta={numeric:isoNumeric[code],bounds:[[south,-180],[north,180]],center:null};derivedMeta.set(code,meta);return meta;}
   const meta = { numeric: isoNumeric[code], bounds: [[south, west], [north, east]], center: [(south+north)/2, (west+east)/2] };
   derivedMeta.set(code, meta);
   return meta;
@@ -64,14 +66,14 @@ function normalizePlace(place = {}) {
   return { ...place, lon, lat, displayName: place.name || place.label || place.title || "" };
 }
 
-function PlaceMarker({ permanent, detailZoom, label, ...props }) {
+function PlaceMarker({ permanent, detailZoom, label, href, ...props }) {
   const map = useMap();
   const [zoom, setZoom] = useState(map.getZoom());
   useMapEvents({ zoomend: event => setZoom(event.target.getZoom()) });
   const visible = permanent || zoom >= detailZoom;
   return <CircleMarker {...props}>
     <Tooltip key={visible ? "label" : "hover"} permanent={visible} direction="top" offset={[0,-5]}>{label}</Tooltip>
-    <Popup><strong>{label}</strong></Popup>
+    <Popup><strong>{label}</strong>{href && <p><Link to={href}>Voir le dossier / Open dossier →</Link></p>}</Popup>
   </CircleMarker>;
 }
 
@@ -87,6 +89,7 @@ export default function CountryShapeMap({
   scrollWheelZoom = false,
 }) {
   const { lang } = useI18n();
+  const [hidden,setHidden]=useState({});
   const iso2 = dossier?.iso2;
   const meta = getCountryMapMeta(iso2);
   const outline = useMemo(() => getCountryFeature(iso2), [iso2]);
@@ -95,7 +98,9 @@ export default function CountryShapeMap({
 
   if (!meta) return null;
 
-  return (
+  const layers={capital:["Capitales","Capitals"],city:["Villes","Cities"],region:["Régions","Regions"],river:["Eaux","Water"],mountain:["Relief","Relief"],coast:["Littoral","Coast"],heritage:["Patrimoine","Heritage"],"natural-heritage":["Nature","Nature"]};
+  return (<div>
+    <div className="flex flex-wrap gap-2 mb-3">{["borders",...new Set(normalizedPlaces.map(p=>p.kind||"city"))].map(k=><button key={k} aria-pressed={!hidden[k]} onClick={()=>setHidden(h=>({...h,[k]:!h[k]}))} className={"rounded-full border px-3 py-1.5 text-xs "+(hidden[k]?"border-bone/10 text-bone/40":"border-gold/30 text-gold")}>{k==="borders"?(lang==="fr"?"Frontière":"Boundary"):(layers[k]?.[lang==="fr"?0:1]||k)}</button>)}</div>
     <InonaraLeafletMap
       key={iso2}
       bounds={boundsOverride || meta.bounds}
@@ -105,7 +110,7 @@ export default function CountryShapeMap({
       ariaLabel={countryName}
       className={className || (compact ? "h-[300px] w-full md:h-[360px]" : "h-[560px] w-full md:h-[680px]")}
     >
-      {outline && (
+      {outline && !hidden.borders && (
         <GeoJSON
           data={outline}
           style={{ color: "#17384a", weight: compact ? 3 : 4, fillColor: "#7EB7D1", fillOpacity: compact ? 0.18 : 0.18 }}
@@ -118,7 +123,7 @@ export default function CountryShapeMap({
         </ZoomAwareLabel>
       )}
 
-      {normalizedPlaces.map((place, index) => {
+      {normalizedPlaces.filter(p=>!hidden[p.kind||"city"]).map((place, index) => {
         const style = KIND_STYLE[place.kind] || KIND_STYLE.city;
         const label = localizedValue(place.displayName, lang);
         const permanent = place.kind === "capital";
@@ -126,7 +131,7 @@ export default function CountryShapeMap({
         return (
           <PlaceMarker
             key={place.id || `${label}-${index}`}
-            permanent={permanent} detailZoom={detailZoom} label={label}
+            permanent={permanent} detailZoom={detailZoom} label={label} href={place.href}
             center={[place.lat, place.lon]}
             radius={style.radius}
             pathOptions={{ color: style.color, fillColor: style.fillColor, fillOpacity: 0.95, weight: 2 }}
@@ -137,5 +142,7 @@ export default function CountryShapeMap({
 
       {children}
     </InonaraLeafletMap>
+    <p className="text-xs text-bone/50 mt-2">{lang==="fr"?"Le fond OpenStreetMap affiche progressivement régions, villes, routes, cours d’eau et localités. Les couches thématiques correspondent aux repères documentés disponibles.":"OpenStreetMap progressively displays regions, cities, routes, watercourses and localities. Thematic layers show available documented reference points."}</p></div>
   );
 }
+

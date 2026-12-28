@@ -1,3 +1,6 @@
+import ThematicMap from "../components/ThematicMap";
+import EditorialDossier from "../components/EditorialDossier";
+import { FANG_POINTS } from "../data/thematicPlaces";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
@@ -106,6 +109,8 @@ export const EthnicGroupsList = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
         {visible.map((g, index) => {
           const name = displayValue(g.name, lang);
+  const isFang=/\bfang\b/i.test(searchableText(g.name));
+  const points=isFang?FANG_POINTS:(Array.isArray(g.coords)?[{id:g.id,name:g.name,lat:g.coords[0],lon:g.coords[1],kind:"reference"}]:[]);
           const credit = displayValue(g.image_credit, lang);
           return (
             <Link key={g.id || stableKey(g.name, lang, `group-${index}`)} to={`/people/${g.id}`} className="museum-card relative group overflow-hidden aspect-[4/5]" data-testid={`ethnic-card-${g.id}`}>
@@ -141,6 +146,8 @@ export const EthnicGroupDetail = () => {
   if (!g) return <div className="pt-32 text-center text-bone/40 overline">{t("common.loading")}</div>;
 
   const name = displayValue(g.name, lang);
+  const isFang=/\bfang\b/i.test(searchableText(g.name));
+  const points=isFang?FANG_POINTS:(Array.isArray(g.coords)?[{id:g.id,name:g.name,lat:g.coords[0],lon:g.coords[1],kind:"reference"}]:[]);
   const credit = displayValue(g.image_credit, lang);
   const wikipediaTitle = displayValue(g.wikipedia_title, lang) || g.wikipedia_title;
 
@@ -163,6 +170,8 @@ export const EthnicGroupDetail = () => {
       </div>
 
       <div className="max-w-[1400px] mx-auto px-6 md:px-10 py-16 space-y-12">
+        <ThematicMap title={lang==="fr"?"Implantations et communautés":"Settlement and communities"} points={points} note={lang==="fr"?"Repères de présence, et non limites ethniques exclusives. Les déplacements et villages doivent être rattachés à des sources.":"Reference locations, not exclusive ethnic boundaries. Movements and villages require sourcing."}/>
+        {isFang&&<EditorialDossier dossierId="fang"/>}
         <section className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
           <div className="grid gap-6 md:grid-cols-2">
             <Field label={t("ethnic.field.language")}><TranslatedText value={g.language} /></Field>
@@ -222,3 +231,4 @@ export const EthnicGroupDetail = () => {
     </div>
   );
 };
+

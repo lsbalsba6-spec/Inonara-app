@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { MapContainer, TileLayer, CircleMarker } from "react-leaflet";
+import ThematicMap from "../components/ThematicMap";
+import EditorialDossier from "../components/EditorialDossier";
+import { MALI_POINTS } from "../data/thematicPlaces";
 import { fetchCivilization, fetchCivilizationFigures } from "../lib/api";
 import { useTranslated } from "../lib/useTranslated";
 import { localizedValue } from "../lib/contentSort";
@@ -141,24 +143,8 @@ const CivilizationDetail = () => {
 
       <div className="max-w-[1600px] mx-auto px-6 md:px-10 pb-24">
         <div className="grid lg:grid-cols-3 gap-8 mt-12">
-          <div className="lg:col-span-2 aspect-[16/9]">
-            {coords ? (
-              <MapContainer center={coords} zoom={4} className="w-full h-full" style={{ background: "#0A0908" }}>
-                <TileLayer
-                  url="https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png"
-                  attribution='&copy; OSM &copy; CARTO'
-                  subdomains="abcd"
-                />
-                <TileLayer
-                  url="https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png"
-                  subdomains="abcd"
-                  opacity={0.6}
-                />
-                <CircleMarker center={coords} radius={10} pathOptions={{ color: "#D4AF37", fillColor: "#D4AF37", fillOpacity: 0.85, weight: 2 }} />
-              </MapContainer>
-            ) : (
-              <div className="flex h-full items-center justify-center border border-bone/10 bg-bone/[0.025] text-sm text-bone/45">{copy.unknownLocation}</div>
-            )}
+          <div className="lg:col-span-2">
+            <ThematicMap title={lang==="fr"?"Territoires, échanges et lieux historiques":"Territories, exchange and historical places"} points={id==="mali"?MALI_POINTS:(coords?[{id:c.id,name:c.name,lat:coords[0],lon:coords[1],kind:"reference"}]:[])} temporal note={lang==="fr"?"Repères et dates documentaires, sur fond moderne. Les contours historiques précis restent à documenter ; aucun territoire n’est inventé.":"Reference points and documentary dates on a modern base. Exact historical boundaries require additional research."}/>
           </div>
           <div className="space-y-6">
             <div>
@@ -179,6 +165,7 @@ const CivilizationDetail = () => {
             )}
           </div>
         </div>
+        <EditorialDossier dossierId={id}/>
 
         <Section overline={t("section.political_structure")} title={t("civdetail.h2.political")}><LocalizedText value={c.political_structure} /></Section>
         <Section overline={t("section.economy")} title={t("civdetail.h2.economy")}><LocalizedText value={c.economy_and_trade} /></Section>
@@ -263,3 +250,4 @@ const CivilizationDetail = () => {
 };
 
 export default CivilizationDetail;
+

@@ -2,9 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import {
   fetchCountries,
-  fetchHistoricalPolities,
   fetchDiaspora,
-  fetchRoutes,
   fetchAfricaOriginCountries,
   fetchAfricaOriginCountry,
   fetchCountryDossiers,
@@ -14,7 +12,9 @@ import { ATLAS_COLORS } from "../lib/designTokens";
 import { localizedValue } from "../lib/contentSort";
 import CountryShapeMap, { getCountryMapMeta } from "../components/CountryShapeMap";
 import { GABON_PLACES } from "../data/memoryPlaces";
-import CountryMiniMap from "../components/CountryMiniMap";
+import { mergeCountryRegistry, AFRICAN_CODES } from "../data/countryIndex";
+import { COUNTRY_PLACES } from "../data/thematicPlaces";
+import EditorialDossier from "../components/EditorialDossier";
 import CountryDossierView from "../components/CountryDossierView";
 import { useI18n } from "../i18n";
 import { useTranslated } from "../lib/useTranslated";
@@ -196,9 +196,7 @@ export default function CountryDetail() {
 function CountryDetailContent({ id }) {
   const { lang, t } = useI18n();
   const copy = COPY[lang] || COPY.en;
-  const [polities, setPolities] = useState([]);
   const [allDiaspora, setAllDiaspora] = useState([]);
-  const [routes, setRoutes] = useState([]);
   const [originCountry, setOriginCountry] = useState(null);
   const [loadingGeneric, setLoadingGeneric] = useState(true);
   const [masterDossier, setMasterDossier] = useState(null);
@@ -206,9 +204,7 @@ function CountryDetailContent({ id }) {
   const [countryRegistry, setCountryRegistry] = useState([]);
 
   useEffect(() => {
-    fetchHistoricalPolities().then(setPolities).catch(() => {});
     fetchDiaspora().then(setAllDiaspora).catch(() => {});
-    fetchRoutes().then(setRoutes).catch(() => {});
     fetchCountryDossiers().then(setDossierIndex).catch(() => {});
     fetchCountries().then(setCountryRegistry).catch(() => {});
   }, []);
@@ -247,19 +243,19 @@ function CountryDetailContent({ id }) {
     return () => { cancelled = true; };
   }, [id, bespoke, dossierIndex]);
 
-  const genericDiasporaMatches = allDiaspora.filter((d) => slugify(d.country) === id);
-  const countryRecord = countryRegistry.find((record) => slugify(record.display_name || record.name || record.iso2) === id);
+  const genericDiasporaMatches = allDiaspora.filter((d) => slugify(d.country) === id || (id==="united-states"&&d.country_iso2==="US"));
+  const countryRecord = mergeCountryRegistry(countryRegistry).find(record => [record.display_name,record.name,record.iso2,record.iso2==="US"?"united-states":null].some(value=>slugify(value)===id));
   const countryIso = originCountry?.country_iso2 || countryRecord?.iso2 || genericDiasporaMatches[0]?.country_iso2 || (id === "gabon" ? "GA" : null);
 
-  if (loadingGeneric) {
+  if (loadingGeneric && !countryRecord) {
     return <div className="pt-[120px] text-center text-bone/50">{t("common.loading")}</div>;
   }
 
   if (masterDossier) {
-    return <CountryDossierView dossier={masterDossier} />;
+    return <><CountryDossierView dossier={masterDossier} /><div className="max-w-3xl mx-auto px-6 pb-20"><EditorialDossier dossierId={masterDossier.iso2}/></div></>;
   }
 
-  if (!bespoke && !originCountry && genericDiasporaMatches.length === 0) {
+  if (!bespoke && !originCountry && genericDiasporaMatches.length === 0 && !countryRecord) {
     return (
       <div className="pt-[100px] px-6 max-w-2xl mx-auto text-center">
         <p className="font-serif text-2xl text-bone mb-4">{copy.unavailable}</p>
@@ -270,9 +266,7 @@ function CountryDetailContent({ id }) {
   }
 
   if (bespoke) {
-    const countryPolities = polities.filter((p) => bespoke.polityIds.includes(p.id));
-    const countryDiaspora = allDiaspora.filter((d) => bespoke.diasporaIds.includes(d.id));
-    const countryRoutes = routes.filter((r) => bespoke.routeIdPrefixes.some((prefix) => r.id.startsWith(prefix)));
+
 
     return (
       <div className="pt-[100px] pb-20 px-6 max-w-3xl mx-auto">
@@ -281,13 +275,13 @@ function CountryDetailContent({ id }) {
         {id === "gabon" ? <section className="mb-10">
           <p className="overline">{lang === "fr" ? "Territoire" : "Territory"}</p>
           <h2 className="font-serif text-3xl text-bone mt-3 mb-4">{lang === "fr" ? "Le Gabon, de l’Atlantique à l’intérieur" : "Gabon, from the Atlantic to the interior"}</h2>
-          <CountryShapeMap dossier={{ iso2: "GA", name: bespoke.name }} places={GABON_PLACES} compact />
+          <CountryShapeMap dossier={{ iso2: "GA", name: bespoke.name }} places={[...GABON_PLACES,...(COUNTRY_PLACES.GA||[])]} compact />
           <p className="text-xs text-bone/55 mt-3">{lang === "fr" ? "Frontières contemporaines. Zoomez pour révéler les localités ; cliquez sur les points pour les identifier." : "Contemporary borders. Zoom to reveal localities; click markers to identify them."}</p>
           <Link to="/story/memoire-lope-okanda" className="museum-card block p-5 mt-5 group">
             <p className="overline">{lang === "fr" ? "Patrimoine · Récit" : "Heritage · Story"}</p>
             <p className="font-serif text-xl text-bone mt-2 group-hover:text-gold">{lang === "fr" ? "Sur les traces de l’Ogooué" : "Following the Ogooué valley"} →</p>
           </Link>
-        </section> : <CountryMiniMap polities={countryPolities} diasporaEntries={countryDiaspora} routes={countryRoutes} defaultYear={1900} />}
+        </section> : null}
         <div className="mt-10 space-y-8">
           {bespoke.sections.map((s, i) => (
             <div key={i}>
@@ -307,11 +301,7 @@ function CountryDetailContent({ id }) {
             ))}
           </div>
         </div>
-        {id === "gabon" && (countryRoutes.length > 0 || countryDiaspora.length > 0 || countryPolities.length > 0) && <section className="mt-12 pt-8 border-t border-[#2A2421]">
-          <h2 className="font-serif text-2xl text-bone mb-3">{lang === "fr" ? "Migrations et contexte historique" : "Migration and historical context"}</h2>
-          <p className="text-sm text-bone/60 mb-4">{lang === "fr" ? "Carte internationale, distincte du territoire national." : "International map, separate from the national territory."}</p>
-          <CountryMiniMap polities={countryPolities} diasporaEntries={countryDiaspora} routes={countryRoutes} defaultYear={1900} />
-        </section>}
+        <EditorialDossier dossierId="GA" />
         <CountryExploreLinks countryName={localizedValue(bespoke.name, lang)} copy={copy} />
         <div className="mt-12 pt-6 border-t border-[#2A2421]">
           <p className="overline text-bone/50 mb-2">{copy.sources}</p>
@@ -321,18 +311,21 @@ function CountryDetailContent({ id }) {
     );
   }
 
-  const displayCountryName = originCountry?.country || genericDiasporaMatches[0]?.country || "";
+  const displayCountryName = originCountry?.country || (countryIso?{fr:new Intl.DisplayNames(["fr"],{type:"region"}).of(countryIso),en:new Intl.DisplayNames(["en"],{type:"region"}).of(countryIso)}:null) || genericDiasporaMatches[0]?.country || countryRecord?.name || countryRecord?.display_name || "";
 
   return (
     <div className="pt-[100px] pb-20 px-6 max-w-3xl mx-auto">
-      <p className="overline text-gold mb-2">{originCountry ? copy.africanOrigin : copy.diaspora}</p>
+      <p className="overline text-gold mb-2">{(originCountry || AFRICAN_CODES.has(countryIso)) ? copy.africanOrigin : (lang==="fr"?"Pays · Diasporas dans le monde":"Country · World diasporas")}</p>
       <h1 className="font-serif text-4xl text-bone mb-8"><TranslatedInline text={displayCountryName} /></h1>
 
       {countryIso && getCountryMapMeta(countryIso) && <section className="mb-10">
         <p className="overline mb-3">{lang === "fr" ? "Géographie contemporaine" : "Contemporary geography"}</p>
-        <CountryShapeMap dossier={{ iso2: countryIso, name: displayCountryName }} compact />
+        <CountryShapeMap dossier={{ iso2: countryIso, name: displayCountryName }} places={COUNTRY_PLACES[countryIso]||[]} compact />
         <p className="text-xs text-bone/55 mt-3">{lang === "fr" ? "Zoomez pour découvrir les localités et les détails géographiques." : "Zoom to explore local geography."}</p>
       </section>}
+      {!getCountryMapMeta(countryIso) && <p className="text-bone/60 mb-6">{lang==="fr"?"Le contour de ce territoire n’est pas disponible dans les données cartographiques locales.":"This territory’s outline is unavailable in the local map dataset."}</p>}
+      {!originCountry && !genericDiasporaMatches.length && !["US","GA"].includes(countryIso) && <p className="text-bone/60 mb-6">{lang==="fr"?"Fiche géographique ouverte ; corpus historique et diasporique à documenter.":"Geographic entry available; historical and diaspora corpus awaiting research."}</p>}
+      <EditorialDossier dossierId={countryIso} />
       {originCountry && (
         <div className="space-y-6">
           <TranslatedText text={originCountry.summary} className="text-bone/80 leading-relaxed" />
@@ -386,3 +379,4 @@ function CountryDetailContent({ id }) {
     </div>
   );
 }
+

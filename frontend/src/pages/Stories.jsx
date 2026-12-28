@@ -1,3 +1,6 @@
+import ThematicMap from "../components/ThematicMap";
+import EditorialDossier from "../components/EditorialDossier";
+import { STORY_POINTS } from "../data/thematicPlaces";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { fetchStories, fetchStory } from "../lib/api";
@@ -147,6 +150,8 @@ const ExistingStoryDetail = () => {
   const { id } = useParams();
   const [s, setS] = useState(() => localStories.find(entry=>entry.id===id) || null);
   const [failed, setFailed] = useState(false);
+  const [chapter,setChapter]=useState(0);
+  useEffect(()=>{if(!s||!STORY_POINTS[id]||typeof IntersectionObserver==="undefined")return;const o=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting)setChapter(Number(e.target.dataset.narrativeIndex));},{rootMargin:"-30% 0px -45% 0px"});document.querySelectorAll("[data-narrative-index]").forEach(el=>o.observe(el));return()=>o.disconnect();},[s,id]);
   useEffect(() => {
     let active = true;
     fetchStory(id).then(entry=>{if(active && entry?.id) setS(entry); else if(active) setFailed(true);}).catch(()=>{if(active) setFailed(true);});
@@ -158,7 +163,7 @@ const ExistingStoryDetail = () => {
   const imageCredit = localizedValue(s.image_credit, lang);
 
   return (
-    <div className="pt-32 pb-24 max-w-3xl mx-auto px-6" data-testid="story-detail">
+    <div className="pt-32 pb-24 max-w-5xl mx-auto px-6" data-testid="story-detail">
       <Link to="/stories" className="text-bone/60 hover:text-gold text-xs uppercase tracking-[0.2em] flex items-center gap-2" data-testid="back-to-stories"><ArrowLeft size={14} /> {t("common.back.stories")}</Link>
       <SmartImage src={s.image_url} wikipediaTitle={s.wikipedia_title} alt={s.title} wrapperClassName="mt-8 aspect-[16/9] rounded-2xl" className="h-full w-full object-cover" credit={imageCredit} sourceUrl={s.image_source_url} />
       <Translated as="p" className="overline mt-8">{s.era || ""}</Translated>
@@ -171,9 +176,11 @@ const ExistingStoryDetail = () => {
         <Link to="/civilizations" className="rounded-xl border border-bone/10 p-5 transition hover:border-gold/40"><p className="overline">{t("stories.detail.contexts.label")}</p><p className="mt-2 font-serif text-lg text-bone">{t("stories.detail.contexts.title")}</p></Link>
       </section>
 
+      <div className={STORY_POINTS[id]?"lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-8 lg:items-start":""}>
+      {STORY_POINTS[id]&&<div className="lg:sticky lg:top-16 bg-ebony rounded-xl mt-10 py-2"><div className="flex flex-wrap gap-2">{STORY_POINTS[id].map((p,i)=><button key={p.id} onClick={()=>{setChapter(i);document.querySelector('[data-narrative-index="'+i+'"]')?.scrollIntoView({block:"center"});}} className={"text-xs px-3 py-2 border rounded "+(chapter===i?"border-gold text-gold":"border-bone/20 text-bone/60")}>{p.name}</button>)}</div><ThematicMap title={lang==="fr"?"Carte narrative":"Narrative map"} points={STORY_POINTS[id]} focus={STORY_POINTS[id][chapter]} note={lang==="fr"?"Repères associés aux chapitres, pas un trajet exact. La carte suit le chapitre lu.":"Chapter reference locations, not exact itineraries. The map follows the chapter being read."}/></div>}
       <div className="mt-16 space-y-14">
         {chapters.map((ch, i) => (
-          <article key={ch.id || i} data-testid={`chapter-${i}`} className="animate-fade-up" style={{ animationDelay: `${i * 100}ms` }}>
+          <article key={ch.id || i} data-testid={`chapter-${i}`} data-narrative-index={i} className="animate-fade-up" style={{ animationDelay: `${i * 100}ms` }}>
             <p className="overline">{t("story.chapter")} {i + 1}</p>
             <Translated as="h2" className="font-serif text-3xl text-bone mt-3">{ch.heading || ""}</Translated>
             <Translated as="p" className="text-bone/80 mt-5 text-lg font-light leading-relaxed">{ch.body || ""}</Translated>
@@ -182,6 +189,8 @@ const ExistingStoryDetail = () => {
         ))}
       </div>
 
+      </div>
+      <EditorialDossier dossierId={id==="mansa-musa-hajj"?"mali":id==="great-migration-us-story"?"african-american":id}/>
       {(imageCredit || s.image_source_url) && (
         <section className="mt-16 border-t border-[#2A2421] pt-10">
           <p className="overline text-gold">{t("stories.visualDocs")}</p>
@@ -198,3 +207,4 @@ const ExistingStoryDetail = () => {
     </div>
   );
 };
+

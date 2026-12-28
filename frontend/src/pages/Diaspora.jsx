@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { CircleMarker, Tooltip } from "react-leaflet";
-import InonaraLeafletMap from "../components/InonaraLeafletMap";
+import ThematicMap from "../components/ThematicMap";
+import EditorialDossier from "../components/EditorialDossier";
+import { COUNTRY_PLACES } from "../data/thematicPlaces";
 import { ArrowLeft } from "lucide-react";
-import { fetchDiaspora, fetchDiasporaOne } from "../lib/api";
+import { fetchDiaspora, fetchDiasporaOne, fetchRoutes } from "../lib/api";
 import { useTranslated } from "../lib/useTranslated";
 import { useI18n } from "../i18n";
 import { localizedValue, searchableText, sortAlphabetically } from "../lib/contentSort";
@@ -153,6 +154,8 @@ export const DiasporaDetail = () => {
   const { t, lang } = useI18n();
   const { id } = useParams();
   const [d, setD] = useState(null);
+  const [routes,setRoutes]=useState([]);
+  useEffect(()=>{fetchRoutes().then(r=>setRoutes(Array.isArray(r)?r:[])).catch(()=>{});},[]);
   useEffect(() => { fetchDiasporaOne(id).then(setD).catch(() => {}); }, [id]);
 
   const tSummary = useTranslated(d?.summary || "");
@@ -197,13 +200,11 @@ export const DiasporaDetail = () => {
       <div className="max-w-[1400px] mx-auto px-6 md:px-10 py-16">
         {/african[ -]american|afro[ -]american|afro[ -]americain/.test(searchableText(d.name).normalize("NFD").replace(/[\u0300-\u036f]/g,"")) && <Link to="/story/rosa-parks-montgomery-detroit" className="museum-card block p-6 mb-8 hover:border-gold/50"><p className="overline">{lang==="fr"?"Récit · Droits civiques":"Story · Civil rights"}</p><p className="font-serif text-2xl text-bone mt-2">Rosa Parks : {lang==="fr"?"de Montgomery à Detroit":"from Montgomery to Detroit"} →</p></Link>}
         <div className="grid lg:grid-cols-3 gap-10">
-          {coords && (
-            <div className="lg:col-span-2 aspect-[16/9]">
-              <InonaraLeafletMap bounds={[[Math.max(-80,coords[0]-8),Math.max(-180,coords[1]-10)],[Math.min(80,coords[0]+8),Math.min(180,coords[1]+10)]]} minZoom={2} maxZoom={12} scrollWheelZoom={false} ariaLabel={name} className="w-full h-full min-h-[280px]">
-                <CircleMarker center={coords} radius={8} pathOptions={{ color: "#77551E", fillColor: "#D4AF37", fillOpacity: 0.9, weight: 2 }}><Tooltip>{name}</Tooltip></CircleMarker>
-              </InonaraLeafletMap>
-            </div>
-          )}
+          <div className="lg:col-span-2">
+           <ThematicMap title={lang==="fr"?"Origines, déplacements et implantations":"Origins, movement and settlement"}
+             points={[...(coords?[{id:d.id,name:d.name,lat:coords[0],lon:coords[1],kind:"settlement"}]:[]),...(d.id==="african-american"?COUNTRY_PLACES.US.filter(p=>["montgomery","chicago","detroit","new-orleans","new-york","charleston"].includes(p.id)).map(p=>({...p,kind:"settlement"})):[])]}
+             routes={routes.filter(r=>r.diaspora_id===d.id||String(r.id).startsWith("diaspora-"+d.id+"-")).map(r=>({...r,kind:r.migration_type||"route"}))} />
+          </div>
           <div className="space-y-6">
             {(d.origin_routes?.length ?? 0) > 0 && <Block label={t("section.origin_routes")}>{renderList(d.origin_routes, "route")}</Block>}
             {(d.ethnicities?.length ?? 0) > 0 && <Block label={t("section.ethnic_heritage")}>{renderList(d.ethnicities, "ethnicity")}</Block>}
@@ -217,6 +218,7 @@ export const DiasporaDetail = () => {
           </div>
         )}
 
+        <EditorialDossier dossierId={d.id==="african-american"||/african[ -]american|afro[ -]americain/i.test(searchableText(d.name).normalize("NFD").replace(/[\u0300-\u036f]/g,""))?"african-american":d.id}/>
         {culture && (
           <section className="mt-16 border-t border-[#2A2421] pt-10">
             <p className="overline">{t("section.culture")}</p>

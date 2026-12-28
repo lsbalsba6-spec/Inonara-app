@@ -2,9 +2,14 @@ import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { fetchModules, fetchCivilizations, fetchStories, fetchCulture } from "../lib/api";
 import { useI18n } from "../i18n";
+import { localizedValue } from "../lib/contentSort";
+import localStories from "../data/localStories.json";
+import EditorialDossier from "../components/EditorialDossier";
+const MODULE_STORIES={origins:["out-of-africa"],dispersal:["bantu-expansion-story","out-of-africa"],diaspora:["middle-passage","great-migration-us-story"],civilizations:["mansa-musa-hajj","trans-saharan-trade-story"],culture:["how-jazz-was-born"],impact:["great-migration-us-story","how-jazz-was-born"]};
+const FALLBACK={origins:["Origines humaines","Human origins"],civilizations:["Civilisations","Civilizations"],dispersal:["Circulations anciennes","Ancient dispersal"],diaspora:["Diasporas","Diasporas"],impact:["Héritages et influences","Legacy and impact"],culture:["Cultures","Cultures"],knowledge:["Savoirs","Knowledge"],migration:["Migrations","Migration"]};
 
 const ModulePage = () => {
-  const { t } = useI18n();
+  const { t,lang } = useI18n();
   const { id } = useParams();
   const [mod, setMod] = useState(null);
   const [civs, setCivs] = useState([]);
@@ -12,27 +17,31 @@ const ModulePage = () => {
   const [culture, setCulture] = useState([]);
 
   useEffect(() => {
-    fetchModules().then((all) => setMod(all.find((m) => m.id === id) || null));
+    fetchModules().then((all) => setMod(all.find((m) => m.id === id) || null)).catch(()=>{});
     fetchCivilizations().then(setCivs).catch(() => {});
     fetchStories().then(setStories).catch(() => {});
     fetchCulture().then(setCulture).catch(() => {});
   }, [id]);
 
-  if (!mod) return <div className="pt-32 text-center text-bone/40 overline">{t("common.loading")}</div>;
+  const current=mod?.id===id?mod:{title:FALLBACK[id]?.[lang==="fr"?0:1]||id,era:"",blurb:""};
+  const storyIds=MODULE_STORIES[id]||[];
+  const moduleStories=[...new Map([...localStories,...stories].map(s=>[s.id,s])).values()].filter(s=>storyIds.includes(s.id)||s.module_id===id);
 
   const showCivs = id === "civilizations";
-  const showStories = ["origins", "dispersal", "diaspora"].includes(id);
+  const showStories = moduleStories.length>0;
   const showCulture = ["culture", "impact"].includes(id);
 
   return (
     <div className="pt-32 pb-24 max-w-[1600px] mx-auto px-6 md:px-10" data-testid={`module-page-${id}`}>
-      <p className="overline">Module {String(mod.order).padStart(2, "0")} · {mod.era}</p>
-      <h1 className="font-serif text-5xl md:text-7xl text-bone mt-3 tracking-tight leading-[0.95]">{mod.title}</h1>
-      <p className="text-bone/80 max-w-3xl mt-8 text-lg md:text-xl font-light leading-relaxed">{mod.blurb}</p>
-      {mod.tone_note && (
-        <p className="overline mt-8 text-gold/80">Note: {mod.tone_note}</p>
+      <p className="overline">{localizedValue(current.era,lang)}</p>
+      <h1 className="font-serif text-5xl md:text-7xl text-bone mt-3 tracking-tight leading-[0.95]">{localizedValue(current.title,lang)}</h1>
+      <p className="text-bone/80 max-w-3xl mt-8 text-lg md:text-xl font-light leading-relaxed">{localizedValue(current.blurb,lang)}</p>
+      {current.tone_note && (
+        <p className="overline mt-8 text-gold/80">Note: {localizedValue(current.tone_note,lang)}</p>
       )}
 
+      {id==="origins"&&<EditorialDossier dossierId="out-of-africa"/>}
+      {id==="diaspora"&&<nav className="flex flex-wrap gap-3 mt-8"><Link className="text-gold underline" to="/countries">Pays et territoires</Link><Link className="text-gold underline" to="/diaspora">Communautés diasporiques</Link><Link className="text-gold underline" to="/people">Peuples</Link></nav>}
       {showCivs && (
         <div className="mt-16">
           <p className="overline">{t("module.featuredCivilizations")}</p>
@@ -40,8 +49,8 @@ const ModulePage = () => {
             {civs.map((c) => (
               <Link key={c.id} to={`/civilization/${c.id}`} className="museum-card p-6 group" data-testid={`module-civ-${c.id}`}>
                 <p className="overline text-[0.65rem]">{t(`region.${c.region}`)}</p>
-                <h3 className="font-serif text-2xl text-bone mt-2 group-hover:text-gold transition-colors">{c.name}</h3>
-                <p className="text-bone/70 text-sm mt-3 line-clamp-2 font-light">{c.summary}</p>
+                <h3 className="font-serif text-2xl text-bone mt-2 group-hover:text-gold transition-colors">{localizedValue(c.name,lang)}</h3>
+                <p className="text-bone/70 text-sm mt-3 line-clamp-2 font-light">{localizedValue(c.summary,lang)}</p>
               </Link>
             ))}
           </div>
@@ -52,11 +61,11 @@ const ModulePage = () => {
         <div className="mt-16">
           <p className="overline">{t("module.storiesFromEra")}</p>
           <div className="grid md:grid-cols-2 gap-6 mt-6">
-            {stories.map((s) => (
+            {moduleStories.map((s) => (
               <Link key={s.id} to={`/story/${s.id}`} className="museum-card p-6 group" data-testid={`module-story-${s.id}`}>
-                <p className="overline text-[0.65rem]">{s.era}</p>
-                <h3 className="font-serif text-2xl text-bone mt-2 group-hover:text-gold transition-colors">{s.title}</h3>
-                <p className="text-bone/70 text-sm mt-3 line-clamp-2 font-light">{s.summary}</p>
+                <p className="overline text-[0.65rem]">{localizedValue(s.era,lang)}</p>
+                <h3 className="font-serif text-2xl text-bone mt-2 group-hover:text-gold transition-colors">{localizedValue(s.title,lang)}</h3>
+                <p className="text-bone/70 text-sm mt-3 line-clamp-2 font-light">{localizedValue(s.summary,lang)}</p>
               </Link>
             ))}
           </div>
@@ -67,11 +76,11 @@ const ModulePage = () => {
         <div className="mt-16">
           <p className="overline">{t("module.cultureLibrary")}</p>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
-            {culture.slice(0, 9).map((i) => (
+            {culture.map((i) => (
               <div key={i.id} className="museum-card p-6" data-testid={`module-culture-${i.id}`}>
-                <p className="overline text-[0.65rem]">{i.category} · {i.region}</p>
-                <h3 className="font-serif text-xl text-bone mt-2">{i.title}</h3>
-                <p className="text-bone/70 text-sm mt-3 line-clamp-2 font-light">{i.blurb}</p>
+                <p className="overline text-[0.65rem]">{localizedValue(i.category,lang)} · {localizedValue(i.region,lang)}</p>
+                <h3 className="font-serif text-xl text-bone mt-2">{localizedValue(i.title,lang)}</h3>
+                <p className="text-bone/70 text-sm mt-3 line-clamp-2 font-light">{localizedValue(i.blurb,lang)}</p>
               </div>
             ))}
           </div>
@@ -87,3 +96,4 @@ const ModulePage = () => {
 };
 
 export default ModulePage;
+

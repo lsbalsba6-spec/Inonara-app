@@ -36,6 +36,7 @@ const CURRENT_YEAR = new Date().getFullYear();
 const MILESTONES = [
   { year: -300000000, label: { fr: "Pangée", en: "Pangaea" } },
   { year: -66000000, label: { fr: "Fin des dinosaures", en: "End of the dinosaurs" } },
+  { year: -300000, label: { fr: "Homo sapiens", en: "Homo sapiens" } },
   { year: -70000, label: { fr: "Sortie d'Afrique", en: "Out of Africa" } },
   { year: -3500, label: { fr: "Civilisations", en: "Civilizations" } },
   { year: 1885, label: { fr: "Colonisation", en: "Colonization" } },
@@ -112,6 +113,10 @@ const Atlas = () => {
   const [paleo, setPaleo] = useState([]);
   const [plateEpochs, setPlateEpochs] = useState([]);
   const [sliderPos, setSliderPos] = useState(yearToSlider(-70000));
+  const [playing,setPlaying]=useState(false);
+  useEffect(()=>{if(!playing)return;const start=performance.now();const initial=sliderPos;let frame;let last=0;const tick=now=>{if(now-last>65){last=now;const next=Math.min(SLIDER_MAX,Math.round(initial+(now-start)*(SLIDER_MAX-SLIDER_MIN)/36000));setSliderPos(next);if(next>=SLIDER_MAX){setPlaying(false);return;}}frame=requestAnimationFrame(tick);};frame=requestAnimationFrame(tick);return()=>cancelAnimationFrame(frame);/* capture starting position once when playback starts */
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  },[playing]);
   const [activeRoutes, setActiveRoutes] = useState({});
   const [showDiasporaRoutesList, setShowDiasporaRoutesList] = useState(false);
   const [showLegendPanel, setShowLegendPanel] = useState(false);
@@ -163,6 +168,7 @@ const Atlas = () => {
   const onGeoProjectionReady = useCallback((fn) => setGeoProject(() => fn), []);
 
   const jumpToYear = (y) => {
+    setPlaying(false);
     setSliderPos(yearToSlider(y));
     setSelected(null);
   };
@@ -239,17 +245,21 @@ const Atlas = () => {
   }, [mode, project, showPolities, visiblePolities, pilotV3Markers, zoomScale]);
 
   const currentEpoch = useMemo(() => {
-    if (mode !== "geological" || plateEpochs.length === 0) return null;
-    let best = plateEpochs[0];
-    let bestDiff = Infinity;
-    for (const e of plateEpochs) {
-      const diff = Math.abs(e.era_mya * 1000000 - year);
-      if (diff < bestDiff) {
-        bestDiff = diff;
-        best = e;
-      }
-    }
-    return best;
+    if(mode!=="geological")return null;
+    const fallback=[
+      {era_mya:-300,fusion_factor:1,name:{fr:"Pangée",en:"Pangaea"},summary:{fr:"Supercontinent ; représentation schématique.",en:"Supercontinent; schematic view."}},
+      {era_mya:-200,fusion_factor:0.92,name:{fr:"Fragmentation",en:"Breakup"},summary:{fr:"Début de l’ouverture progressive des océans.",en:"Progressive ocean opening."}},
+      {era_mya:-100,fusion_factor:0.45,name:{fr:"Crétacé",en:"Cretaceous"},summary:{fr:"Les continents poursuivent leur déplacement.",en:"Continents continue moving."}},
+      {era_mya:-66,fusion_factor:0.20,name:{fr:"Fin du Crétacé",en:"End of the Cretaceous"},summary:{fr:"Extinction des dinosaures non aviens.",en:"Non-avian dinosaur extinction."}},
+      {era_mya:0,fusion_factor:0,name:{fr:"Configuration contemporaine",en:"Modern configuration"},summary:{fr:"Les plaques continuent de bouger.",en:"Plates continue moving."}}
+    ];
+    const valid=(Array.isArray(plateEpochs)?plateEpochs:[]).filter(e=>Number.isFinite(Number(e.era_mya))&&Number.isFinite(Number(e.fusion_factor)));
+    const epochs=(valid.length>=2?valid:fallback).map(e=>({...e,time:-Math.abs(Number(e.era_mya))*1e6})).sort((a,b)=>a.time-b.time);
+    let lo=epochs[0],hi=epochs[epochs.length-1];
+    for(let i=0;i<epochs.length-1;i++){if(year>=epochs[i].time&&year<=epochs[i+1].time){lo=epochs[i];hi=epochs[i+1];break;}}
+    const ratio=Math.max(0,Math.min(1,(year-lo.time)/(hi.time-lo.time||1)));
+    const nearest=ratio<.5?lo:hi;
+    return {...nearest,labels:nearest.labels||[],sources:nearest.sources||["USGS — What was Pangea?"],fusion_factor:Number(lo.fusion_factor)+(Number(hi.fusion_factor)-Number(lo.fusion_factor))*ratio};
   }, [mode, plateEpochs, year]);
 
   const toPolyPoints = (coords) => {
@@ -301,6 +311,7 @@ const Atlas = () => {
           <p className="mt-1 text-[0.65rem] leading-4 text-bone/55">{t("atlas.equalEarth.copy")}</p>
         </div>
         <WorldMap
+          variant="atlas" modernBorders={mode==="historical"&&year>=1900}
           onProjectionReady={onProjectionReady}
           onGeoProjectionReady={onGeoProjectionReady}
           onZoomChange={setZoomScale}
@@ -781,12 +792,16 @@ const Atlas = () => {
       {/* Unified timeline bar — one continuous non-linear slider, Pangaea to today */}
       <div className="glass border-t border-gold/20 px-6 md:px-10 py-5" data-testid="atlas-timeline">
         <div className="max-w-[1600px] mx-auto">
+          <div className="flex items-center justify-between gap-3 mb-3">
+            <button type="button" className="rounded-full px-4 py-2 border border-gold/40 text-xs text-gold" onClick={()=>{if(playing)setPlaying(false);else {if(sliderPos>=SLIDER_MAX){setSliderPos(SLIDER_MIN);}setPlaying(true);}}}>{playing?(lang==="fr"?"Ⅱ Pause":"Ⅱ Pause"):(lang==="fr"?"▶ Animer le temps":"▶ Animate time")}</button>
+            {mode==="geological"&&<a href="https://www.usgs.gov/faqs/what-was-pangea" target="_blank" rel="noreferrer" className="text-[10px] text-bone/65 underline">{lang==="fr"?"Schéma, non reconstruction paléogéographique":"Schematic, not scientific paleogeography"}</a>}
+          </div>
           <Slider
             value={[sliderPos]}
             min={SLIDER_MIN}
             max={SLIDER_MAX}
             step={1}
-            onValueChange={(v) => { setSliderPos(v[0]); setSelected(null); }}
+            onValueChange={(v) => { setPlaying(false); setSliderPos(v[0]); setSelected(null); }}
             data-testid="timeline-slider"
           />
           <div className="relative mt-3 h-12">
