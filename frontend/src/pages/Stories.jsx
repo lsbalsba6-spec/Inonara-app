@@ -3,11 +3,34 @@ import { Link, useParams } from "react-router-dom";
 import { fetchStories, fetchStory } from "../lib/api";
 import { ArrowLeft, BookOpen, Volume2 } from "lucide-react";
 import { useI18n } from "../i18n";
-import { localizedValue, searchableText, sortChronologically } from "../lib/contentSort";
+import { localizedValue, searchableText, sortAlphabetically } from "../lib/contentSort";
 import { SmartImage } from "../components/SmartImage";
 import localStories from "../data/localStories.json";
 import { MemoryTrail, MemoryTrailsList, MEMORY_TRAILS, findMemoryTrails } from "../components/MemoryTrails";
 import { Translated } from "../lib/useTranslated";
+
+// Explicit starting periods for the original seed corpus. Negative = BCE.
+// Period order is distinct from geographic grouping of the map-based stories.
+const SEED_START = {
+  "out-of-africa": -70000, "peopling-of-the-americas-story": -20000,
+  "austronesian-expansion-story": -3000, "bantu-expansion-story": -1500,
+  "islamic-conquest-maghreb-story": 647, "trans-saharan-trade-story": 700,
+  "mansa-musa-hajj": 1324, "middle-passage": 1500,
+  "how-jazz-was-born": 1890, "great-migration-us-story": 1916,
+};
+function storyStart(story) {
+  const numeric = story?.era_start ?? story?.year;
+  if (typeof numeric === "number" && Number.isFinite(numeric)) return numeric;
+  if (Object.prototype.hasOwnProperty.call(SEED_START,story.id)) return SEED_START[story.id];
+  const label = localizedValue(story.era,"en").replace(/(?<=\d)[,\s](?=\d{3}\b)/g,"");
+  const century = label.match(/(\d{1,2})(?:st|nd|rd|th|e|ème)\b/i);
+  const number = label.match(/-?\d+/);
+  if (!number) return Number.POSITIVE_INFINITY;
+  const bce = /\b(?:BCE|BC)\b|av\.?\s*(?:J|notre)/i.test(label);
+  if (century) return bce ? -Number(century[1])*100 : (Number(century[1])-1)*100;
+  const value = Number(number[0]);
+  return bce ? -Math.abs(value) : value;
+}
 
 export const StoriesList = () => {
   const { t, lang } = useI18n();
@@ -27,10 +50,10 @@ export const StoriesList = () => {
   }, []);
   const visible = useMemo(() => {
     const needle = query.trim().toLocaleLowerCase(lang === "fr" ? "fr" : "en");
-    return sortChronologically(stories.filter((s) => {
+    return sortAlphabetically(stories.filter((s) => {
       const haystack = searchableText(s.title, s.summary, s.era);
       return !needle || haystack.includes(needle);
-    }), "era", "title");
+    }), "title", lang).sort((a,b)=>{const aStart=storyStart(a),bStart=storyStart(b);return aStart===bStart?0:aStart-bStart;});
   }, [stories, query, lang]);
   const illustrated = useMemo(() => stories.filter((s) => s.image_url || s.wikipedia_title).length, [stories]);
   return (
