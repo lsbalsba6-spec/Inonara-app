@@ -194,6 +194,7 @@ export const DiasporaDetail = () => {
       </div>
 
       <div className="max-w-[1400px] mx-auto px-6 md:px-10 py-16">
+        {/(african american|afro american|afro americain|african-american|afro-américain)/i.test(searchableText(d.name)) && <Link to="/museum?dossier=afro-us" className="inline-flex mb-6 border border-gold/40 rounded-full px-4 py-2 text-gold text-sm" data-testid="diaspora-museum-link">{lang === "fr" ? "Explorer ce parcours au musée interactif →" : "Explore this journey in the interactive museum (FR) →"}</Link>}
         <div className="grid lg:grid-cols-3 gap-10">
           {coords && (
             <div className="lg:col-span-2 aspect-[16/9]">

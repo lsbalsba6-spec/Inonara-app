@@ -42,7 +42,7 @@ const COPY = {
     editorial: "This page uses content already validated on the site. Master dossiers are published progressively, country by country.",
     explore: "Explore this country across AfroAtlas",
     exploreLead: "Continue through connected histories, peoples, cultures, migrations and places.",
-    atlas: "Atlas", timeline: "Timeline", peoples: "Peoples", culture: "Culture", diasporaExplore: "Diaspora", figures: "Figures",
+    museum: "Interactive museum (FR)", atlas: "Atlas", timeline: "Timeline", peoples: "Peoples", culture: "Culture", diasporaExplore: "Diaspora", figures: "Figures",
   },
   fr: {
     unavailable: "Page non encore disponible",
@@ -60,7 +60,7 @@ const COPY = {
     editorial: "Cette page utilise le contenu déjà validé du site. Les dossiers maîtres sont publiés progressivement pays par pays.",
     explore: "Explorer ce pays dans AfroAtlas",
     exploreLead: "Poursuivre à travers les histoires, peuples, cultures, migrations et lieux liés.",
-    atlas: "Atlas", timeline: "Chronologie", peoples: "Peuples", culture: "Culture", diasporaExplore: "Diaspora", figures: "Personnalités",
+    museum: "Musée interactif", atlas: "Atlas", timeline: "Chronologie", peoples: "Peuples", culture: "Culture", diasporaExplore: "Diaspora", figures: "Personnalités",
   },
 };
 
@@ -79,7 +79,9 @@ function TranslatedInline({ text }) {
 function CountryExploreLinks({ countryName, copy }) {
   if (!countryName) return null;
   const q = encodeURIComponent(countryName);
+  const museumId = ({gabon:"gabon", "united-states":"usa", "united-states-of-america":"usa", "etats-unis":"usa", "etats-unis-d-amerique":"usa"})[slugify(countryName)];
   const items = [
+    ...(museumId ? [[`/museum?dossier=${museumId}`, copy.museum]] : []),
     ["/atlas", copy.atlas],
     [`/timeline?q=${q}`, copy.timeline],
     [`/people?q=${q}`, copy.peoples],

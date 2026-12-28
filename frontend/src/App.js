@@ -1,6 +1,6 @@
 import "@/App.css";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import AskAtlasFab from "@/components/AskAtlasFab";
@@ -26,6 +26,8 @@ import Inonara from "@/pages/Inonara";
 import Worlds from "@/pages/Worlds";
 import { I18nProvider } from "@/i18n";
 
+const Museum = lazy(() => import("@/pages/museum/Museum"));
+
 const FALLBACK_IMG = "https://static.prod-images.emergentagent.com/jobs/a030947e-7248-4eb4-a138-0bdb852bc956/images/cd856dce9d4cf5c71b306fa79ba1420d7d918092d25fc78b85217b73ddb7e2bc.png";
 
 const ScrollToTop = () => {
@@ -50,7 +52,7 @@ const ScrollToTop = () => {
  * mounts inside the AfroAtlas world. The INONARA gateway pages ("/" and
  * "/worlds") render edge-to-edge without the AfroAtlas chrome.
  */
-const INONARA_ONLY_PATHS = ["/", "/worlds"];
+const INONARA_ONLY_PATHS = ["/", "/worlds", "/museum"];
 
 const Shell = () => {
   const { pathname } = useLocation();
@@ -65,6 +67,7 @@ const Shell = () => {
           <Route path="/worlds" element={<Worlds />} />
           {/* AfroAtlas world — original landing now lives at /afroatlas */}
           <Route path="/afroatlas" element={<Landing />} />
+          <Route path="/museum" element={<Suspense fallback={<div className="min-h-screen flex items-center justify-center text-bone" role="status">…</div>}><Museum /></Suspense>} />
           {/* All existing AfroAtlas inner routes — unchanged */}
           <Route path="/atlas" element={<Atlas />} />
           <Route path="/civilizations" element={<Civilizations />} />
