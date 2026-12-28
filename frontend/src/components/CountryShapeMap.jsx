@@ -32,6 +32,7 @@ const KIND_STYLE = {
   region: { color: "#6A7880", fillColor: "#ffffff", radius: 5 },
   river: { color: "#2F80A3", fillColor: "#8BC5DD", radius: 4 },
   mountain: { color: "#7A6A58", fillColor: "#D7C6AA", radius: 5 },
+  coast: {color:"#237f85",fillColor:"#a1d6d3",radius:5},
 };
 
 let countryFeatures;

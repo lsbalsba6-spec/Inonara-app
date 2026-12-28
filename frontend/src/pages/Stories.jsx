@@ -190,7 +190,7 @@ const ExistingStoryDetail = () => {
       </div>
 
       </div>
-      <EditorialDossier dossierId={id==="mansa-musa-hajj"?"mali":id==="great-migration-us-story"?"african-american":id}/>
+      <EditorialDossier dossierId={id==="mansa-musa-hajj"?"mansa-story":id==="great-migration-us-story"?"great-migration-story":id}/>
       {(imageCredit || s.image_source_url) && (
         <section className="mt-16 border-t border-[#2A2421] pt-10">
           <p className="overline text-gold">{t("stories.visualDocs")}</p>

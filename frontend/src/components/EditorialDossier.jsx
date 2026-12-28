@@ -6,6 +6,9 @@ const archiveImages={
  mali:{src:"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Catalan_Atlas_BNF_Sheet_6_Mansa_Musa.jpg/1280px-Catalan_Atlas_BNF_Sheet_6_Mansa_Musa.jpg",page:"https://commons.wikimedia.org/wiki/File:Catalan_Atlas_BNF_Sheet_6_Mansa_Musa.jpg",caption:"Mansa Musa dans l’Atlas catalan (1375), détail — Bibliothèque nationale de France",license:"Domaine public",licenseUrl:"https://creativecommons.org/publicdomain/mark/1.0/"},
  "rosa-parks":{src:"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Rosaparks_fingerprints.jpg/500px-Rosaparks_fingerprints.jpg",page:"https://commons.wikimedia.org/wiki/File:Rosaparks_fingerprints.jpg",caption:"Fiche d’empreintes de Rosa Parks, 1955 — National Archives, NAID 641627",license:"Domaine public (États-Unis)",licenseUrl:"https://creativecommons.org/publicdomain/mark/1.0/"}
 };
+archiveImages["lope-story"]=archiveImages.GA;
+archiveImages["parks-story"]=archiveImages["rosa-parks"];
+archiveImages["mansa-story"]=archiveImages.mali;
 function RichText({text}){
  return text.split(/(\[[^\]]+\]\(\/[^)]+\))/g).map((part,i)=>{
   const m=part.match(/^\[([^\]]+)\]\((\/[^)]+)\)$/);

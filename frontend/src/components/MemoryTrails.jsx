@@ -100,7 +100,7 @@ export function MemoryTrail({ id }) {
       {gabon ? <><CountryShapeMap dossier={{iso2:"GA",name:"Gabon"}} places={GABON_PLACES.filter(p=>["libreville","lope-okanda","lambarene","port-gentil"].includes(p.id))} compact /><p className="text-xs text-bone/55 mt-3">{lang==="fr"?"Localisation indicative du site UNESCO ; frontière contemporaine.":"Indicative location of the UNESCO property; contemporary boundary."}</p></> : <ParksMap/>}
     </section>
     <div className="mt-16 space-y-14">{entry.chapters.map(([title,body],i)=><article key={i} className="animate-fade-up"><p className="overline">{t("story.chapter")} {i+1}</p><h2 className="font-serif text-3xl text-bone mt-3">{localizedValue(title,lang)}</h2><p className="text-bone/80 mt-5 text-lg font-light leading-relaxed">{localizedValue(body,lang)}</p></article>)}</div>
-    <EditorialDossier dossierId={gabon?"GA":"rosa-parks"}/>
+    <EditorialDossier dossierId={gabon?"lope-story":"parks-story"}/>
     <section className="mt-12 grid gap-4 md:grid-cols-2">
       {gabon ? <Link to="/country/gabon" className="museum-card p-5 text-gold hover:border-gold/50">{lang==="fr"?"Pays · Gabon":"Country · Gabon"} →</Link> : <>
         <Link to="/figure/rosa-parks" className="museum-card p-5 text-gold hover:border-gold/50">{lang==="fr"?"Figures · Rosa Parks":"Figures · Rosa Parks"} →</Link>

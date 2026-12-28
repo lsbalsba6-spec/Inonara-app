@@ -173,6 +173,11 @@ export const DiasporaDetail = () => {
     ? d.coords.map(Number)
     : null;
 
+  const documentedRoutes=routes.filter(r=>r.diaspora_id===d.id||String(r.id).startsWith("diaspora-"+d.id+"-"));
+  const routeEndpoints=documentedRoutes.flatMap(r=>Array.isArray(r.points)&&r.points.length>=2?[
+    {id:r.id+"-origin",name:{fr:"Départ · "+displayValue(r.name,"fr"),en:"Departure · "+displayValue(r.name,"en")},lat:r.points[0]?.[0],lon:r.points[0]?.[1],kind:"origin"},
+    {id:r.id+"-arrival",name:{fr:"Arrivée · "+displayValue(r.name,"fr"),en:"Arrival · "+displayValue(r.name,"en")},lat:r.points[r.points.length-1]?.[0],lon:r.points[r.points.length-1]?.[1],kind:"settlement"}
+  ]:[]);
   const renderList = (values = [], prefix) => (
     <ul className="list-disc pl-5 space-y-1">
       {(Array.isArray(values) ? values : []).map((value, index) => (
@@ -202,8 +207,8 @@ export const DiasporaDetail = () => {
         <div className="grid lg:grid-cols-3 gap-10">
           <div className="lg:col-span-2">
            <ThematicMap title={lang==="fr"?"Origines, déplacements et implantations":"Origins, movement and settlement"}
-             points={[...(coords?[{id:d.id,name:d.name,lat:coords[0],lon:coords[1],kind:"settlement"}]:[]),...(d.id==="african-american"?COUNTRY_PLACES.US.filter(p=>["montgomery","chicago","detroit","new-orleans","new-york","charleston"].includes(p.id)).map(p=>({...p,kind:"settlement"})):[])]}
-             routes={routes.filter(r=>r.diaspora_id===d.id||String(r.id).startsWith("diaspora-"+d.id+"-")).map(r=>({...r,kind:r.migration_type||"route"}))} />
+             points={[...routeEndpoints,...(coords?[{id:d.id,name:d.name,lat:coords[0],lon:coords[1],kind:"settlement"}]:[]),...(d.id==="african-american"?COUNTRY_PLACES.US.filter(p=>["montgomery","chicago","detroit","new-orleans","new-york","charleston"].includes(p.id)).map(p=>({...p,kind:"settlement"})):[])]}
+             routes={documentedRoutes.map(r=>({...r,kind:r.migration_type||"route"}))} />
           </div>
           <div className="space-y-6">
             {(d.origin_routes?.length ?? 0) > 0 && <Block label={t("section.origin_routes")}>{renderList(d.origin_routes, "route")}</Block>}

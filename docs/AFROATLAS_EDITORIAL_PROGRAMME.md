@@ -25,7 +25,7 @@ Zoom progressif : couches de labels du fond cartographique, seuils des marqueurs
 
 ## État de cette livraison
 - Répertoire géographique mondial : 249 codes ISO présents dans les données locales ; deux ensembles, Afrique et monde/diasporas, tri alphabétique, recherche. Un index ne vaut pas dossier historique. Certains petits territoires n'ont pas de polygone dans Natural Earth 50m.
-- Dossiers approfondis FR : Gabon, États-Unis, Fang, diaspora afro-américaine, Mali médiéval, Rosa Parks, soul food, origines humaines. Des visuels d'archives/licences ont été ajoutés aux dossiers Gabon, Mali et Rosa Parks ; les autres nécessitent des illustrations supplémentaires. Traductions éditoriales complètes à faire.
+- Dossiers approfondis FR : Gabon, États-Unis, Fang, diaspora afro-américaine, Mali médiéval, Rosa Parks, soul food, origines humaines, Brésil ; quatre dossiers narratifs distincts (Lopé-Okanda, Montgomery–Detroit, Mansa Musa et Grande Migration). 41 chapitres au total. Des visuels d'archives/licences ont été ajoutés aux dossiers Gabon, Mali et Rosa Parks ; les autres nécessitent des illustrations supplémentaires. Traductions éditoriales complètes à faire.
 - Carte narrative synchronisée pour les récits localement renseignés ; autres récits et trajets historiques encore à documenter.
 - Comparaison : repères chronologiques des fiches et essai Mali–Songhaï ; les autres paires nécessitent des analyses éditoriales originales.
 - Aucun corpus exhaustif ne peut être considéré comme achevé : les dossiers et données préexistants sont conservés.

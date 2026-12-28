@@ -140,8 +140,8 @@ const BESPOKE_COUNTRY_CONTENT = {
       {
         heading: { fr: "Migration fang (XIXe siècle)", en: "Fang migration (19th century)" },
         body: {
-          fr: "Les Fang sont observés en migration vers 1856 par Paul du Chaillu et atteignent l'estuaire vers 1860. Contrairement aux Orungu et Mpongwè côtiers, ils ont généralement refusé de participer à la traite négrière.",
-          en: "Paul du Chaillu observed Fang groups moving through the region around 1856, and they reached the estuary around 1860. In contrast with coastal Orungu and Mpongwè commercial networks, Fang communities are generally described as having resisted participation in the Atlantic slave trade.",
+          fr: "Les Fang sont observés en migration vers 1856 par Paul du Chaillu et atteignent l'estuaire vers 1860. Les relations des différentes communautés avec les réseaux commerciaux et la traite doivent être étudiées selon les périodes et les lieux.",
+          en: "Paul du Chaillu observed Fang groups moving through the region around 1856, and they reached the estuary around 1860. Different communities’ relations to commercial and slave-trading networks require study by place and period.",
         },
       },
       {
@@ -324,7 +324,7 @@ function CountryDetailContent({ id }) {
         <p className="text-xs text-bone/55 mt-3">{lang === "fr" ? "Zoomez pour découvrir les localités et les détails géographiques." : "Zoom to explore local geography."}</p>
       </section>}
       {!getCountryMapMeta(countryIso) && <p className="text-bone/60 mb-6">{lang==="fr"?"Le contour de ce territoire n’est pas disponible dans les données cartographiques locales.":"This territory’s outline is unavailable in the local map dataset."}</p>}
-      {!originCountry && !genericDiasporaMatches.length && !["US","GA"].includes(countryIso) && <p className="text-bone/60 mb-6">{lang==="fr"?"Fiche géographique ouverte ; corpus historique et diasporique à documenter.":"Geographic entry available; historical and diaspora corpus awaiting research."}</p>}
+      {!originCountry && !genericDiasporaMatches.length && !["US","GA","BR"].includes(countryIso) && <p className="text-bone/60 mb-6">{lang==="fr"?"Fiche géographique ouverte ; corpus historique et diasporique à documenter.":"Geographic entry available; historical and diaspora corpus awaiting research."}</p>}
       <EditorialDossier dossierId={countryIso} />
       {originCountry && (
         <div className="space-y-6">

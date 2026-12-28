@@ -14,6 +14,10 @@ const S={
  mali:["Metropolitan Museum — Trans-Saharan Gold Trade","https://www.metmuseum.org/essays/the-trans-saharan-gold-trade-7th-14th-century"],
  human:["Smithsonian — Homo sapiens","https://humanorigins.si.edu/evidence/human-fossils/species/homo-sapiens"],
  human2:["Smithsonian — Our species arose at least 300,000 years ago","https://humanorigins.si.edu/research/whats-hot-human-origins/our-species-arose-least-300000-years-ago"],
+ valongo:["UNESCO — Valongo Wharf","https://whc.unesco.org/en/list/1548"],
+ valongoMemory:["UNESCO — Washing of the Valongo Wharf","https://whc.unesco.org/en/canopy/valongo/"],
+ quilombo:["IBGE — O Brasil Quilombola, Censo 2022","https://www.ibge.gov.br/brasil-quilombola/"],
+ capoeira:["UNESCO — Capoeira circle","https://ich.unesco.org/en/RL/capoeira-00892"],
  earth:["USGS — What was Pangea?","https://www.usgs.gov/faqs/what-was-pangea"]
 };
 const ch=(title,body,sources,visual)=>({title,body,sources:sources.map(k=>S[k]),visual});
@@ -137,5 +141,71 @@ export const DOSSIERS={
  "Les migrations de l’espèce humaine vers l’Eurasie et d’autres régions précèdent largement le développement des sociétés historiques contemporaines. Dans l’AfroAtlas, cette préhistoire commune forme le premier chapitre. Elle n’est pas un synonyme de diaspora africaine moderne, qui renvoie à des communautés et des expériences historiques spécifiques.",
  "Les cartes doivent conserver cette différence conceptuelle. Elles peuvent faire apparaître des zones de découverte et des corridors hypothétiques, mais ne doivent pas tracer des frontières ethniques actuelles sur un passé de centaines de milliers d’années."
  ],["human2","earth"])
+ ]}
+,
+ BR:{title:"Brésil : de l’Atlantique aux cultures afro-brésiliennes contemporaines",en:"Brazil: Atlantic histories and Afro-Brazilian cultures",chapters:[
+ ch("Un paysage atlantique de plusieurs régions",[
+ "Les relations entre territoires africains et brésiliens se constituent dans le contexte des empires coloniaux et de la traite. Il est essentiel de prendre en compte la diversité des régions de départ et des lieux d’arrivée. La côte du Brésil est un ensemble de ports, de paysages agricoles et de villes, dont les histoires ne sont pas interchangeables. Les données de SlaveVoyages permettent d'étudier ces relations sans supposer que tous les descendants partagent une même origine.",
+ "Rio de Janeiro illustre l'importance des vestiges matériels. Le quai de Valongo, construit au début du XIXe siècle, a été associé au débarquement de personnes africaines réduites en esclavage. Ce site archéologique, désormais reconnu par l’UNESCO, est aussi un lieu où se rencontrent mémoire, recherche et tourisme culturel."
+ ],["slave","valongo"]),
+ ch("Quilombos et territoires de mémoire",[
+ "Les quilombos sont souvent présentés comme une réalité close du passé esclavagiste. Les communautés quilombolas contemporaines montrent au contraire que la question de la mémoire, des liens communautaires et des droits fonciers demeure ouverte. Elles ne représentent pas l’intégralité de la population afro-brésilienne ; leur identité et leur inscription territoriale doivent être étudiées selon leurs propres catégories.",
+ "Le recensement démographique brésilien de 2022 constitue une étape majeure, car il identifie pour la première fois au sein du recensement les personnes quilombolas. Les données de l’IBGE permettent de passer de descriptions générales à une étude de lieux, de municipalités et de régions. Elles ne doivent pas être transformées en contours de peuplement exclusifs."
+ ],["quilombo"]),
+ ch("Patrimoine, transmission et création",[
+ "La capoeira articule musique, jeu, mouvement et apprentissage dans la roda. Son inscription au patrimoine culturel immatériel permet de la lire comme une pratique vivante plutôt que comme un simple spectacle touristique. La transmission par les maîtres et les groupes est un élément déterminant de son histoire. Elle constitue un champ d’étude à part entière, au-delà d’une mention dans la chronologie nationale.",
+ "La commémoration au quai de Valongo rappelle également que la mémoire peut prendre la forme de gestes collectifs et d'usages contemporains des lieux. Le musée virtuel doit donner accès à ces perspectives, sans remplacer la parole des communautés par un récit exclusivement institutionnel."
+ ],["capoeira","valongoMemory"],{label:"Du site matériel au patrimoine vivant",items:["Quai de Valongo","Communautés quilombolas","Roda de capoeira"],external:"https://ich.unesco.org/en/RL/capoeira-00892"})
+ ]},
+ "lope-story":{title:"Sur les traces du paysage de Lopé-Okanda",en:"Following the cultural landscape of Lopé-Okanda",chapters:[
+ ch("Commencer la visite par le paysage",[
+ "Observer le passage entre forêt et savane permet d’interroger les transformations anciennes de la région. La topographie conditionne les déplacements et les lieux d'occupation. Pour un parcours mémoriel, le paysage lui-même devient une source qui doit être mise en relation avec l’archéologie.",
+ "Le site du patrimoine mondial invite précisément à dépasser la séparation entre nature et culture. Il ne faut toutefois pas confondre les limites actuelles d’un parc protégé avec celles des territoires occupés autrefois."
+ ],["lope"]),
+ ch("Lire les traces archéologiques",[
+ "Une gravure rupestre, une trace métallurgique et des vestiges d’occupation ne racontent pas exactement la même chose. Leur datation et leur emplacement permettent de travailler sur des questions différentes : les gestes techniques, les déplacements ou les relations entre les populations et le milieu.",
+ "Ce parcours invite à lire les lieux comme des archives. Leur interprétation réclame une confrontation entre observations, datations et recherches historiques, sans déduire une identité contemporaine à partir d’un signe ancien."
+ ],["lope"]),
+ ch("De la recherche à la transmission",[
+ "Préserver le site, ses vestiges et le cadre naturel est indispensable à la transmission. Un itinéraire de visite responsable doit tenir compte des conditions d’accès, des guides et de la protection du patrimoine. Le dossier du [Gabon](/country/gabon) replace ce paysage dans une histoire nationale et transfrontalière plus vaste."
+ ],["lope"])
+ ]},
+ "parks-story":{title:"Montgomery, Detroit, Washington : trois lieux, une histoire collective",en:"Montgomery, Detroit, Washington: a collective history",chapters:[
+ ch("Montgomery : l’espace public au quotidien",[
+ "Suivre une histoire à partir d’une ville permet de regarder l’espace public autrement. Le bus de Montgomery constitue le point de départ de ce parcours : les transports urbains rendent concrètes les règles de ségrégation et l'inégalité dans la vie quotidienne. Le boycott a transformé l'usage de cet espace en enjeu collectif.",
+ "Le [portrait de Rosa Parks](/figure/rosa-parks) développe le parcours biographique distinct de ce récit géographique. Ici, l'attention porte sur les lieux et sur la manière dont un événement local devient un enjeu politique."
+ ],["parks"]),
+ ch("Detroit : mobilité et continuité",[
+ "En suivant le déplacement de 1957 jusqu’à Detroit, la carte change d'échelle. Elle permet de rapprocher le parcours d'une famille de l’histoire des migrations afro-américaines. Il faut cependant éviter de supposer qu’elle empruntait un itinéraire précis : les deux villes sont des repères documentaires.",
+ "Cette installation permet de lire la continuité de la mobilisation au-delà des frontières du Sud. Les discriminations changent de formes et de contextes, alors que le travail politique se poursuit."
+ ],["detroit","great"]),
+ ch("Washington : des revendications à l’échelle nationale",[
+ "La participation de Rosa Parks à la marche sur Washington en 1963 relie des histoires locales à une mobilisation nationale. Les lieux de commémoration rendent visibles ce passage de l’action collective de quartier aux espaces du pouvoir politique.",
+ "Le parcours ne s’arrête pas à Washington : l’histoire de la [diaspora afro-américaine](/diaspora/african-american) ouvre des pistes pour explorer la vie associative, l'emploi et les cultures qui continuent à se transformer."
+ ],["detroit"])
+ ]},
+ "mansa-story":{title:"Le pèlerinage de Mansa Musa : une lecture des sources et des lieux",en:"Mansa Musa's pilgrimage: reading places and sources",chapters:[
+ ch("Du Manden vers les réseaux du désert",[
+ "Le récit commence dans le contexte politique du Mali médiéval, dont les lieux de pouvoir et limites demeurent discutés. Il est préférable de représenter le Manden comme un repère régional que d'assigner à l'empire une capitale incontestable. Le pèlerinage mobilise des relations commerciales et religieuses qui préexistent au voyage."
+ ],["mali"]),
+ ch("Le Caire et la péninsule Arabique",[
+ "L’arrivée du souverain au Caire en 1324-1325 est un épisode documenté de ses relations avec le monde méditerranéen et islamique. Les textes évoquant son or doivent être lus comme des témoignages situés ; ils ne sont pas un bilan comptable moderne de l’économie malienne.",
+ "La destination du pèlerinage est La Mecque. La carte lie ces étapes à une chronologie sans prétendre restituer intégralement la route des caravanes à travers le Sahara."
+ ],["mali"]),
+ ch("Une image qui voyage après le souverain",[
+ "Le dessin de Mansa Musa dans l’Atlas catalan de 1375 est une autre forme de déplacement : la circulation d’une représentation de sa richesse et de sa souveraineté. Il faut distinguer la date de la représentation et celle du voyage. Le [dossier du Mali médiéval](/civilization/mali) approfondit l’histoire politique et économique de l’empire."
+ ],["mali"])
+ ]},
+ "great-migration-story":{title:"La Grande Migration : lire les villes et les réseaux",en:"The Great Migration: cities and networks",chapters:[
+ ch("Quitter le Sud",[
+ "Les départs de familles afro-américaines du Sud ne constituent pas une seule vague ou un seul itinéraire. Le mouvement s'accélère autour des transformations économiques liées à la Première Guerre mondiale. Les lettres, les journaux et les témoignages peuvent montrer comment des projets de départ se construisent concrètement."
+ ],["great"]),
+ ch("Chicago, Harlem et Detroit",[
+ "Chicago permet d’interroger le travail industriel et les réseaux d'accueil. Harlem ouvre un autre champ, celui des institutions artistiques et de la création littéraire. Detroit relie les migrations à l'économie industrielle et aux luttes pour l’égalité. Ce sont des repères illustratifs : chaque ville possède une trajectoire propre.",
+ "La vie au Nord n'efface pas les discriminations, notamment en matière de logement ou d'accès aux emplois. La comparaison des villes doit montrer les ouvertures et les contraintes simultanées."
+ ],["great"]),
+ ch("Des liens qui survivent au départ",[
+ "Les déplacements n'effacent pas la mémoire des lieux d'origine. Les recettes familiales, les pratiques religieuses et les liens de parenté circulent avec les personnes. Le [dossier soul food](/culture?topic=soul-food) et la [diaspora afro-américaine](/diaspora/african-american) permettent d'approfondir cette dimension culturelle."
+ ],["food","great"])
  ]}
 };
