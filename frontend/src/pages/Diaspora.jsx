@@ -194,7 +194,7 @@ export const DiasporaDetail = () => {
       </div>
 
       <div className="max-w-[1400px] mx-auto px-6 md:px-10 py-16">
-        {/(african american|afro american|afro americain|african-american|afro-américain)/i.test(searchableText(d.name)) && <Link to="/museum?dossier=afro-us" className="inline-flex mb-6 border border-gold/40 rounded-full px-4 py-2 text-gold text-sm" data-testid="diaspora-museum-link">{lang === "fr" ? "Explorer ce parcours au musée interactif →" : "Explore this journey in the interactive museum (FR) →"}</Link>}
+        {/african[ -]american|afro[ -]american|afro[ -]americain/.test(searchableText(d.name).normalize("NFD").replace(/[\u0300-\u036f]/g,"")) && <Link to="/story/rosa-parks-montgomery-detroit" className="museum-card block p-6 mb-8 hover:border-gold/50"><p className="overline">{lang==="fr"?"Récit · Droits civiques":"Story · Civil rights"}</p><p className="font-serif text-2xl text-bone mt-2">Rosa Parks : {lang==="fr"?"de Montgomery à Detroit":"from Montgomery to Detroit"} →</p></Link>}
         <div className="grid lg:grid-cols-3 gap-10">
           {coords && (
             <div className="lg:col-span-2 aspect-[16/9]">

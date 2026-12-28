@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import {
+  fetchCountries,
   fetchHistoricalPolities,
   fetchDiaspora,
   fetchRoutes,
@@ -11,6 +12,8 @@ import {
 } from "../lib/api";
 import { ATLAS_COLORS } from "../lib/designTokens";
 import { localizedValue } from "../lib/contentSort";
+import CountryShapeMap, { getCountryMapMeta } from "../components/CountryShapeMap";
+import { GABON_PLACES } from "../data/memoryPlaces";
 import CountryMiniMap from "../components/CountryMiniMap";
 import CountryDossierView from "../components/CountryDossierView";
 import { useI18n } from "../i18n";
@@ -42,7 +45,7 @@ const COPY = {
     editorial: "This page uses content already validated on the site. Master dossiers are published progressively, country by country.",
     explore: "Explore this country across AfroAtlas",
     exploreLead: "Continue through connected histories, peoples, cultures, migrations and places.",
-    museum: "Interactive museum (FR)", atlas: "Atlas", timeline: "Timeline", peoples: "Peoples", culture: "Culture", diasporaExplore: "Diaspora", figures: "Figures",
+    atlas: "Atlas", timeline: "Timeline", peoples: "Peoples", culture: "Culture", diasporaExplore: "Diaspora", figures: "Figures",
   },
   fr: {
     unavailable: "Page non encore disponible",
@@ -60,7 +63,7 @@ const COPY = {
     editorial: "Cette page utilise le contenu déjà validé du site. Les dossiers maîtres sont publiés progressivement pays par pays.",
     explore: "Explorer ce pays dans AfroAtlas",
     exploreLead: "Poursuivre à travers les histoires, peuples, cultures, migrations et lieux liés.",
-    museum: "Musée interactif", atlas: "Atlas", timeline: "Chronologie", peoples: "Peuples", culture: "Culture", diasporaExplore: "Diaspora", figures: "Personnalités",
+    atlas: "Atlas", timeline: "Chronologie", peoples: "Peuples", culture: "Culture", diasporaExplore: "Diaspora", figures: "Personnalités",
   },
 };
 
@@ -79,9 +82,7 @@ function TranslatedInline({ text }) {
 function CountryExploreLinks({ countryName, copy }) {
   if (!countryName) return null;
   const q = encodeURIComponent(countryName);
-  const museumId = ({gabon:"gabon", "united-states":"usa", "united-states-of-america":"usa", "etats-unis":"usa", "etats-unis-d-amerique":"usa"})[slugify(countryName)];
   const items = [
-    ...(museumId ? [[`/museum?dossier=${museumId}`, copy.museum]] : []),
     ["/atlas", copy.atlas],
     [`/timeline?q=${q}`, copy.timeline],
     [`/people?q=${q}`, copy.peoples],
@@ -189,6 +190,10 @@ const BESPOKE_COUNTRY_CONTENT = {
 
 export default function CountryDetail() {
   const { id } = useParams();
+  return <CountryDetailContent key={id} id={id} />;
+}
+
+function CountryDetailContent({ id }) {
   const { lang, t } = useI18n();
   const copy = COPY[lang] || COPY.en;
   const [polities, setPolities] = useState([]);
@@ -198,12 +203,14 @@ export default function CountryDetail() {
   const [loadingGeneric, setLoadingGeneric] = useState(true);
   const [masterDossier, setMasterDossier] = useState(null);
   const [dossierIndex, setDossierIndex] = useState([]);
+  const [countryRegistry, setCountryRegistry] = useState([]);
 
   useEffect(() => {
     fetchHistoricalPolities().then(setPolities).catch(() => {});
     fetchDiaspora().then(setAllDiaspora).catch(() => {});
     fetchRoutes().then(setRoutes).catch(() => {});
     fetchCountryDossiers().then(setDossierIndex).catch(() => {});
+    fetchCountries().then(setCountryRegistry).catch(() => {});
   }, []);
 
   const bespoke = BESPOKE_COUNTRY_CONTENT[id];
@@ -241,6 +248,8 @@ export default function CountryDetail() {
   }, [id, bespoke, dossierIndex]);
 
   const genericDiasporaMatches = allDiaspora.filter((d) => slugify(d.country) === id);
+  const countryRecord = countryRegistry.find((record) => slugify(record.display_name || record.name || record.iso2) === id);
+  const countryIso = originCountry?.country_iso2 || countryRecord?.iso2 || genericDiasporaMatches[0]?.country_iso2 || (id === "gabon" ? "GA" : null);
 
   if (loadingGeneric) {
     return <div className="pt-[120px] text-center text-bone/50">{t("common.loading")}</div>;
@@ -269,7 +278,16 @@ export default function CountryDetail() {
       <div className="pt-[100px] pb-20 px-6 max-w-3xl mx-auto">
         <p className="overline text-gold mb-2">{copy.countryCentralAfrica}</p>
         <h1 className="font-serif text-4xl text-bone mb-8"><TranslatedInline text={bespoke.name} /></h1>
-        <CountryMiniMap polities={countryPolities} diasporaEntries={countryDiaspora} routes={countryRoutes} defaultYear={1900} />
+        {id === "gabon" ? <section className="mb-10">
+          <p className="overline">{lang === "fr" ? "Territoire" : "Territory"}</p>
+          <h2 className="font-serif text-3xl text-bone mt-3 mb-4">{lang === "fr" ? "Le Gabon, de l’Atlantique à l’intérieur" : "Gabon, from the Atlantic to the interior"}</h2>
+          <CountryShapeMap dossier={{ iso2: "GA", name: bespoke.name }} places={GABON_PLACES} compact />
+          <p className="text-xs text-bone/55 mt-3">{lang === "fr" ? "Frontières contemporaines. Zoomez pour révéler les localités ; cliquez sur les points pour les identifier." : "Contemporary borders. Zoom to reveal localities; click markers to identify them."}</p>
+          <Link to="/story/memoire-lope-okanda" className="museum-card block p-5 mt-5 group">
+            <p className="overline">{lang === "fr" ? "Patrimoine · Récit" : "Heritage · Story"}</p>
+            <p className="font-serif text-xl text-bone mt-2 group-hover:text-gold">{lang === "fr" ? "Sur les traces de l’Ogooué" : "Following the Ogooué valley"} →</p>
+          </Link>
+        </section> : <CountryMiniMap polities={countryPolities} diasporaEntries={countryDiaspora} routes={countryRoutes} defaultYear={1900} />}
         <div className="mt-10 space-y-8">
           {bespoke.sections.map((s, i) => (
             <div key={i}>
@@ -289,6 +307,11 @@ export default function CountryDetail() {
             ))}
           </div>
         </div>
+        {id === "gabon" && (countryRoutes.length > 0 || countryDiaspora.length > 0 || countryPolities.length > 0) && <section className="mt-12 pt-8 border-t border-[#2A2421]">
+          <h2 className="font-serif text-2xl text-bone mb-3">{lang === "fr" ? "Migrations et contexte historique" : "Migration and historical context"}</h2>
+          <p className="text-sm text-bone/60 mb-4">{lang === "fr" ? "Carte internationale, distincte du territoire national." : "International map, separate from the national territory."}</p>
+          <CountryMiniMap polities={countryPolities} diasporaEntries={countryDiaspora} routes={countryRoutes} defaultYear={1900} />
+        </section>}
         <CountryExploreLinks countryName={localizedValue(bespoke.name, lang)} copy={copy} />
         <div className="mt-12 pt-6 border-t border-[#2A2421]">
           <p className="overline text-bone/50 mb-2">{copy.sources}</p>
@@ -305,6 +328,11 @@ export default function CountryDetail() {
       <p className="overline text-gold mb-2">{originCountry ? copy.africanOrigin : copy.diaspora}</p>
       <h1 className="font-serif text-4xl text-bone mb-8"><TranslatedInline text={displayCountryName} /></h1>
 
+      {countryIso && getCountryMapMeta(countryIso) && <section className="mb-10">
+        <p className="overline mb-3">{lang === "fr" ? "Géographie contemporaine" : "Contemporary geography"}</p>
+        <CountryShapeMap dossier={{ iso2: countryIso, name: displayCountryName }} compact />
+        <p className="text-xs text-bone/55 mt-3">{lang === "fr" ? "Zoomez pour découvrir les localités et les détails géographiques." : "Zoom to explore local geography."}</p>
+      </section>}
       {originCountry && (
         <div className="space-y-6">
           <TranslatedText text={originCountry.summary} className="text-bone/80 leading-relaxed" />

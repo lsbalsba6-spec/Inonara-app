@@ -181,7 +181,7 @@ export const FigureDetail = () => {
         </div>
       </div>
       <div className="max-w-3xl mx-auto px-6 py-16 space-y-14">
-        {searchableText(f.name).includes("rosa parks") && <Link to="/museum?dossier=rosa" className="inline-flex border border-gold/40 rounded-full px-4 py-2 text-gold text-sm" data-testid="figure-museum-link">{lang === "fr" ? "Suivre sa trajectoire au musée interactif →" : "Follow her journey in the interactive museum (FR) →"}</Link>}
+        {searchableText(f.name).includes("rosa parks") && <Link to="/story/rosa-parks-montgomery-detroit" className="museum-card block p-6 text-gold hover:border-gold/50"><p className="overline">{lang==="fr"?"Parcours cartographique":"Map-based story"}</p><p className="font-serif text-2xl text-bone mt-2">{lang==="fr"?"De Montgomery à Detroit":"From Montgomery to Detroit"} →</p></Link>}
         {story && (
           <section>
             <p className="overline">{t("figure.story")}</p>

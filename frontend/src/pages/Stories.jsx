@@ -5,6 +5,7 @@ import { ArrowLeft, BookOpen, Volume2 } from "lucide-react";
 import { useI18n } from "../i18n";
 import { localizedValue, searchableText, sortChronologically } from "../lib/contentSort";
 import { SmartImage } from "../components/SmartImage";
+import { MemoryTrail, MemoryTrailsList, MEMORY_TRAILS, findMemoryTrails } from "../components/MemoryTrails";
 import { Translated } from "../lib/useTranslated";
 
 export const StoriesList = () => {
@@ -33,7 +34,7 @@ export const StoriesList = () => {
       <section className="mt-10 grid gap-4 md:grid-cols-3">
         <div className="rounded-xl border border-gold/20 bg-gold/[0.05] p-5">
           <p className="overline text-gold">{t("stories.corpus.label")}</p>
-          <p className="mt-2 font-serif text-3xl text-bone">{stories.length}</p>
+          <p className="mt-2 font-serif text-3xl text-bone">{stories.length + Object.keys(MEMORY_TRAILS).length}</p>
           <p className="mt-1 text-xs text-bone/50">{t("stories.corpus.copy")}</p>
         </div>
         <div className="rounded-xl border border-bone/10 bg-bone/[0.025] p-5">
@@ -49,9 +50,11 @@ export const StoriesList = () => {
       </section>
       <section className="mt-8 rounded-2xl border border-bone/10 bg-bone/[0.02] p-5">
         <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t("stories.search.placeholder")} className="w-full rounded-xl border border-bone/15 bg-ebony px-4 py-3 text-sm text-bone outline-none placeholder:text-bone/35 focus:border-gold/50" />
-        <p className="mt-4 text-xs text-bone/45">{visible.length} {visible.length > 1 ? t("stories.count.many") : t("stories.count.one")}</p>
+        <p className="mt-4 text-xs text-bone/45">{visible.length + findMemoryTrails(query).length} {visible.length + findMemoryTrails(query).length > 1 ? t("stories.count.many") : t("stories.count.one")}</p>
       </section>
 
+      <MemoryTrailsList query={query} />
+      {visible.length > 0 && <h2 className="font-serif text-3xl text-bone mt-12">{lang === "fr" ? "Récits historiques · ordre chronologique" : "Historical stories · chronological order"}</h2>}
       <div className="grid md:grid-cols-2 gap-6 mt-8">
         {visible.map((s) => (
           <Link key={s.id} to={`/story/${s.id}`} data-testid={`story-card-${s.id}`} className="museum-card overflow-hidden group block">
@@ -99,6 +102,11 @@ const StorySource = ({ source, lang }) => {
 };
 
 export const StoryDetail = () => {
+  const { id } = useParams();
+  return MEMORY_TRAILS[id] ? <MemoryTrail key={id} id={id} /> : <ExistingStoryDetail key={id} />;
+};
+
+const ExistingStoryDetail = () => {
   const { t, lang } = useI18n();
   const { id } = useParams();
   const [s, setS] = useState(null);

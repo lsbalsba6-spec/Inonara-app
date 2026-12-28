@@ -125,9 +125,6 @@ export default function CountryDossierView({ dossier }) {
     <div className="pt-[100px] pb-20 px-5 max-w-5xl mx-auto">
       <p className="overline text-gold mb-2">{copy.country} · {regionName}</p>
       <h1 className="font-serif text-4xl md:text-5xl text-bone">{countryName}</h1>
-      {["GA","US"].includes(String(dossier?.iso2 || "").toUpperCase()) && (
-        <Link to={`/museum?dossier=${String(dossier.iso2).toUpperCase() === "GA" ? "gabon" : "usa"}`} className="inline-flex mt-5 rounded-full border border-gold/40 px-4 py-2 text-sm text-gold hover:bg-gold/10" data-testid="country-museum-link">{lang === "fr" ? "Explorer au musée interactif →" : "Explore in the interactive museum (FR) →"}</Link>
-      )}
 
       <nav className="mt-8" aria-label={copy.navLabel}>
         <div className="flex gap-2 overflow-x-auto pb-3">

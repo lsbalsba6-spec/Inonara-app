@@ -60,7 +60,6 @@ const explorationCopy = {
       ["/stories", "Stories", "Enter source-grounded narrative journeys through places and periods."],
       ["/compare", "Compare", "Read civilizations side by side without flattening differences in time or place."],
       ["/atlas", "Atlas", "Explore the spatial connections between territories, routes and historical formations."],
-      ["/museum", "Interactive museum (French pilot)", "Explore linked stories, heritage sites and a contextual map."],
     ],
   },
   fr: {
@@ -78,7 +77,6 @@ const explorationCopy = {
       ["/stories", "Histoires", "Entre dans des récits documentés qui relient lieux, périodes et sources."],
       ["/compare", "Comparer", "Lis les civilisations côte à côte sans effacer leurs différences de temps et d’espace."],
       ["/atlas", "Atlas", "Explore les connexions spatiales entre territoires, routes et formations historiques."],
-      ["/museum", "Musée interactif", "Explore les dossiers reliés, les lieux de mémoire et la cartographie contextuelle."],
     ],
   },
 };
@@ -169,13 +167,6 @@ const Landing = () => {
               className="px-7 py-4 border border-gold/40 text-gold text-xs uppercase tracking-[0.25em] hover:bg-gold hover:text-ebony transition-colors"
             >
               {t("hero.cta2")}
-            </Link>
-            <Link
-              to="/museum"
-              data-testid="cta-explore-museum"
-              className="px-7 py-4 border border-gold/40 text-gold text-xs uppercase tracking-[0.25em] hover:bg-gold hover:text-ebony transition-colors flex items-center gap-3"
-            >
-              {lang === "fr" ? "Musée interactif" : "Interactive museum (FR)"} <ArrowRight size={14} />
             </Link>
           </motion.div>
         </div>

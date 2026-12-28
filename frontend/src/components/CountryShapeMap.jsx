@@ -1,12 +1,16 @@
-import { useMemo } from "react";
-import { CircleMarker, GeoJSON, Popup, Tooltip } from "react-leaflet";
+import { useMemo, useState } from "react";
+import { CircleMarker, GeoJSON, Popup, Tooltip, useMap, useMapEvents } from "react-leaflet";
+import { geoBounds } from "d3-geo";
 import { feature } from "topojson-client";
+import isoNumeric from "../data/iso-numeric.json";
 import worldTopo from "../data/world-countries-50m.json";
 import InonaraLeafletMap, { ZoomAwareLabel } from "./InonaraLeafletMap";
 import { localizedValue } from "../lib/contentSort";
 import { useI18n } from "../i18n";
 
 const COUNTRY_META = {
+  US: { numeric: "840", bounds: [[18.8, -179.9], [71.6, -66.5]], center: [39.5, -98.5] },
+  GA: { numeric: "266", bounds: [[-4.1, 8.3], [2.4, 14.7]], center: [-0.75, 11.7] },
   NA: { numeric: "516", bounds: [[-29.3, 11.4], [-16.7, 25.5]], center: [-22.1, 17.1] },
   BW: { numeric: "072", bounds: [[-27.2, 19.7], [-17.6, 29.5]], center: [-22.2, 24.7] },
   ZA: { numeric: "710", bounds: [[-35.2, 16.0], [-22.0, 33.2]], center: [-29.0, 24.0] },
@@ -29,15 +33,28 @@ const KIND_STYLE = {
   mountain: { color: "#7A6A58", fillColor: "#D7C6AA", radius: 5 },
 };
 
-export function getCountryMapMeta(iso2) {
-  return COUNTRY_META[String(iso2 || "").toUpperCase()] || null;
+let countryFeatures;
+const derivedMeta = new Map();
+export function getCountryFeature(iso2) {
+  const code = String(iso2 || "").toUpperCase();
+  const numeric = COUNTRY_META[code]?.numeric || isoNumeric[code];
+  if (!numeric) return null;
+  countryFeatures ||= new Map(feature(worldTopo, worldTopo.objects.countries).features.map(item => [String(item.id).padStart(3, "0"), item]));
+  return countryFeatures.get(numeric) || null;
 }
 
-export function getCountryFeature(iso2) {
-  const meta = getCountryMapMeta(iso2);
-  if (!meta) return null;
-  const countries = feature(worldTopo, worldTopo.objects.countries).features;
-  return countries.find((item) => String(item.id).padStart(3, "0") === meta.numeric) || null;
+export function getCountryMapMeta(iso2) {
+  const code = String(iso2 || "").toUpperCase();
+  if (COUNTRY_META[code]) return COUNTRY_META[code];
+  if (derivedMeta.has(code)) return derivedMeta.get(code);
+  const outline = getCountryFeature(code);
+  if (!outline) return null;
+  const [[west, south], [east, north]] = geoBounds(outline);
+  // Do not display a misleading cropped territory across the date line.
+  if (![west, south, east, north].every(Number.isFinite) || east <= west || east - west > 180) return null;
+  const meta = { numeric: isoNumeric[code], bounds: [[south, west], [north, east]], center: [(south+north)/2, (west+east)/2] };
+  derivedMeta.set(code, meta);
+  return meta;
 }
 
 function normalizePlace(place = {}) {
@@ -45,6 +62,17 @@ function normalizePlace(place = {}) {
   const lon = Number(place.lon ?? place.longitude ?? coordinates?.[0]);
   const lat = Number(place.lat ?? place.latitude ?? coordinates?.[1]);
   return { ...place, lon, lat, displayName: place.name || place.label || place.title || "" };
+}
+
+function PlaceMarker({ permanent, detailZoom, label, ...props }) {
+  const map = useMap();
+  const [zoom, setZoom] = useState(map.getZoom());
+  useMapEvents({ zoomend: event => setZoom(event.target.getZoom()) });
+  const visible = permanent || zoom >= detailZoom;
+  return <CircleMarker {...props}>
+    <Tooltip key={visible ? "label" : "hover"} permanent={visible} direction="top" offset={[0,-5]}>{label}</Tooltip>
+    <Popup><strong>{label}</strong></Popup>
+  </CircleMarker>;
 }
 
 export default function CountryShapeMap({
@@ -56,6 +84,7 @@ export default function CountryShapeMap({
   boundsOverride,
   minZoom,
   children,
+  scrollWheelZoom = false,
 }) {
   const { lang } = useI18n();
   const iso2 = dossier?.iso2;
@@ -68,8 +97,10 @@ export default function CountryShapeMap({
 
   return (
     <InonaraLeafletMap
+      key={iso2}
       bounds={boundsOverride || meta.bounds}
-      minZoom={minZoom ?? (compact ? 3 : 4)}
+      scrollWheelZoom={scrollWheelZoom}
+      minZoom={minZoom ?? ((meta.bounds[1][1] - meta.bounds[0][1] > 45) ? 1 : (compact ? 3 : 4))}
       maxZoom={12}
       ariaLabel={countryName}
       className={className || (compact ? "h-[300px] w-full md:h-[360px]" : "h-[560px] w-full md:h-[680px]")}
@@ -82,7 +113,7 @@ export default function CountryShapeMap({
       )}
 
       {showCountryLabel && meta.center && countryName && (
-        <ZoomAwareLabel position={meta.center} minZoom={compact ? 3 : 4} priority="primary">
+        <ZoomAwareLabel position={meta.center} minZoom={compact ? 3 : 4} maxZoom={iso2 === "GA" ? 5 : 7} priority="primary">
           {countryName}
         </ZoomAwareLabel>
       )}
@@ -91,16 +122,16 @@ export default function CountryShapeMap({
         const style = KIND_STYLE[place.kind] || KIND_STYLE.city;
         const label = localizedValue(place.displayName, lang);
         const permanent = place.kind === "capital";
+        const detailZoom = place.minZoom ?? (place.kind === "heritage" ? 7 : 8);
         return (
-          <CircleMarker
+          <PlaceMarker
             key={place.id || `${label}-${index}`}
+            permanent={permanent} detailZoom={detailZoom} label={label}
             center={[place.lat, place.lon]}
             radius={style.radius}
             pathOptions={{ color: style.color, fillColor: style.fillColor, fillOpacity: 0.95, weight: 2 }}
           >
-            <Tooltip permanent={permanent} direction="top" offset={[0, -5]}>{label}</Tooltip>
-            <Popup><strong>{label}</strong></Popup>
-          </CircleMarker>
+          </PlaceMarker>
         );
       })}
 
