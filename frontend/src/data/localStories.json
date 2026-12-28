@@ -1,0 +1,291 @@
+[
+  {
+    "id": "mansa-musa-hajj",
+    "title": "The Pilgrimage of Mansa Musa",
+    "civilization_id": "mali",
+    "era": "1324 CE",
+    "summary": "How the Mansa of Mali turned a pilgrimage into a diplomatic and economic event remembered across three continents.",
+    "chapters": [
+      {
+        "heading": "Departure from Niani",
+        "body": "In 1324, Mansa Musa set out across the Sahara with a caravan that contemporary chroniclers numbered in the tens of thousands. The procession carried staff, scholars, and a great quantity of gold to fund the journey and the charity expected of a pilgrim king."
+      },
+      {
+        "heading": "Arrival in Cairo",
+        "body": "The Mamluk historian al-Umari, writing about a decade later, reported that Mansa Musa's spending in Cairo so flooded the local market with gold that its value fell sharply and took years to recover. He met with Sultan al-Nasir Muhammad and was widely received as a sovereign of the highest rank."
+      },
+      {
+        "heading": "Mecca and Medina",
+        "body": "After completing the rites of the Hajj, Musa returned by way of Cairo accompanied by scholars and architects, including, by some accounts, the Andalusian poet and architect Abu Ishaq al-Sahili, who is associated with later building projects in Timbuktu."
+      },
+      {
+        "heading": "Legacy on the Catalan Atlas",
+        "body": "Half a century later, in 1375, the Majorcan cartographer Abraham Cresques depicted Mansa Musa on the Catalan Atlas holding a golden nugget — a sign of how vividly the memory of his journey persisted in European geographic imagination."
+      }
+    ],
+    "sources": [
+      "al-Umari, Masalik al-absar",
+      "Ibn Khaldun, Muqaddimah",
+      "Catalan Atlas (1375)"
+    ]
+  },
+  {
+    "id": "out-of-africa",
+    "title": "Out of Africa",
+    "civilization_id": null,
+    "era": "c. 70,000 BCE",
+    "summary": "The current scientific consensus on how anatomically modern humans expanded from Africa across the globe, and what oral traditions add to the story.",
+    "chapters": [
+      {
+        "heading": "Anatomically Modern Humans",
+        "body": "Fossils from Jebel Irhoud in Morocco (c. 300,000 BP) and Omo Kibish in Ethiopia (c. 195,000 BP) are among the earliest remains attributed to Homo sapiens. Genetic and archaeological evidence supports an African origin for our species."
+      },
+      {
+        "heading": "The Major Dispersal",
+        "body": "Most genetic studies date a major out-of-Africa dispersal to roughly 70,000–60,000 years ago, with earlier excursions attested by sites such as Misliya Cave in present-day Israel (c. 180,000 BP)."
+      },
+      {
+        "heading": "Encounters",
+        "body": "Modern humans interbred with Neanderthals and Denisovans; most people outside sub-Saharan Africa carry small amounts of Neanderthal DNA, and many populations in Oceania also carry Denisovan ancestry."
+      },
+      {
+        "heading": "Oral Traditions",
+        "body": "Many African societies preserve detailed origin narratives — Dogon, Yoruba, San — that are cultural and spiritual heritage in their own right. We present them as such, separately from the genetic and archaeological record."
+      }
+    ],
+    "sources": [
+      "Hublin et al., Nature 2017 (Jebel Irhoud)",
+      "Mallick et al., Nature 2016 (SGDP)"
+    ]
+  },
+  {
+    "id": "middle-passage",
+    "title": "The Middle Passage",
+    "civilization_id": null,
+    "era": "16th–19th c.",
+    "summary": "An evidence-based account of the transatlantic crossing — its scale, conditions, resistance, and the demographic transformation of the Americas.",
+    "chapters": [
+      {
+        "heading": "Scale",
+        "body": "The Trans-Atlantic Slave Trade Database (Slavevoyages.org) records roughly 36,000 documented voyages between 1514 and 1866, embarking an estimated 12.5 million Africans. About 10.7 million disembarked in the Americas; the difference reflects the staggering mortality of the crossing."
+      },
+      {
+        "heading": "The Ships",
+        "body": "Slavers were typically modified merchant vessels packed below decks. Voyages averaged six to ten weeks from West and West-Central African coasts; mortality on the passage averaged roughly 12–15% across the period, varying by route and era."
+      },
+      {
+        "heading": "Resistance",
+        "body": "Shipboard insurrections are documented on hundreds of voyages — the Amistad case of 1839 being the most famous. Once in the Americas, enslaved Africans built maroon societies from Palmares in Brazil (which lasted nearly a century) to the Saramaka and Ndyuka of Suriname."
+      },
+      {
+        "heading": "Abolition",
+        "body": "British abolition of the trade in 1807, U.S. abolition in 1808, and Brazilian abolition in 1850–88 progressively closed the legal trade. Smuggling continued for decades. The last documented voyage (the Clotilda) arrived in Mobile, Alabama in 1860."
+      }
+    ],
+    "sources": [
+      "Slavevoyages.org (Trans-Atlantic Slave Trade Database)",
+      "David Eltis & David Richardson, 'Atlas of the Transatlantic Slave Trade' (2010)"
+    ]
+  },
+  {
+    "id": "how-jazz-was-born",
+    "title": "How Jazz Was Born",
+    "civilization_id": null,
+    "era": "Late 19th — early 20th c.",
+    "summary": "A grounded history of how West and Central African musical traditions, blended with European harmony in New Orleans, produced the most influential genre of the 20th century.",
+    "chapters": [
+      {
+        "heading": "Roots in West Africa",
+        "body": "Call-and-response phrasing, polyrhythm, blue notes, and improvisation across a shared groove are all features of West and Central African musical traditions. Enslaved Africans carried these structural habits across the Atlantic, where they survived in field hollers, work songs, ring shouts, and the spirituals."
+      },
+      {
+        "heading": "Congo Square",
+        "body": "In antebellum New Orleans, the city's unusual Code Noir allowed enslaved people to gather on Sundays at Place des Nègres (Congo Square). Travelers documented drumming, dancing, and an instrumental vocabulary that combined African, Caribbean, and European elements."
+      },
+      {
+        "heading": "Blues, Ragtime, and the New Sound",
+        "body": "After Reconstruction, the blues emerged in the Mississippi Delta, ragtime in Sedalia and St. Louis (Scott Joplin's 'Maple Leaf Rag' was published in 1899). New Orleans brass bands fused these with marches and dance music. By the 1910s, players like Buddy Bolden, Joe 'King' Oliver, and the young Louis Armstrong were doing something new."
+      },
+      {
+        "heading": "Global Reach",
+        "body": "The first jazz recording (Original Dixieland Jass Band) appeared in 1917. Within fifteen years, Duke Ellington was leading at the Cotton Club, and jazz had reached Paris, Berlin, Shanghai, and Bombay. It became the substrate for almost every popular-music genre that followed — rhythm and blues, soul, rock, funk, hip-hop."
+      }
+    ],
+    "sources": [
+      "Gunther Schuller, 'Early Jazz' (1968)",
+      "Ned Sublette, 'The World That Made New Orleans' (2008)",
+      "Library of Congress, American Folklife Center"
+    ]
+  },
+  {
+    "id": "trans-saharan-trade-story",
+    "title": "Gold, Salt, and Camels — the Trans-Saharan Trade",
+    "civilization_id": null,
+    "era": "c. 700–1500 CE",
+    "summary": "How camel caravans turned the world's largest desert into a highway, linking West African gold to the Mediterranean world for eight centuries.",
+    "chapters": [
+      {
+        "heading": "The Camel Changes Everything",
+        "body": "The introduction of the camel to the Sahara, fully established by the early centuries CE, transformed a nearly impassable desert into a navigable trade corridor. Caravans of hundreds or even thousands of camels could now cross distances that had previously taken enormous risk on foot or with horses."
+      },
+      {
+        "heading": "Gold for Salt",
+        "body": "West African kingdoms — first Ghana, then Mali and Songhai — controlled access to gold fields near the Senegal and Niger rivers. Salt, desperately needed for diet and food preservation but scarce south of the desert, moved the opposite direction from mines like Taghaza. The exchange was so central that chroniclers described it as trading gold for salt, ounce for ounce in value at times."
+      },
+      {
+        "heading": "Cities Born of Trade",
+        "body": "Timbuktu, Gao, and Djenné grew wealthy and cosmopolitan as caravan termini, attracting scholars, architects, and merchants from across the Islamic world. Timbuktu's Sankore mosque-university became a center of manuscript scholarship studied by historians today."
+      },
+      {
+        "heading": "Decline",
+        "body": "From the late 15th century, Portuguese ships began reaching West African coasts directly by sea, gradually redirecting trade away from the overland routes. Combined with political fragmentation after the fall of Songhai in 1591, the trans-Saharan network's centrality slowly diminished, though caravan trade continued in reduced form into the 20th century."
+      }
+    ],
+    "sources": [
+      "Standard historiography of the Ghana, Mali and Songhai empires",
+      "E.W. Bovill, 'The Golden Trade of the Moors' (1958)"
+    ]
+  },
+  {
+    "id": "bantu-expansion-story",
+    "title": "The Long Walk — the Bantu Expansion",
+    "civilization_id": null,
+    "era": "c. 1500 BCE – 500 CE",
+    "summary": "Over two thousand years, Bantu-language speakers and their farming, ironworking way of life spread from a small homeland to cover most of the southern half of Africa.",
+    "chapters": [
+      {
+        "heading": "A Homeland Near Nigeria and Cameroon",
+        "body": "Linguists trace the roughly 500 related Bantu languages spoken today back to a common ancestor spoken in a relatively small region near the Nigeria-Cameroon border, several thousand years ago."
+      },
+      {
+        "heading": "Farming and Iron",
+        "body": "Unlike earlier hunter-gatherer populations, Bantu-speaking communities practiced agriculture and, from roughly the last millennium BCE, ironworking — technologies that allowed population growth and gradual expansion into new territory across Central Africa's rainforest and savanna."
+      },
+      {
+        "heading": "Two Streams",
+        "body": "Archaeological and linguistic evidence suggests the expansion followed at least two broad paths: one south through the Congo rainforest, another east and then south through the African Great Lakes region, eventually reconverging in southern Africa."
+      },
+      {
+        "heading": "A Continent Transformed",
+        "body": "By roughly 500 CE, Bantu-speaking peoples and their languages predominated across most of Sub-Saharan Africa south of the original homeland — the linguistic and cultural map of a large part of the continent today is a direct legacy of this millennia-long process."
+      }
+    ],
+    "sources": [
+      "Standard linguistic and archaeological Bantu expansion scholarship (e.g. Vansina, 'Paths in the Rainforests', 1990)"
+    ]
+  },
+  {
+    "id": "islamic-conquest-maghreb-story",
+    "title": "The Conquest of the Maghreb",
+    "civilization_id": null,
+    "era": "647–709 CE",
+    "summary": "How Arab Muslim armies, expanding west from a collapsing Byzantine Egypt, brought all of North Africa into the Islamic world within six decades.",
+    "chapters": [
+      {
+        "heading": "A Continent in Flux",
+        "body": "By the early 640s CE, under Caliph Umar, Arab Muslim forces had already taken Egypt, Syria, and Mesopotamia from Byzantine and Sasanian control. With the Sasanian Empire collapsing after 642, attention turned west toward the Byzantine-held Maghreb."
+      },
+      {
+        "heading": "First Expeditions",
+        "body": "Initial expeditions into the Maghreb began in 647 CE under the Rashidun Caliphate, testing Byzantine defenses and the resistance of local Berber kingdoms. Under Caliph Uthman (644–656), the effort broadened, with the Muslim navy expanding operations across the Mediterranean."
+      },
+      {
+        "heading": "The Fall of Carthage",
+        "body": "Despite prolonged resistance from Byzantine garrisons and Berber tribes, Carthage — the last major Byzantine stronghold in the region — fell in 698 CE under the Umayyad Caliphate."
+      },
+      {
+        "heading": "Completion, 709 CE",
+        "body": "The conquest concluded under Caliph al-Walid I with the capture of Septem (modern Ceuta), ending Byzantine rule in North Africa entirely and bringing the Maghreb into the Umayyad Caliphate — a political and religious reorientation whose linguistic and cultural legacy (Arabic, Islam) still defines the region today."
+      }
+    ],
+    "sources": [
+      "Muslim conquest of the Maghreb — standard historiography (history-maps.com; Humanities LibreTexts, 'Islamic Conquest of the Maghreb')"
+    ]
+  },
+  {
+    "id": "great-migration-us-story",
+    "title": "The Great Migration",
+    "civilization_id": null,
+    "era": "1916–1970",
+    "summary": "Why six million African Americans left the rural South for cities in the North, Midwest, and West over the course of six decades — and what they built when they got there.",
+    "chapters": [
+      {
+        "heading": "Why Leave",
+        "body": "In 1900, nearly eight million Black Americans — about 90 percent of the total — lived in the South, most on farms under Jim Crow segregation, sharecropping poverty, and the constant threat of racial violence and lynching."
+      },
+      {
+        "heading": "The First Wave",
+        "body": "World War I cut off the flow of European immigrant labor to Northern factories just as war production demanded workers. Between 1916 and 1918 alone, some 400,000 African Americans moved north; the Pennsylvania Railroad even organized transport for over 10,000 workers in the summer of 1916."
+      },
+      {
+        "heading": "A Second, Larger Wave",
+        "body": "Migration slowed during the Great Depression before surging again during and after World War II, this time reaching further west to Los Angeles, Seattle, and Portland as well as Northern and Midwestern cities."
+      },
+      {
+        "heading": "What Was Built",
+        "body": "The migration fueled the Harlem Renaissance and built the urban Black communities — in Chicago, Detroit, New York, Philadelphia — that would go on to power the civil rights movement. By 1970, the demographic map of Black America was transformed: little more than half the population remained in the South, and the great majority now lived in cities rather than on farms."
+      }
+    ],
+    "sources": [
+      "Encyclopaedia Britannica, 'Great Migration'",
+      "Isabel Wilkerson, 'The Warmth of Other Suns' (2010)"
+    ]
+  },
+  {
+    "id": "peopling-of-the-americas-story",
+    "title": "Crossing Beringia — the Peopling of the Americas",
+    "civilization_id": null,
+    "era": "c. 20,000–15,000 BCE",
+    "summary": "How descendants of Africa's earliest migrants, after tens of thousands of years and thousands of miles across Siberia, became the last continent's first inhabitants.",
+    "chapters": [
+      {
+        "heading": "A Long Chain of Descent",
+        "body": "The peoples who crossed into the Americas were, many millennia removed, descendants of the same out-of-Africa dispersals that populated Eurasia — their ancestors had continued east and north across Siberia over tens of thousands of years before this final crossing."
+      },
+      {
+        "heading": "A Bridge Made of Ice Age Geography",
+        "body": "During the Last Glacial Maximum, so much of the world's water was locked in ice sheets that sea levels fell dramatically, exposing a wide land connection — Beringia — between Siberia and Alaska, rather than today's narrow strait."
+      },
+      {
+        "heading": "The Crossing",
+        "body": "Genetic and archaeological evidence places the crossing and initial settlement of the Americas at roughly 15,000 to 20,000 years ago, though the exact timing and number of migratory waves remain debated among researchers."
+      },
+      {
+        "heading": "A Continent Filled in Millennia, Not Centuries",
+        "body": "Once south of the ice sheets, populations spread rapidly by the standards of foot migration, reaching the southern tip of South America within a few thousand years — one of the fastest large-scale human dispersals in the archaeological record."
+      }
+    ],
+    "sources": [
+      "Bering land bridge migration chronology, Last Glacial Maximum sea-level evidence"
+    ]
+  },
+  {
+    "id": "austronesian-expansion-story",
+    "title": "From Taiwan to Madagascar — the Austronesian Expansion",
+    "civilization_id": null,
+    "era": "c. 3000 BCE – 1250 CE",
+    "summary": "A seafaring people from Taiwan, without compasses or metal tools, eventually settled islands spanning nearly half the globe — including, remarkably, one African island.",
+    "chapters": [
+      {
+        "heading": "Out of Taiwan",
+        "body": "Linguistic, archaeological, and genetic evidence traces the Austronesian expansion to Taiwan, where Neolithic farming communities began spreading south roughly 5,000–6,000 years ago, leaving Taiwan itself around 4,000 years ago."
+      },
+      {
+        "heading": "The Lapita Culture",
+        "body": "Distinctive dentate-stamped pottery marks the Lapita culture, which emerged from the intermixing of incoming Austronesian voyagers with existing Papuan populations in the Bismarck Archipelago roughly 3,500 years ago, then spread rapidly across Island Melanesia."
+      },
+      {
+        "heading": "The Long Pause, Then the Deep Pacific",
+        "body": "After reaching Fiji, Tonga, and Samoa by around 900 BCE, the expansion paused for close to a thousand years before navigators finally pushed into the most remote Pacific — Hawaii and Rapa Nui (Easter Island) by roughly 900–1000 CE, New Zealand as the last major landmass settled, around 1250–1300 CE."
+      },
+      {
+        "heading": "The Unexpected African Landfall",
+        "body": "In the opposite direction, Austronesian voyagers crossed the Indian Ocean and settled Madagascar during the first millennium CE — the reason the Malagasy language is Austronesian, not African, in origin: a rare case of a Pacific-descended people settling permanently on the African continent."
+      }
+    ],
+    "sources": [
+      "Ko et al., 'Early Austronesians: Into and Out of Taiwan' (cited in History Guild)",
+      "Reich Lab, 'Austronesian Archaeolinguistics' chapter"
+    ]
+  }
+]

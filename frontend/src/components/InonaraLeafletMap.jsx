@@ -60,7 +60,7 @@ export default function InonaraLeafletMap({
 }) {
   const base = useMemo(() => baseGeography(bounds), [bounds]);
   return (
-    <div className="inonara-atlas-map overflow-hidden rounded-xl border border-[#b8cad8] bg-[#eef5f8]" aria-label={ariaLabel}>
+    <div className="inonara-atlas-map relative isolate z-0 overflow-hidden rounded-xl border border-[#b8cad8] bg-[#eef5f8]" aria-label={ariaLabel}>
       <MapContainer
         bounds={bounds}
         minZoom={minZoom}

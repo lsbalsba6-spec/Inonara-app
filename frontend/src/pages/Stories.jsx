@@ -5,14 +5,26 @@ import { ArrowLeft, BookOpen, Volume2 } from "lucide-react";
 import { useI18n } from "../i18n";
 import { localizedValue, searchableText, sortChronologically } from "../lib/contentSort";
 import { SmartImage } from "../components/SmartImage";
+import localStories from "../data/localStories.json";
 import { MemoryTrail, MemoryTrailsList, MEMORY_TRAILS, findMemoryTrails } from "../components/MemoryTrails";
 import { Translated } from "../lib/useTranslated";
 
 export const StoriesList = () => {
   const { t, lang } = useI18n();
-  const [stories, setStories] = useState([]);
+  const [stories, setStories] = useState(localStories);
+  const [sourceState, setSourceState] = useState("loading");
   const [query, setQuery] = useState("");
-  useEffect(() => { fetchStories().then(setStories).catch(() => {}); }, []);
+  useEffect(() => {
+    let active = true;
+    fetchStories().then(items => {
+      if (!active) return;
+      if (Array.isArray(items) && items.length) {
+        setStories(items);
+        setSourceState("remote");
+      } else setSourceState("local");
+    }).catch(() => { if (active) setSourceState("local"); });
+    return () => { active = false; };
+  }, []);
   const visible = useMemo(() => {
     const needle = query.trim().toLocaleLowerCase(lang === "fr" ? "fr" : "en");
     return sortChronologically(stories.filter((s) => {
@@ -48,6 +60,7 @@ export const StoriesList = () => {
           <p className="mt-1 text-xs text-bone/50">{t("stories.context.copy")}</p>
         </Link>
       </section>
+      {sourceState !== "remote" && <p className="mt-4 text-xs text-bone/55" role="status">{sourceState === "loading" ? (lang === "fr" ? "Synchronisation du corpus…" : "Synchronizing the story collection…") : (lang === "fr" ? "Corpus de secours : récits historiques issus des données d’origine du site." : "Fallback collection: historical stories from the site’s original data.")}</p>}
       <section className="mt-8 rounded-2xl border border-bone/10 bg-bone/[0.02] p-5">
         <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t("stories.search.placeholder")} className="w-full rounded-xl border border-bone/15 bg-ebony px-4 py-3 text-sm text-bone outline-none placeholder:text-bone/35 focus:border-gold/50" />
         <p className="mt-4 text-xs text-bone/45">{visible.length + findMemoryTrails(query).length} {visible.length + findMemoryTrails(query).length > 1 ? t("stories.count.many") : t("stories.count.one")}</p>
@@ -109,8 +122,14 @@ export const StoryDetail = () => {
 const ExistingStoryDetail = () => {
   const { t, lang } = useI18n();
   const { id } = useParams();
-  const [s, setS] = useState(null);
-  useEffect(() => { fetchStory(id).then(setS).catch(() => {}); }, [id]);
+  const [s, setS] = useState(() => localStories.find(entry=>entry.id===id) || null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    let active = true;
+    fetchStory(id).then(entry=>{if(active && entry?.id) setS(entry); else if(active) setFailed(true);}).catch(()=>{if(active) setFailed(true);});
+    return ()=>{active=false;};
+  }, [id]);
+  if (!s && failed) return <div className="pt-32 pb-24 max-w-3xl mx-auto px-6 text-bone/70">{lang==="fr"?"Ce récit n’est pas disponible pour le moment.":"This story is not available at the moment."} <Link className="text-gold" to="/stories">{t("common.back.stories")}</Link></div>;
   if (!s) return <div className="pt-32 text-center text-bone/40 overline">{t("common.loading")}</div>;
   const chapters = Array.isArray(s.chapters) ? s.chapters : [];
   const imageCredit = localizedValue(s.image_credit, lang);
