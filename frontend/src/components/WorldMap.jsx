@@ -1,8 +1,8 @@
 import { useRef, useEffect, useState, useMemo, useCallback } from "react";
-import { geoEqualEarth, geoPath } from "d3-geo";
+import { geoEqualEarth, geoPath, geoArea } from "d3-geo";
 import { zoom as d3zoom, zoomIdentity } from "d3-zoom";
 import { select } from "d3-selection";
-import { feature } from "topojson-client";
+import { feature, merge } from "topojson-client";
 import worldTopo from "../data/world-countries-50m.json";
 import countryContinentMap from "../data/country-continent-map.json";
 import { getPlateGroup, lerpTransform } from "../lib/plateGroups";
@@ -36,7 +36,7 @@ const COLORS = {
  * Fully responsive to the actual container size via ResizeObserver.
  */
 const PALETTE={"Africa":"#d4ab59","Europe":"#75a5b1","Asia":"#8eaa76","North America":"#b58eac","South America":"#55a994","Oceania":"#d49272","Antarctica":"#d6e6e9"};
-const WorldMap = ({ variant, modernBorders=true, onProjectionReady, onGeoProjectionReady, onZoomChange, highlightAfrica = true, geoFusion = null, children }) => {
+const WorldMap = ({ variant, modernBorders=true, scientificData=null, onRouteProjectionReady, onProjectionReady, onGeoProjectionReady, onZoomChange, highlightAfrica = true, geoFusion = null, children }) => {
   const containerRef = useRef(null);
   const svgRef = useRef(null);
   const zoomRef=useRef(null);
@@ -85,6 +85,19 @@ const WorldMap = ({ variant, modernBorders=true, onProjectionReady, onGeoProject
     return groups;
   }, [countries]);
 
+  const platePaths=useMemo(()=>{
+    const groups={};for(const g of worldTopo.objects.countries.geometries){const key=getPlateGroup(g.properties?.name||"");(groups[key]||=[]).push(g);}
+    return Object.fromEntries(Object.entries(groups).map(([k,geoms])=>[k,pathGen(merge(worldTopo,geoms))]));
+  },[pathGen]);
+  const scientificPaths=useMemo(()=>{
+    if(!scientificData)return [];
+    const features=scientificData.type==="FeatureCollection"?scientificData.features:scientificData.type==="Feature"?[scientificData]:[{geometry:scientificData}];
+    const out=[];
+    const ringOrient=coords=>geoArea({type:"Polygon",coordinates:coords})>Math.PI*2?coords.map(r=>[...r].reverse()):coords;
+    for(const f of features){const g=f.geometry;if(!g)continue;if(g.type==="Polygon")out.push(pathGen({type:"Polygon",coordinates:ringOrient(g.coordinates)}));else if(g.type==="MultiPolygon")for(const c of g.coordinates)out.push(pathGen({type:"Polygon",coordinates:ringOrient(c)}));else if(g.type==="LineString"||g.type==="MultiLineString")out.push(pathGen(g));}
+    return out.filter(Boolean);
+  },[scientificData,pathGen]);
+  useEffect(()=>{if(onRouteProjectionReady)onRouteProjectionReady(points=>pathGen({type:"LineString",coordinates:(points||[]).filter(p=>Array.isArray(p)&&p.length>=2&&p.every(Number.isFinite)).map(([lat,lon])=>[lon,lat])}));},[onRouteProjectionReady,pathGen]);
   const countryPaths=useMemo(()=>new Map(countries.map(c=>[c,pathGen(c)])),[countries,pathGen]);
   const groupCentroids = useMemo(() => {
     const out = {};
@@ -161,9 +174,10 @@ const WorldMap = ({ variant, modernBorders=true, onProjectionReady, onGeoProject
       const rotY = rx * Math.sin(rad) + ry * Math.cos(rad);
       const fx = cx + rotX + dx;
       const fy = cy + rotY + dy;
-      return [fx, fy];
+      const fit=1-0.18*Math.min(1,Math.max(0,geoFusion??0));
+      return colorful?[fx*fit+width*(1-fit)/2,fy*fit+height*(1-fit)/2]:[fx,fy];
     },
-    [projection, geoFusion, groupCentroids, width, height]
+    [projection, geoFusion, groupCentroids, width, height,colorful]
   );
 
   useEffect(() => {
@@ -210,7 +224,8 @@ const WorldMap = ({ variant, modernBorders=true, onProjectionReady, onGeoProject
               );
             })}
 
-          {geoFusion !== null &&
+          {geoFusion!==null&&scientificPaths.length>0&&scientificPaths.map((d,i)=><path key={"scientific-"+i} d={d} fill="#b9b879" stroke="#71886b" strokeWidth=".35"/>)}
+          {geoFusion !== null && scientificPaths.length===0 &&
             (() => {
               // At full Pangaea (geoFusion=1), internal modern-country
               // borders are hidden entirely so the supercontinent reads as
@@ -220,26 +235,18 @@ const WorldMap = ({ variant, modernBorders=true, onProjectionReady, onGeoProject
               // progressively as geoFusion decreases toward 0 (modern day).
               const borderOpacity = colorful?0:Math.max(0, (0.9 - geoFusion) / 0.9) * 0.75;
               const borderWidth = borderOpacity > 0 ? 0.8 : 0;
-              return Object.entries(groupedCountries).map(([group, feats]) => (
-                <g key={group} transform={geoGroupTransformStr(group)}>
-                  {feats.map((c) => (
-                    <path
-                      key={c.id || c.properties?.name}
-                      d={countryPaths.get(c)}
-                      fill={colorful?"#b9b879":COLORS.geological}
-                      stroke={COLORS.geologicalBorder}
-                      strokeWidth={borderWidth}
-                      strokeOpacity={borderOpacity}
-                    />
-                  ))}
-                </g>
-              ));
+              const fit=1-0.18*Math.min(1,Math.max(0,geoFusion));
+              return <g transform={`translate(${width*(1-fit)/2},${height*(1-fit)/2}) scale(${fit})`}>
+              {Object.entries(groupedCountries).map(([group, feats]) => <g key={group} transform={geoGroupTransformStr(group)}>
+                {colorful?<path d={platePaths[group]} fill={COLORS.geological==="#b9b879"?COLORS.geological:"#b9b879"} stroke="none"/>:feats.map(c=><path key={c.id||c.properties?.name} d={countryPaths.get(c)} fill={COLORS.geological} stroke={COLORS.geologicalBorder} strokeWidth={borderWidth} strokeOpacity={borderOpacity}/>)}
+              </g>)}</g>;
+
             })()}
 
           {children}
         </g>
       </svg>
-      {colorful&&<div className="absolute right-4 bottom-20 z-[450] flex flex-col gap-1">
+      {colorful&&<div className="absolute right-4 top-[40%] z-[450] flex flex-col gap-1">
         {[["+",1.5],["−",1/1.5],["↺",0]].map(([label,factor])=><button key={label} aria-label={factor===0?"Reset map / Réinitialiser":factor>1?"Zoom in / Agrandir":"Zoom out / Réduire"} className="bg-[#163d50] border border-white/40 text-white w-10 h-10 rounded shadow" onClick={()=>{if(!zoomRef.current)return;const svg=select(svgRef.current);factor===0?svg.call(zoomRef.current.transform,zoomIdentity):svg.call(zoomRef.current.scaleBy,factor);}}>{label}</button>)}
       </div>}
     </div>

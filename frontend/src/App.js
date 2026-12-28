@@ -91,7 +91,7 @@ const Shell = () => {
         </Routes>
       </main>
       {!isInonara && <SiteFooter />}
-      {!isInonara && <AskAtlasFab />}
+      {!isInonara && pathname!=="/atlas" && <AskAtlasFab />}
     </>
   );
 };
@@ -110,3 +110,4 @@ function App() {
 }
 
 export default App;
+

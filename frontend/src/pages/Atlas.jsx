@@ -125,6 +125,10 @@ const Atlas = () => {
   const [showPolities, setShowPolities] = useState(true);
   const [project, setProject] = useState(null);
   const [geoProject, setGeoProject] = useState(null);
+  const [routeProjection,setRouteProjection]=useState(null);
+  const [scientific,setScientific]=useState(null);
+  const [scienceStatus,setScienceStatus]=useState("");
+  const [sciencePending,setSciencePending]=useState(false);
   const [zoomScale, setZoomScale] = useState(1);
   const [selected, setSelected] = useState(null);
   const [pilotV3Data, setPilotV3Data] = useState(null);
@@ -165,6 +169,7 @@ const Atlas = () => {
   const mode = useMemo(() => modeForYear(year), [year]);
 
   const onProjectionReady = useCallback((fn) => setProject(() => fn), []);
+  const onRouteProjectionReady=useCallback(fn=>setRouteProjection(()=>fn),[]);
   const onGeoProjectionReady = useCallback((fn) => setGeoProject(() => fn), []);
 
   const jumpToYear = (y) => {
@@ -262,6 +267,20 @@ const Atlas = () => {
     return {...nearest,labels:nearest.labels||[],sources:nearest.sources||["USGS — What was Pangea?"],fusion_factor:Number(lo.fusion_factor)+(Number(hi.fusion_factor)-Number(lo.fusion_factor))*ratio};
   }, [mode, plateEpochs, year]);
 
+  const scientificAge=Math.max(0,Math.round(-year/1000000));
+  const activeScience=mode==="geological"&&scientific?.age===scientificAge?scientific.data:null;
+  async function loadScientific(){
+    if(sciencePending)return;
+    setPlaying(false);setSciencePending(true);setScienceStatus("");
+    try{
+      const response=await fetch("https://gws.gplates.org/reconstruct/coastlines/?time="+scientificAge+"&model=MULLER2022",{signal:AbortSignal.timeout(20000)});
+      if(!response.ok)throw Error("HTTP "+response.status);
+      const data=await response.json();
+      if(data?.type!=="FeatureCollection"||!Array.isArray(data.features)||!data.features.length)throw Error("No features");
+      setScientific({age:scientificAge,data});
+      setScienceStatus("ready");
+    }catch{setScienceStatus("error");}finally{setSciencePending(false);}
+  }
   const toPolyPoints = (coords) => {
     if (!project) return "";
     return coords
@@ -305,13 +324,13 @@ const Atlas = () => {
       </div>
 
       {/* Map */}
-      <div className="flex-1 relative">
+      <div className="flex-1 relative min-h-0">
         <div className="absolute bottom-3 left-3 z-[500] glass rounded-lg border border-gold/20 px-3 py-2 max-w-[250px]" data-testid="equal-earth-badge">
           <p className="text-[0.6rem] uppercase tracking-[0.18em] text-gold">{lang === "fr" ? "Projection Equal Earth" : "Equal Earth projection"}</p>
           <p className="mt-1 text-[0.65rem] leading-4 text-bone/55">{t("atlas.equalEarth.copy")}</p>
         </div>
         <WorldMap
-          variant="atlas" modernBorders={mode==="historical"&&year>=1900}
+          variant="atlas" modernBorders={mode==="historical"&&year>=1900} scientificData={activeScience} onRouteProjectionReady={onRouteProjectionReady}
           onProjectionReady={onProjectionReady}
           onGeoProjectionReady={onGeoProjectionReady}
           onZoomChange={setZoomScale}
@@ -319,7 +338,7 @@ const Atlas = () => {
           geoFusion={mode === "geological" && currentEpoch ? currentEpoch.fusion_factor : null}
         >
           {/* Geological mode: labels anchored to their drifting plate group */}
-          {mode === "geological" && currentEpoch && geoProject && currentEpoch.labels.map((l, index) => {
+          {mode === "geological" && !activeScience && currentEpoch && geoProject && currentEpoch.labels.map((l, index) => {
             const p = geoProject(l.group || "Africa", l.lat, l.lon);
             if (!p) return null;
             return (
@@ -357,21 +376,21 @@ const Atlas = () => {
               underneath handles the tap (a thin dashed polyline is hard to
               hit precisely on mobile), and clicking opens the same detail
               panel used for other markers. */}
-          {mode !== "geological" && project && visibleRoutes.map((r) => {
+          {mode !== "geological" && routeProjection && visibleRoutes.map((r) => {
             if (activeRoutes[r.id] === false) return null;
             const isSelected = selected?.kind === "route" && selected?.id === r.id;
             const migrationStyle = getMigrationVisualStyle(r.migration_type);
             return (
               <g key={r.id} onClick={() => setSelected({ kind: "route", ...r })} style={{ cursor: "pointer" }}>
-                <polyline
-                  points={toPolyPoints(r.points)}
+                <path
+                  d={routeProjection(r.points)}
                   fill="none"
                   stroke="transparent"
                   strokeWidth={18}
                 />
                 {isSelected && (
-                  <polyline
-                    points={toPolyPoints(r.points)}
+                  <path
+                    d={routeProjection(r.points)}
                     fill="none"
                     stroke="#F5F5F0"
                     strokeWidth={5}
@@ -379,8 +398,8 @@ const Atlas = () => {
                     style={{ pointerEvents: "none" }}
                   />
                 )}
-                <polyline
-                  points={toPolyPoints(r.points)}
+                <path
+                  d={routeProjection(r.points)}
                   fill="none"
                   stroke={migrationStyle.color}
                   strokeWidth={(isSelected ? migrationStyle.width + 1 : migrationStyle.width) / Math.max(1, Math.sqrt(zoomScale))}
@@ -587,7 +606,7 @@ const Atlas = () => {
             never appeared on phones at all). */}
         <button
           onClick={() => setShowLegendPanel((v) => !v)}
-          className="absolute bottom-28 right-6 z-[401] glass px-3 py-2 text-[0.65rem] uppercase tracking-[0.15em] text-gold"
+          className="absolute bottom-10 right-6 z-[401] glass px-3 py-2 text-[0.65rem] uppercase tracking-[0.15em] text-gold"
           data-testid="legend-toggle-button"
           aria-expanded={showLegendPanel}
         >
@@ -598,7 +617,7 @@ const Atlas = () => {
             prehistoric / historical), since lines and points appear in all
             three, not just "historical". */}
         {showLegendPanel && (
-          <div className="absolute bottom-44 right-6 z-[400] glass p-4 max-h-[60vh] overflow-y-auto w-[85vw] max-w-xs" data-testid="route-legend">
+          <div className="absolute bottom-24 right-6 z-[400] glass p-4 max-h-[60vh] overflow-y-auto w-[85vw] max-w-xs" data-testid="route-legend">
             <p className="overline mb-3">{t("atlas.layers")}</p>
 
             {mode === "geological" && (
@@ -794,8 +813,14 @@ const Atlas = () => {
         <div className="max-w-[1600px] mx-auto">
           <div className="flex items-center justify-between gap-3 mb-3">
             <button type="button" className="rounded-full px-4 py-2 border border-gold/40 text-xs text-gold" onClick={()=>{if(playing)setPlaying(false);else {if(sliderPos>=SLIDER_MAX){setSliderPos(SLIDER_MIN);}setPlaying(true);}}}>{playing?(lang==="fr"?"Ⅱ Pause":"Ⅱ Pause"):(lang==="fr"?"▶ Animer le temps":"▶ Animate time")}</button>
-            {mode==="geological"&&<a href="https://www.usgs.gov/faqs/what-was-pangea" target="_blank" rel="noreferrer" className="text-[10px] text-bone/65 underline">{lang==="fr"?"Schéma, non reconstruction paléogéographique":"Schematic, not scientific paleogeography"}</a>}
+            {mode==="geological"&&<div className="flex items-center flex-wrap justify-end gap-2">
+              <button type="button" disabled={sciencePending} onClick={loadScientific} className="border border-gold/40 px-3 py-2 text-xs text-gold rounded-full disabled:opacity-50">{sciencePending?(lang==="fr"?"Chargement du modèle…":"Loading model…"):(lang==="fr"?"Carte scientifique · "+scientificAge+" Ma":"Scientific map · "+scientificAge+" Ma")}</button>
+              <a href={activeScience?"https://doi.org/10.5194/se-13-1127-2022":"https://www.usgs.gov/faqs/what-was-pangea"} target="_blank" rel="noreferrer" className="text-[10px] text-bone/65 underline">{activeScience?"Müller et al. (2022) / GPlates":(lang==="fr"?"Animation schématique":"Schematic animation")}</a>
+            </div>}
+
           </div>
+          {mode==="geological"&&scienceStatus==="error"&&<p role="status" className="text-xs text-bone/70 mb-2">{lang==="fr"?"Le service GPlates n’a pas répondu ; affichage schématique conservé.":"GPlates did not respond; schematic retained."}</p>}
+          {activeScience&&<p className="text-xs text-bone/70 mb-2">{lang==="fr"?"Contours continentaux actuels reconstruits selon le modèle tectonique : ni bathymétrie ni littoraux anciens exacts.":"Modern coastlines reconstructed by the tectonic model; not exact ancient shorelines or bathymetry."}</p>}
           <Slider
             value={[sliderPos]}
             min={SLIDER_MIN}
