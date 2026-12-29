@@ -135,7 +135,9 @@ const Atlas = () => {
   useEffect(() => {
     fetchCivilizations().then(setCivs).catch(() => {});
     fetchPlaces().then(setPlaces).catch(() => {});
-    fetchDiaspora().then(setDiaspora).catch(() => {});
+    // Genetic ancestry of humanity is not a diaspora community in the historical sense.
+    // Keep the underlying research entry available, but never turn it into a migration pin.
+    fetchDiaspora().then(rows=>setDiaspora(rows.filter(d=>d.id!=="ancient-cold-adaptation-greenland"))).catch(() => {});
     // PR3: feature-flagged data source (?historicalDataSource=v2 in the URL).
     // v1 (default): fetch the original, already-shipped shape directly.
     // v2 (opt-in): fetch the migrated HistoricalEntity schema and adapt it
@@ -152,8 +154,9 @@ const Atlas = () => {
     }
     fetchPaleoGeography().then(setPaleo).catch(() => {});
     fetchRoutes().then((r) => {
-      setRoutes(r);
-      setActiveRoutes(Object.fromEntries(r.map((x) => [x.id, true])));
+      const documentedRoutes=r.filter(x=>x.diaspora_id!=="ancient-cold-adaptation-greenland"&&!String(x.id).includes("ancient-cold-adaptation-greenland"));
+      setRoutes(documentedRoutes);
+      setActiveRoutes(Object.fromEntries(documentedRoutes.map((x) => [x.id, true])));
     }).catch(() => {});
     // PR pilote 3: additive overlay, OFF by default, opt-in via ?pilotV3=1.
     // Fetching this never affects v1/v2 historical-polities rendering above.
@@ -197,8 +200,13 @@ const Atlas = () => {
     [paleo, year, mode]
   );
   const visibleRoutes = useMemo(
-    () => routes.filter((r) => year >= (r.era_start ?? -Infinity) && year <= (r.era_end ?? Infinity)),
-    [routes, year]
+    () => routes.filter((r) => {
+      // Auto-derived diaspora routes describe historical communities, not prehistoric
+      // dispersal. In prehistory only explicitly documented dispersal routes may render.
+      if(mode==="prehistoric"&&(r.diaspora_id||String(r.id).startsWith("diaspora-")))return false;
+      return year >= (r.era_start ?? -Infinity) && year <= (r.era_end ?? Infinity);
+    }),
+    [routes, year, mode]
   );
 
   const visibleHistoricalLabels = useMemo(() => {
@@ -634,10 +642,10 @@ const Atlas = () => {
                   </span>
                 </div>
                 <div className="h-px bg-[#2A2421] my-2" />
-                {routes.filter((r) => !r.id.startsWith("diaspora-") && activeRoutes[r.id] !== false).length > 0 && (
+                {visibleRoutes.filter((r) => !r.id.startsWith("diaspora-") && activeRoutes[r.id] !== false).length > 0 && (
                   <p className="text-bone/60 text-[0.65rem] mb-1">{t("atlas.activeMigrationRoutes")}</p>
                 )}
-                {routes.filter((r) => !r.id.startsWith("diaspora-")).map((r) => (
+                {visibleRoutes.filter((r) => !r.id.startsWith("diaspora-")).map((r) => (
                   <label key={r.id} className="flex items-center gap-3 cursor-pointer">
                     <input
                       type="checkbox"
@@ -689,7 +697,7 @@ const Atlas = () => {
                   <span className="text-bone/80 text-xs">{t("atlas.diasporaCommunities")}</span>
                 </label>
                 <div className="h-px bg-[#2A2421] my-2" />
-                {routes.filter((r) => !r.id.startsWith("diaspora-")).map((r) => (
+                {visibleRoutes.filter((r) => !r.id.startsWith("diaspora-")).map((r) => (
                   <label key={r.id} className="flex items-center gap-3 cursor-pointer">
                     <input
                       type="checkbox"
@@ -703,7 +711,7 @@ const Atlas = () => {
                   </label>
                 ))}
 
-                {routes.some((r) => r.id.startsWith("diaspora-")) && (
+                {visibleRoutes.some((r) => r.id.startsWith("diaspora-")) && (
                   <div className="mt-2">
                     <button
                       onClick={() => setShowDiasporaRoutesList((v) => !v)}
@@ -712,13 +720,13 @@ const Atlas = () => {
                       aria-expanded={showDiasporaRoutesList}
                     >
                       <span className="text-bone/60 text-xs uppercase tracking-wider">
-                        {t("atlas.diasporaRoutes").replace("{n}", routes.filter((r) => r.id.startsWith("diaspora-")).length)}
+                        {t("atlas.diasporaRoutes").replace("{n}", visibleRoutes.filter((r) => r.id.startsWith("diaspora-")).length)}
                       </span>
                       <span className="text-bone/40 text-xs" aria-hidden="true">{showDiasporaRoutesList ? "▾" : "▸"}</span>
                     </button>
                     {showDiasporaRoutesList && (
                       <div className="max-h-48 overflow-y-auto mt-2 pr-1 space-y-1.5">
-                        {routes.filter((r) => r.id.startsWith("diaspora-")).map((r) => (
+                        {visibleRoutes.filter((r) => r.id.startsWith("diaspora-")).map((r) => (
                           <label key={r.id} className="flex items-center gap-3 cursor-pointer">
                             <input
                               type="checkbox"
@@ -754,7 +762,7 @@ const Atlas = () => {
               {selected.kind === "place" && <><LocalizedText value={selected.type} /> · <LocalizedText value={selected.era} /></>}
               {selected.kind === "diaspora" && `Diaspora · ${t(`region.${selected.region}`)}`}
               {selected.kind === "polity" && t("atlas.kind.polity")}
-              {selected.kind === "paleo" && t("atlas.kind.paleo")}
+              {selected.kind==="paleo"&&(selected.id==="jebel-irhoud-fossils"?(lang==="fr"?"Site fossilifère documenté":"Documented fossil site"):t("atlas.kind.paleo"))}
               {selected.kind === "route" && t("atlas.kind.route")}
             </p>
             <p className="font-serif text-xl text-bone mt-1"><LocalizedText value={selected.name} /></p>
@@ -773,7 +781,7 @@ const Atlas = () => {
               </span>
             )}
             <p className="text-bone/70 text-sm mt-2 leading-relaxed">
-              <LocalizedExcerpt value={selected.summary || selected.blurb || ""} />
+              {selected.id==="jebel-irhoud-fossils"?<LocalizedText value={selected.summary}/>:<LocalizedExcerpt value={selected.summary || selected.blurb || ""} />}
             </p>
             {selected.source&&<a href={selected.source} target="_blank" rel="noreferrer" className="block mt-3 text-xs text-gold underline">{lang==="fr"?"Lire la source scientifique":"Read the scientific source"}</a>}
             {selected.sources && (
