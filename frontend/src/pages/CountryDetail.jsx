@@ -21,7 +21,7 @@ import CountryDossierView from "../components/CountryDossierView";
 import { useI18n } from "../i18n";
 import { useTranslated } from "../lib/useTranslated";
 
-const COUNTRY_ALIASES={kenya:"KE",tanzania:"TZ",tanzanie:"TZ",mozambique:"MZ","sierra-leone":"SL",india:"IN",cameroon:"CM",cameroun:"CM",cm:"CM","congo-brazzaville":"CG","republic-of-the-congo":"CG","republic-of-congo":"CG","republique-du-congo":"CG",cg:"CG","democratic-republic-of-the-congo":"CD","democratic-republic-of-congo":"CD","congo-kinshasa":"CD","republique-democratique-du-congo":"CD",cd:"CD",rdc:"CD",angola:"AO",ao:"AO","equatorial-guinea":"GQ","guinee-equatoriale":"GQ",gq:"GQ"};
+const COUNTRY_ALIASES={tchad:"TD",chad:"TD","central-african-republic":"CF","republique-centrafricaine":"CF","sao-tome-and-principe":"ST","sao-tome-et-principe":"ST","sao-tome-principe":"ST",kenya:"KE",tanzania:"TZ",tanzanie:"TZ",mozambique:"MZ","sierra-leone":"SL",india:"IN",cameroon:"CM",cameroun:"CM",cm:"CM","congo-brazzaville":"CG","republic-of-the-congo":"CG","republic-of-congo":"CG","republique-du-congo":"CG",cg:"CG","democratic-republic-of-the-congo":"CD","democratic-republic-of-congo":"CD","congo-kinshasa":"CD","republique-democratique-du-congo":"CD",cd:"CD",rdc:"CD",angola:"AO",ao:"AO","equatorial-guinea":"GQ","guinee-equatoriale":"GQ",gq:"GQ"};
 
 export function slugify(name) {
   const value = typeof name === "object" && name !== null ? (name.en || name.fr || name.text || "") : (name || "");
@@ -315,7 +315,7 @@ function CountryDetailContent({ id }) {
     );
   }
 
-  const displayCountryName = originCountry?.country || (countryIso?{fr:new Intl.DisplayNames(["fr"],{type:"region"}).of(countryIso),en:new Intl.DisplayNames(["en"],{type:"region"}).of(countryIso)}:null) || genericDiasporaMatches[0]?.country || countryRecord?.name || countryRecord?.display_name || "";
+  const displayCountryName = (countryIso?{fr:new Intl.DisplayNames(["fr"],{type:"region"}).of(countryIso),en:new Intl.DisplayNames(["en"],{type:"region"}).of(countryIso)}:null) || originCountry?.country || genericDiasporaMatches[0]?.country || countryRecord?.name || countryRecord?.display_name || "";
 
   return (
     <div className="pt-[100px] pb-20 px-6 max-w-3xl mx-auto">

@@ -1,6 +1,81 @@
 // Rights registry: asset URL, original notice, attribution and license. Photos are displayed as documents, not reconstructions.
 export const MUSEUM_PHOTOS = {
 
+  "pog": {
+    "credit": "Brian Ecton",
+    "caption": "Port-Gentil depuis un hélicoptère / Port-Gentil from a helicopter · 2007",
+    "license": "Domaine public / Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:POG-From_The_Air.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/9/94/POG-From_The_Air.jpg"
+  },
+  "lamba": {
+    "credit": "Lambaiya",
+    "caption": "Lambaréné, au bord de l’Ogooué / Lambaréné beside the Ogooué · 2019",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Voie_primaire_de_l'Ogoou%C3%A9_%C3%A0_Lambar%C3%A9n%C3%A9_JPEG.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Voie_primaire_de_l'Ogoou%C3%A9_%C3%A0_Lambar%C3%A9n%C3%A9_JPEG.jpg"
+  },
+  "muk": {
+    "credit": "Andreas Praefcke · British Museum",
+    "caption": "Masque punu / Punu mask · Af1904,11-22.1 · XIXᵉ / 19th century",
+    "license": "Domaine public / Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Punu_mask_BM_Af1904_11-22_1.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Punu_mask_BM_Af1904_11-22_1.jpg"
+  },
+  "bieri": {
+    "credit": "The Metropolitan Museum of Art · 1979.206.229",
+    "caption": "Nlô byeri · artiste betsi-fang / Betsi-Fang artist · XIXᵉ / 19th century",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Sculptural_Element_from_a_Reliquary_Ensemble-_Head_%28The_Great_Bieri%29_MET_DP133664.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Sculptural_Element_from_a_Reliquary_Ensemble-_Head_%28The_Great_Bieri%29_MET_DP133664.jpg"
+  },
+  "ivory": {
+    "credit": "The Metropolitan Museum of Art · 1993.382a, b",
+    "caption": "Récipient en ivoire, artiste vili / Ivory container, Vili artist · XIXᵉ / 19th century",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Receptacle_with_Figurative_Relief_and_Stopper_MET_DP236941.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/4/44/Receptacle_with_Figurative_Relief_and_Stopper_MET_DP236941.jpg"
+  },
+  "ennedi": {
+    "credit": "Sahararesearch",
+    "caption": "Guelta d’Archeï · Ennedi, Tchad / Chad · 2024",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Guelta_d'Archei_Chad.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Guelta_d'Archei_Chad.jpg"
+  },
+  "bai": {
+    "credit": "JosepMGracia",
+    "caption": "Clairière de Dzanga / Dzanga Bai · 2018",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:View_of_Dzanga_Bai_with_forest_stream%2C_Central_African_Republic.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/a/ae/View_of_Dzanga_Bai_with_forest_stream%2C_Central_African_Republic.jpg"
+  },
+  "roca": {
+    "credit": "David Stanley",
+    "caption": "Ancien hôpital d’Água Izé / Former hospital at Água Izé · 2015",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Former_Hospital_Ro%C3%A7a_Agua_Iz%C3%A9.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Former_Hospital_Ro%C3%A7a_Agua_Iz%C3%A9.jpg"
+  },
+  "lagoon": {
+    "credit": "Jean Louis Albert",
+    "caption": "Mission Sainte-Anne, lagune Fernan Vaz / Sainte-Anne mission, Fernan Vaz Lagoon · 2023",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Sainte_Anne_du_Fernan-Vaz.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/2/26/Sainte_Anne_du_Fernan-Vaz.jpg"
+  }
+,
+
+
   "lamu": {
     "credit": "Almaddy2022",
     "caption": "Lamu, vieille ville / Old Town · 2023",
@@ -332,6 +407,18 @@ export const ERA_EXHIBITS = {
   }
 };
 export const MUSEUM_STORIES = [
+{
+  "id": "oreniga",
+  "title": "Oréniga · A night of storytelling in Nkomi",
+  "title_fr": "Oréniga · Une nuit de récit en nkomi",
+  "era": "Oral tradition · recorded in 2010",
+  "era_fr": "Tradition orale · collecte de 2010",
+  "era_start": 2010,
+  "summary": "On the shores of Fernan Vaz Lagoon, explore the Nkomi tradition through Antoinette Omanda’s telling. The photograph shows the region in 2023.",
+  "summary_fr": "Sur les rives de la lagune Fernan Vaz, découvrir la tradition nkomi à travers la narration d’Antoinette Omanda. Photographie de la région en 2023.",
+  "photo": "lagoon",
+  "module_id": "culture"
+},
 {
   "id": "trelawny-freetown",
   "title_fr": "De Trelawny Town à Freetown · Les pétitions des Marrons",
@@ -766,6 +853,188 @@ export const MUSEUM_DETAIL_MAPS = {
 };
 
 export const RESEARCH_POINTS = {
+  "myene": [
+    {
+      "id": "pog",
+      "name": {
+        "fr": "Port-Gentil · orungu",
+        "en": "Port-Gentil · Orungu"
+      },
+      "lat": -0.72,
+      "lon": 8.78,
+      "kind": "community"
+    },
+    {
+      "id": "lamb",
+      "name": {
+        "fr": "Lambaréné · région",
+        "en": "Lambaréné area"
+      },
+      "lat": -0.7,
+      "lon": 10.24,
+      "kind": "reference"
+    },
+    {
+      "id": "lbv",
+      "name": {
+        "fr": "Libreville · mpongwe",
+        "en": "Libreville · Mpongwe"
+      },
+      "lat": 0.39,
+      "lon": 9.45,
+      "kind": "community"
+    },
+    {
+      "id": "lag",
+      "name": {
+        "fr": "Fernan Vaz · repère lagunaire",
+        "en": "Fernan Vaz · lagoon area"
+      },
+      "lat": -1.642,
+      "lon": 9.401,
+      "kind": "reference"
+    }
+  ],
+  "oreniga": [
+    {
+      "id": "lag",
+      "name": {
+        "fr": "Fernan Vaz · repère lagunaire",
+        "en": "Fernan Vaz · lagoon area"
+      },
+      "lat": -1.642,
+      "lon": 9.401,
+      "kind": "reference"
+    }
+  ],
+  "punu": [
+    {
+      "id": "mouila",
+      "name": {
+        "fr": "Mouila",
+        "en": "Mouila"
+      },
+      "lat": -1.87,
+      "lon": 11.06,
+      "kind": "reference"
+    },
+    {
+      "id": "may",
+      "name": {
+        "fr": "Mayumba",
+        "en": "Mayumba"
+      },
+      "lat": -3.43,
+      "lon": 10.66,
+      "kind": "reference"
+    },
+    {
+      "id": "div",
+      "name": {
+        "fr": "Divenié",
+        "en": "Divenié"
+      },
+      "lat": -2.68,
+      "lon": 12.08556,
+      "kind": "reference"
+    }
+  ],
+  "CF": [
+    {
+      "id": "dzanga",
+      "name": {
+        "fr": "Dzanga Bai · région",
+        "en": "Dzanga Bai area"
+      },
+      "lat": 2.963,
+      "lon": 16.365,
+      "kind": "heritage"
+    }
+  ],
+  "ST": [
+    {
+      "id": "roca0",
+      "name": {
+        "fr": "Água Izé",
+        "en": "Água Izé"
+      },
+      "lat": 0.219,
+      "lon": 6.7276,
+      "kind": "heritage"
+    },
+    {
+      "id": "roca1",
+      "name": {
+        "fr": "Monte Café",
+        "en": "Monte Café"
+      },
+      "lat": 0.3006,
+      "lon": 6.6397,
+      "kind": "heritage"
+    },
+    {
+      "id": "roca2",
+      "name": {
+        "fr": "Diogo Vaz",
+        "en": "Diogo Vaz"
+      },
+      "lat": 0.3173,
+      "lon": 6.4984,
+      "kind": "heritage"
+    },
+    {
+      "id": "roca3",
+      "name": {
+        "fr": "São João",
+        "en": "São João"
+      },
+      "lat": 0.1402,
+      "lon": 6.6462,
+      "kind": "heritage"
+    },
+    {
+      "id": "roca4",
+      "name": {
+        "fr": "Sundy",
+        "en": "Sundy"
+      },
+      "lat": 1.6691,
+      "lon": 7.3831,
+      "kind": "heritage"
+    },
+    {
+      "id": "roca5",
+      "name": {
+        "fr": "Belo Monte",
+        "en": "Belo Monte"
+      },
+      "lat": 1.6843,
+      "lon": 7.4435,
+      "kind": "heritage"
+    }
+  ],
+  "TD": [
+    {
+      "id": "oun",
+      "name": {
+        "fr": "Ounianga Kébir",
+        "en": "Ounianga Kébir"
+      },
+      "lat": 19.05,
+      "lon": 20.51,
+      "kind": "reference"
+    },
+    {
+      "id": "archei",
+      "name": {
+        "fr": "Guelta d’Archeï",
+        "en": "Archeï guelta"
+      },
+      "lat": 16.9,
+      "lon": 21.77,
+      "kind": "heritage"
+    }
+  ],
   "KE": [
     {
       "id": "lamu",

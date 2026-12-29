@@ -1,3 +1,4 @@
+import {NEW_CENTRAL,enrichCentral} from "./centralEditions";
 import { MUSEUM_DOSSIERS } from "./museumDossiers";
 import { CENTRAL_AFRICA_DOSSIERS } from "./centralAfricaDossiers";
 // Original editorial synthesis. Each chapter lists its research references.
@@ -33,7 +34,8 @@ const S={
  robben:["UNESCO — Robben Island","https://whc.unesco.org/en/list/916/",["Notice patrimoniale","Centre du patrimoine mondial de l’UNESCO","Robben Island","Inscription : 1999","Bien n° 916"]]
 };
 const ch=(title,body,sources,visual)=>({title,body,sources:sources.map(k=>S[k]),visual});
-export const DOSSIERS={
+export const DOSSIERS=enrichCentral({
+ ...NEW_CENTRAL,
  ...CENTRAL_AFRICA_DOSSIERS,
  ...MUSEUM_DOSSIERS,
  IN:{title:"Inde : les héritages africains de l’océan Indien",en:"India: African legacies of the Indian Ocean",chapters:[
@@ -255,4 +257,4 @@ export const DOSSIERS={
  "Les déplacements n'effacent pas la mémoire des lieux d'origine. Les recettes familiales, les pratiques religieuses et les liens de parenté circulent avec les personnes. Le [dossier soul food](/culture?topic=soul-food) et la [diaspora afro-américaine](/diaspora/african-american) permettent d'approfondir cette dimension culturelle."
  ],["food","great"])
  ]}
-};
+});
