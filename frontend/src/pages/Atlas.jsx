@@ -8,7 +8,6 @@ import {
   fetchHistoricalPolities,
   fetchHistoricalEntitiesV2,
   fetchPaleoGeography,
-  fetchPlateTectonics,
   fetchPilotV3,
 } from "../lib/api";
 import { Slider } from "../components/ui/slider";
@@ -115,7 +114,6 @@ const Atlas = () => {
   const [diaspora, setDiaspora] = useState([]);
   const [polities, setPolities] = useState([]);
   const [paleo, setPaleo] = useState([]);
-  const [plateEpochs, setPlateEpochs] = useState([]);
   const [sliderPos, setSliderPos] = useState(SLIDER_MIN);
   const [playing,setPlaying]=useState(false);
   useEffect(()=>{if(!playing)return;const start=performance.now();const initial=sliderPos;let frame;let last=0;const tick=now=>{if(now-last>65){last=now;const next=Math.min(SLIDER_MAX,Math.round(initial+(now-start)*(SLIDER_MAX-SLIDER_MIN)/52000));setSliderPos(next);if(next>=SLIDER_MAX){setPlaying(false);return;}}frame=requestAnimationFrame(tick);};frame=requestAnimationFrame(tick);return()=>cancelAnimationFrame(frame);/* capture starting position once when playback starts */
@@ -153,7 +151,6 @@ const Atlas = () => {
       fetchHistoricalPolities().then(setPolities).catch(() => {});
     }
     fetchPaleoGeography().then(setPaleo).catch(() => {});
-    fetchPlateTectonics().then(setPlateEpochs).catch(() => {});
     fetchRoutes().then((r) => {
       setRoutes(r);
       setActiveRoutes(Object.fromEntries(r.map((x) => [x.id, true])));
@@ -248,29 +245,45 @@ const Atlas = () => {
     return selectNonOverlappingLabels(candidates, zoomScale, { paddingPx: 7 });
   }, [mode, project, showPolities, visiblePolities, pilotV3Markers, zoomScale]);
 
-  const currentEpoch = useMemo(() => {
-    if(mode!=="geological")return null;
-    const fallback=[
-      {era_mya:-300,fusion_factor:1,name:{fr:"Pangée",en:"Pangaea"},summary:{fr:"Supercontinent ; représentation schématique.",en:"Supercontinent; schematic view."}},
-      {era_mya:-200,fusion_factor:0.92,name:{fr:"Fragmentation",en:"Breakup"},summary:{fr:"Début de l’ouverture progressive des océans.",en:"Progressive ocean opening."}},
-      {era_mya:-100,fusion_factor:0.45,name:{fr:"Crétacé",en:"Cretaceous"},summary:{fr:"Les continents poursuivent leur déplacement.",en:"Continents continue moving."}},
-      {era_mya:-66,fusion_factor:0.20,name:{fr:"Fin du Crétacé",en:"End of the Cretaceous"},summary:{fr:"Extinction des dinosaures non aviens.",en:"Non-avian dinosaur extinction."}},
-      {era_mya:0,fusion_factor:0,name:{fr:"Configuration contemporaine",en:"Modern configuration"},summary:{fr:"Les plaques continuent de bouger.",en:"Plates continue moving."}}
-    ];
-    const valid=(Array.isArray(plateEpochs)?plateEpochs:[]).filter(e=>Number.isFinite(Number(e.era_mya))&&Number.isFinite(Number(e.fusion_factor)));
-    const epochs=(valid.length>=2?valid:fallback).map(e=>({...e,time:-Math.abs(Number(e.era_mya))*1e6})).sort((a,b)=>a.time-b.time);
-    let lo=epochs[0],hi=epochs[epochs.length-1];
-    for(let i=0;i<epochs.length-1;i++){if(year>=epochs[i].time&&year<=epochs[i+1].time){lo=epochs[i];hi=epochs[i+1];break;}}
-    const ratio=Math.max(0,Math.min(1,(year-lo.time)/(hi.time-lo.time||1)));
-    const nearest=ratio<.5?lo:hi;
-    return {...nearest,labels:nearest.labels||[],sources:nearest.sources||["USGS — What was Pangea?"],fusion_factor:Number(lo.fusion_factor)+(Number(hi.fusion_factor)-Number(lo.fusion_factor))*ratio};
-  }, [mode, plateEpochs, year]);
-
   const paleoAge = Math.max(0, -year / 1000000);
+  // Match the narrative to the selected period, not to the closest legacy
+  // schematic epoch. The reconstruction itself is independent of these texts.
+  const geoNarrative = paleoAge >= 250 ? {
+    title: {fr:"La Pangée se rassemble",en:"Pangaea assembles"},
+    text: {fr:"À la fin du Paléozoïque, la plupart des terres émergées se réunissent progressivement. Les futures Afrique, Amériques et Eurasie appartiennent à un ensemble continental entouré par le vaste océan Panthalassa. La carte restitue une estimation des mers et des reliefs de cette époque, sans frontières modernes.",en:"In the late Paleozoic, most land progressively gathered into one supercontinent. The future Africa, Americas and Eurasia were part of this landmass surrounded by the vast Panthalassa Ocean. The map estimates ancient seas and terrain, without modern borders."},
+    source:"https://www.usgs.gov/faqs/what-was-pangea"
+  } : paleoAge >= 201 ? {
+    title:{fr:"Le supercontinent au Trias",en:"The supercontinent in the Triassic"},
+    text:{fr:"La Pangée réunit encore l’essentiel des terres. Le golfe de la Téthys s’étend entre des masses continentales. Les premiers dinosaures apparaissent au cours du Trias ; aucun humain n’existe à cette époque.",en:"Pangaea still contains most land. The Tethys sea extends between continental masses. The first dinosaurs appear during the Triassic; humans do not yet exist."},
+    source:"https://www.usgs.gov/faqs/what-was-pangea"
+  } : paleoAge >= 100 ? {
+    title:{fr:"L’ouverture progressive des océans",en:"The oceans begin to open"},
+    text:{fr:"À partir de la fin du Trias et du début du Jurassique, des zones de rift s’élargissent. L’Atlantique commence à se former entre les fragments de la Pangée. L’Afrique et l’Amérique du Sud continuent leur séparation au Crétacé, sur des millions d’années.",en:"From the late Triassic and early Jurassic, rifts widen. The Atlantic begins to form between fragments of Pangaea. Africa and South America continue separating during the Cretaceous over millions of years."},
+    source:"https://www.usgs.gov/faqs/what-was-pangea"
+  } : paleoAge > 66 ? {
+    title:{fr:"Le monde du Crétacé",en:"The Cretaceous world"},
+    text:{fr:"Les océans et les continents se rapprochent peu à peu de leur configuration actuelle. De vastes mers recouvrent certaines régions aujourd’hui émergées. Les couleurs indiquent les classes d’altitude estimées, non des pays ni des biomes.",en:"Oceans and continents gradually approach their present configuration. Broad seas cover some regions that are now dry land. Colors indicate estimated elevation classes, not countries or biomes."},
+    source:"https://doi.org/10.5281/zenodo.5460860"
+  } : paleoAge >= 60 ? {
+    title:{fr:"La fin du Crétacé",en:"The end of the Cretaceous"},
+    text:{fr:"Vers 66 millions d’années, l’impact d’un astéroïde provoque une crise écologique majeure. Les dinosaures non aviens disparaissent ; les oiseaux survivent. Les continents continuent ensuite de se déplacer, et les mammifères se diversifient.",en:"Around 66 million years ago, an asteroid impact triggers a major ecological crisis. Non-avian dinosaurs disappear; birds survive. Continents keep moving and mammals diversify."},
+    source:"https://naturalhistory.si.edu/education/teaching-resources/paleontology/extinction-over-time"
+  } : {
+    title:{fr:"Vers le monde contemporain",en:"Towards the modern world"},
+    text:{fr:"Au Cénozoïque, les plaques poursuivent leurs déplacements. Bien avant les premiers Homo sapiens, les grands continents ont une disposition proche de celle d’aujourd’hui. Les cartes de ce modèle sont espacées de cinq millions d’années et ne représentent pas les détails des glaciations récentes.",en:"During the Cenozoic, plates continue moving. Long before Homo sapiens, the major continents were arranged much as they are today. This model is sampled every five million years and does not show the details of recent glaciations."},
+    source:"https://doi.org/10.5281/zenodo.5460860"
+  };
+  const originNarrative = {
+    title:{fr:"Homo sapiens : des origines africaines",en:"Homo sapiens: African origins"},
+    text:{fr:"Des fossiles datés d’environ 300 000 ans à Jebel Irhoud, au Maroc, comptent parmi les plus anciennes traces connues de notre espèce. D’autres découvertes en Afrique suggèrent une histoire complexe de populations réparties sur le continent. Ce repère n’est ni un lieu d’origine unique ni une frontière ethnique : c’est un site documenté.",en:"Fossils dated to around 300,000 years ago at Jebel Irhoud in Morocco are among the earliest known evidence of our species. Other African discoveries suggest a complex history of populations across the continent. This marker is a documented site, not a single birthplace or ethnic boundary."},
+    source:"https://humanorigins.si.edu/research/whats-hot-human-origins/our-species-arose-least-300000-years-ago"
+  };
+  const originSite = {kind:"paleo",id:"jebel-irhoud-fossils",name:"Jebel Irhoud",coords:[31.899,-8.865],summary:originNarrative.text,sources:["Smithsonian Human Origins Program (2017)"],source:originNarrative.source,color:"#f3cf75"};
+  const isOrigins = mode === "prehistoric" && year < -70000;
   const bracket = paleoBracket(paleoAge);
   const exactFrame = bracket.t < 0.0001 || bracket.t > 0.9999;
   const frameLabel = exactFrame ? (bracket.t > .9999 ? bracket.older : bracket.younger) + " Ma" : bracket.older + "–" + bracket.younger + " Ma";
-  const paleoTitle = paleoAge >= 250 ? {fr:"La Pangée",en:"Pangaea"} : paleoAge >= 200 ? {fr:"Du supercontinent à sa fragmentation",en:"From supercontinent to breakup"} : paleoAge >= 66 ? {fr:"L'ouverture des océans",en:"Opening oceans"} : paleoAge >= 5 ? {fr:"Vers les continents actuels",en:"Towards the modern continents"} : {fr:"Un monde presque contemporain",en:"A near-modern world"};
+  const paleoTitle = geoNarrative.title;
   const paleoCaption = lang==="fr" ? "Modèle de reliefs et d’océans, sans frontières modernes. Les transitions entre les reconstructions de 5 Ma sont interpolées visuellement." : "Elevation and ocean model without modern borders. Transitions between 5 Ma reconstructions are visual interpolations.";
   const toPolyPoints = (coords) => {
     if (!project) return "";
@@ -313,6 +326,7 @@ const Atlas = () => {
       <div className="bg-[#0d171a] border-b border-gold/20 px-4 py-3 text-center" data-testid="atlas-era-indicator">
         <p className="font-serif text-gold text-lg md:text-xl">{eraLabel(year, lang)}</p>
         {mode==="geological"&&<p className="text-[11px] text-bone/70 mt-1">{paleoTitle[lang] || paleoTitle.en} · {lang==="fr"?"Modèle":"Model"} {frameLabel}</p>}
+        {mode==="prehistoric"&&<p className="text-[11px] text-bone/70 mt-1">{lang==="fr"?"Préhistoire · littoraux actuels à titre de repère, déplacements approximatifs":"Prehistory · modern coastlines for reference, approximate movements"}</p>}
       </div>
 
       {/* Map */}
@@ -328,6 +342,16 @@ const Atlas = () => {
           highlightAfrica={mode !== "geological"}
           geoFusion={null}
         >
+          {/* A dated fossil locality, not a claim that one village was the cradle of all humanity. */}
+          {mode==="prehistoric"&&project&&(()=>{
+            const point=project(...originSite.coords); if(!point)return null;
+            const r=6/Math.sqrt(zoomScale);
+            return <g role="button" tabIndex={0} aria-label={lang==="fr"?"Jebel Irhoud, site fossilifère":"Jebel Irhoud fossil site"} onClick={()=>setSelected(originSite)} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();setSelected(originSite);}}} style={{cursor:"pointer"}} data-testid="origin-jebel-irhoud">
+              <circle cx={point[0]} cy={point[1]} r={Math.max(12/zoomScale,r)} fill="transparent"/>
+              <circle cx={point[0]} cy={point[1]} r={r} fill="#f3cf75" stroke="#152b35" strokeWidth={1.5/zoomScale}/>
+              <text x={point[0]+9/zoomScale} y={point[1]-9/zoomScale} fontSize={12/zoomScale} fill="#f5ead4" stroke="#163d50" strokeWidth={3/zoomScale} paintOrder="stroke" pointerEvents="none">Jebel Irhoud</text>
+            </g>;
+          })()}
           {/* Prehistoric mode: land bridges */}
           {mode === "prehistoric" && project && visiblePaleo.map((p) => (
             <polygon
@@ -516,7 +540,8 @@ const Atlas = () => {
             <>
               <div className="p-5 border-b border-[#2A2421]">
                 <p className="overline">{t("atlas.activeIn").replace("{era}", eraLabel(year, lang))}</p>
-                <p className="font-serif text-2xl text-bone mt-2">{t("atlas.civsCount").replace("{n}", visibleCivs.length)}</p>
+                <p className="font-serif text-2xl text-bone mt-2">{year===CURRENT_YEAR?(lang==="fr"?"Communautés actuelles":"Today's communities"):t("atlas.civsCount").replace("{n}", visibleCivs.length)}</p>
+                {year===CURRENT_YEAR&&<p className="text-bone/70 text-xs mt-2">{diaspora.length} {lang==="fr"?"communautés répertoriées · ":"listed communities · "}{places.length} {lang==="fr"?"lieux de mémoire répertoriés":"listed heritage places"}</p>}
                 {visiblePolities.length > 0 && (
                   <p className="text-bone/50 text-xs mt-1">{t("atlas.politiesCount").replace("{n}", visiblePolities.length)}</p>
                 )}
@@ -530,7 +555,7 @@ const Atlas = () => {
                     </Link>
                   </li>
                 ))}
-                {visibleCivs.length === 0 && <li className="p-5 text-bone/60 text-sm">{t("atlas.empty")}</li>}
+                {year===CURRENT_YEAR?<li className="p-5 text-sm"><Link to="/diaspora" className="text-gold underline">{lang==="fr"?"Explorer le répertoire des diasporas":"Explore the diaspora directory"}</Link></li>:visibleCivs.length===0&&<li className="p-5 text-bone/60 text-sm">{lang==="fr"?"Aucune civilisation renseignée dans le corpus pour cette date.":"No civilization is catalogued for this date."}</li>}
               </ul>
             </>
           )}
@@ -539,10 +564,10 @@ const Atlas = () => {
             <>
               <div className="p-5 border-b border-[#2A2421]">
                 <p className="overline">{eraLabel(year, lang)}</p>
-                <p className="font-serif text-xl text-bone mt-2">{t("atlas.prehistoric.title")}</p>
-                <p className="text-bone/60 text-xs mt-2 leading-relaxed">
-                  {t("atlas.prehistoric.copy")}
-                </p>
+                <p className="font-serif text-xl text-bone mt-2">{isOrigins?originNarrative.title[lang]:t("atlas.prehistoric.title")}</p>
+                <p className="text-bone/60 text-xs mt-2 leading-relaxed">{isOrigins?originNarrative.text[lang]:t("atlas.prehistoric.copy")}</p>
+                <button type="button" onClick={()=>setSelected(originSite)} className="mt-3 text-left text-gold text-xs underline">Jebel Irhoud</button>
+                <a href={originNarrative.source} target="_blank" rel="noreferrer" className="block text-xs mt-2 text-bone/60 underline">Smithsonian Human Origins</a>
               </div>
               <ul className="divide-y divide-[#2A2421]">
                 {visiblePaleo.map((p) => (
@@ -556,12 +581,13 @@ const Atlas = () => {
             </>
           )}
 
-          {mode === "geological" && currentEpoch && (
+          {mode === "geological" && (
             <>
               <div className="p-5 border-b border-[#2A2421]">
-                <p className="overline"><LocalizedText value={currentEpoch.era_label} /></p>
-                <p className="font-serif text-xl text-bone mt-2"><LocalizedText value={currentEpoch.name} /></p>
-                <p className="text-bone/60 text-xs mt-2 leading-relaxed"><LocalizedText value={currentEpoch.summary} /></p>
+                <p className="overline">{eraLabel(year,lang)}</p>
+                <p className="font-serif text-xl text-bone mt-2">{geoNarrative.title[lang]}</p>
+                <p className="text-bone/75 text-xs mt-2 leading-relaxed">{geoNarrative.text[lang]}</p>
+                <a href={geoNarrative.source} target="_blank" rel="noreferrer" className="block text-xs mt-2 text-gold underline">{lang==="fr"?"Source du récit":"Narrative source"}</a>
                 <p className="text-bone/40 text-[0.65rem] mt-3 italic leading-relaxed">
                   {paleoCaption}
                 </p>
@@ -749,6 +775,7 @@ const Atlas = () => {
             <p className="text-bone/70 text-sm mt-2 leading-relaxed">
               <LocalizedExcerpt value={selected.summary || selected.blurb || ""} />
             </p>
+            {selected.source&&<a href={selected.source} target="_blank" rel="noreferrer" className="block mt-3 text-xs text-gold underline">{lang==="fr"?"Lire la source scientifique":"Read the scientific source"}</a>}
             {selected.sources && (
               <p className="text-bone/40 text-[0.65rem] mt-3 italic leading-relaxed">{t("atlas.sources")} : <LocalizedSourceList values={selected.sources} /></p>
             )}
@@ -794,7 +821,17 @@ const Atlas = () => {
              <a className="underline" href="https://doi.org/10.5281/zenodo.5460860" target="_blank" rel="noreferrer">PALEOMAP · Scotese &amp; Wright (2018) · CC BY 4.0</a>
              <p className="basis-full">{paleoCaption} {lang==="fr"?"Résolution : 1° ; estimations, pas des observations directes.":"Resolution: 1°; estimates rather than direct observations."}</p>
           </div>}
-          {mode==="prehistoric"&&<p className="mt-3 text-xs text-bone/65 xl:hidden">{t("atlas.prehistoric.copy")}</p>}
+          {mode==="geological"&&<section className="mt-4 py-3 border-t border-gold/20 xl:hidden">
+            <h2 className="font-serif text-lg text-gold">{geoNarrative.title[lang]}</h2>
+            <p className="mt-2 text-sm leading-relaxed text-bone/80">{geoNarrative.text[lang]}</p>
+            <a className="block mt-2 text-xs text-gold underline" href={geoNarrative.source} target="_blank" rel="noreferrer">{lang==="fr"?"Source du récit":"Narrative source"}</a>
+          </section>}
+          {mode==="prehistoric"&&<section className="mt-4 py-3 border-t border-gold/20 xl:hidden">
+            <h2 className="font-serif text-lg text-gold">{isOrigins?originNarrative.title[lang]:t("atlas.prehistoric.title")}</h2>
+            <p className="mt-2 text-sm leading-relaxed text-bone/80">{isOrigins?originNarrative.text[lang]:t("atlas.prehistoric.copy")}</p>
+            <button type="button" className="text-xs mt-3 text-gold underline" onClick={()=>{setSelected(originSite);document.querySelector('[data-testid="world-map-container"]')?.scrollIntoView({block:"center",behavior:"smooth"});}}>Jebel Irhoud</button>
+            <a className="block mt-2 text-xs text-bone/60 underline" href={originNarrative.source} target="_blank" rel="noreferrer">Smithsonian Human Origins</a>
+          </section>}
         </div>
       </div>
     </div>
