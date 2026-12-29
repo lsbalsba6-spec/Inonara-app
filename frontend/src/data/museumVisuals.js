@@ -1,5 +1,47 @@
 // Rights registry: asset URL, original notice, attribution and license. Photos are displayed as documents, not reconstructions.
 export const MUSEUM_PHOTOS = {
+
+  "lamu": {
+    "credit": "Almaddy2022",
+    "caption": "Lamu, vieille ville / Old Town · 2023",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/2/29/Lamu_Old_Town.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Lamu_Old_Town.jpg"
+  },
+  "fort": {
+    "credit": "Joseph Muchoki",
+    "caption": "Fort Jesus, Mombasa · 2020",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/4/49/FORT_JESUS.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:FORT_JESUS.jpg"
+  },
+  "stone": {
+    "credit": "David Berkowitz",
+    "caption": "Rue de Stone Town / A street in Stone Town, Unguja",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Stone_Town,_Zanzibar-4.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Stone_Town,_Zanzibar-4.jpg"
+  },
+  "island": {
+    "credit": "Stig Nygaard",
+    "caption": "Vue depuis le fort São Sebastião / View from São Sebastião Fort · 2007",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/9/90/Ilha_de_Mocambique.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ilha_de_Mocambique.jpg"
+  },
+  "freetown": {
+    "credit": "Thomas Masterman Winterbottom",
+    "caption": "Freetown en 1803 · illustration publiée / published illustration",
+    "license": "Domaine public / Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/0/01/A_view_of_Freetown,_1803.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:A_view_of_Freetown,_1803.jpg"
+  }
+,
   "egypt": {
     "page": "https://commons.wikimedia.org/wiki/File:Pyramid%2C%20Giza.jpg",
     "src": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Pyramid%2C_Giza.jpg",
@@ -290,6 +332,18 @@ export const ERA_EXHIBITS = {
   }
 };
 export const MUSEUM_STORIES = [
+{
+  "id": "trelawny-freetown",
+  "title_fr": "De Trelawny Town à Freetown · Les pétitions des Marrons",
+  "title": "From Trelawny Town to Freetown · Maroon petitions",
+  "era": "1796–1803",
+  "era_fr": "1796–1803",
+  "era_start": 1796,
+  "summary_fr": "Jamaïque, Nouvelle-Écosse, Sierra Leone. Trois étapes pour comprendre comment des familles déportées ont réclamé le droit de repartir.",
+  "summary": "Jamaica, Nova Scotia, Sierra Leone. Follow displaced families as they petitioned for the right to leave.",
+  "photo": "freetown",
+  "module_id": "dispersal"
+},
   {
     "id": "kilwa-ocean-indien",
     "title": "Kilwa Kisiwani: an African port and the Indian Ocean",
@@ -709,4 +763,222 @@ export const MUSEUM_DETAIL_MAPS = {
       }
     ]
   }
+};
+
+export const RESEARCH_POINTS = {
+  "KE": [
+    {
+      "id": "lamu",
+      "lat": -2.27,
+      "lon": 40.9,
+      "name": {
+        "fr": "Lamu",
+        "en": "Lamu"
+      },
+      "kind": "heritage"
+    },
+    {
+      "id": "mombasa",
+      "lat": -4.06,
+      "lon": 39.68,
+      "name": {
+        "fr": "Mombasa",
+        "en": "Mombasa"
+      },
+      "kind": "heritage"
+    }
+  ],
+  "TZ": [
+    {
+      "id": "kondoa",
+      "lat": -4.9,
+      "lon": 35.78,
+      "name": {
+        "fr": "Kondoa · région",
+        "en": "Kondoa area"
+      },
+      "kind": "heritage"
+    },
+    {
+      "id": "kilwa",
+      "lat": -8.96,
+      "lon": 39.52,
+      "name": {
+        "fr": "Kilwa Kisiwani",
+        "en": "Kilwa Kisiwani"
+      },
+      "kind": "exchange"
+    },
+    {
+      "id": "stone",
+      "lat": -6.16,
+      "lon": 39.19,
+      "name": {
+        "fr": "Stone Town",
+        "en": "Stone Town"
+      },
+      "kind": "community"
+    }
+  ],
+  "MZ": [
+    {
+      "id": "ilha",
+      "lat": -15.03,
+      "lon": 40.74,
+      "name": {
+        "fr": "Île de Mozambique",
+        "en": "Island of Mozambique"
+      },
+      "kind": "heritage"
+    },
+    {
+      "id": "maputo",
+      "lat": -25.97,
+      "lon": 32.58,
+      "name": {
+        "fr": "Maputo",
+        "en": "Maputo"
+      },
+      "kind": "capital"
+    }
+  ],
+  "SL": [
+    {
+      "id": "free",
+      "lat": 8.48,
+      "lon": -13.23,
+      "name": {
+        "fr": "Freetown",
+        "en": "Freetown"
+      },
+      "kind": "settlement",
+      "year": 1800
+    }
+  ],
+  "swahili-coast": [
+    {
+      "id": "lamu",
+      "lat": -2.27,
+      "lon": 40.9,
+      "name": {
+        "fr": "Lamu",
+        "en": "Lamu"
+      },
+      "kind": "heritage"
+    },
+    {
+      "id": "kilwa",
+      "lat": -8.96,
+      "lon": 39.52,
+      "name": {
+        "fr": "Kilwa Kisiwani",
+        "en": "Kilwa Kisiwani"
+      },
+      "kind": "exchange"
+    },
+    {
+      "id": "stone",
+      "lat": -6.16,
+      "lon": 39.19,
+      "name": {
+        "fr": "Stone Town",
+        "en": "Stone Town"
+      },
+      "kind": "community"
+    }
+  ],
+  "trelawny-freetown": [
+    {
+      "id": "jamaica",
+      "lat": 18.35,
+      "lon": -77.65,
+      "name": {
+        "fr": "Cockpit Country · région",
+        "en": "Cockpit Country · region"
+      },
+      "kind": "origin",
+      "year": 1796
+    },
+    {
+      "id": "halifax",
+      "lat": 44.65,
+      "lon": -63.58,
+      "name": {
+        "fr": "Halifax",
+        "en": "Halifax"
+      },
+      "kind": "forced",
+      "year": 1796
+    },
+    {
+      "id": "free",
+      "lat": 8.48,
+      "lon": -13.23,
+      "name": {
+        "fr": "Freetown",
+        "en": "Freetown"
+      },
+      "kind": "settlement",
+      "year": 1800
+    },
+    {
+      "id": "preston",
+      "lat": 44.72,
+      "lon": -63.43,
+      "name": {
+        "fr": "Preston · région",
+        "en": "Preston area"
+      },
+      "kind": "settlement",
+      "year": 1796
+    }
+  ],
+  "windrush": [
+    {
+      "id": "tilbury",
+      "lat": 51.46,
+      "lon": 0.36,
+      "name": {
+        "fr": "Tilbury",
+        "en": "Tilbury"
+      },
+      "kind": "settlement",
+      "year": 1948
+    }
+  ],
+  "deccan": [
+    {
+      "id": "baghdad",
+      "lat": 33.31,
+      "lon": 44.37,
+      "name": {
+        "fr": "Bagdad",
+        "en": "Baghdad"
+      },
+      "kind": "forced"
+    },
+    {
+      "id": "ahmad",
+      "lat": 19.1,
+      "lon": 74.74,
+      "name": {
+        "fr": "Ahmadnagar",
+        "en": "Ahmadnagar"
+      },
+      "kind": "reference"
+    }
+  ],
+  "melbourne": [
+    {
+      "id": "mel",
+      "lat": -37.81,
+      "lon": 144.96,
+      "name": {
+        "fr": "Melbourne",
+        "en": "Melbourne"
+      },
+      "kind": "settlement",
+      "year": 1995
+    }
+  ]
 };

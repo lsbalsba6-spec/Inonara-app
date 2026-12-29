@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import ArchiveFigure from "./ArchiveFigure";
-import { MUSEUM_PHOTOS } from "../data/museumVisuals";
+import { MUSEUM_PHOTOS, RESEARCH_POINTS } from "../data/museumVisuals";
 import ThematicMap from "./ThematicMap";
 import { Link } from "react-router-dom";
 import { useI18n } from "../i18n";
@@ -35,10 +35,14 @@ function ReferenceList({refs}){
  </li>)}</ol>
 }
 export default function EditorialDossier({dossierId,hideHeader=false,accent="#d4af37",narrativePoints=[]}){
- const {lang}=useI18n(),fr=lang==="fr";const d=DOSSIERS[dossierId];const [mode,setMode]=useState("continuous");const [chapter,setChapter]=useState(0);
- useEffect(()=>{setChapter(0);setMode("continuous");},[dossierId]);
+ const {lang}=useI18n(),fr=lang==="fr";const original=DOSSIERS[dossierId];
+ const translated=original?.chapters.every(c=>c.titleEn&&c.bodyEn?.length);
+ const d=!fr&&translated?{...original,chapters:original.chapters.map(c=>({...c,title:c.titleEn,body:c.bodyEn}))}:original;
+ const locations=RESEARCH_POINTS[dossierId];
+ const [overview,setOverview]=useState(true);const [mode,setMode]=useState("continuous");const [chapter,setChapter]=useState(0);
+ useEffect(()=>{setOverview(true);setChapter(0);setMode("continuous");},[dossierId]);
  const count=d?.chapters.length||0;
- useEffect(()=>{if(mode!=="continuous"||!narrativePoints.length||typeof IntersectionObserver==="undefined")return;const observer=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)setChapter(Number(e.target.dataset.exhibitIndex));},{rootMargin:"-25% 0px -50% 0px"});document.querySelectorAll('[data-exhibit-dossier="'+dossierId+'"]').forEach(el=>observer.observe(el));return()=>observer.disconnect();},[dossierId,mode,narrativePoints,count]);
+ useEffect(()=>{if(mode!=="continuous"||(!narrativePoints.length&&!locations)||typeof IntersectionObserver==="undefined")return;const observer=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)setChapter(Number(e.target.dataset.exhibitIndex));},{rootMargin:"-25% 0px -50% 0px"});document.querySelectorAll('[data-exhibit-dossier="'+dossierId+'"]').forEach(el=>observer.observe(el));return()=>observer.disconnect();},[dossierId,mode,narrativePoints.length,locations,count]);
  useEffect(()=>{if(mode==="guided")document.getElementById("dossier-"+dossierId+"-"+chapter)?.scrollIntoView({block:"start",behavior:"auto"});},[dossierId,chapter,mode]);
  if(!d)return null;
  const active=Math.max(0,Math.min(count-1,chapter));
@@ -49,7 +53,7 @@ export default function EditorialDossier({dossierId,hideHeader=false,accent="#d4
  return <section className="mt-14 border-t border-gold/20 pt-10" data-testid={"editorial-"+dossierId}>
   {!hideHeader&&<><p className="overline text-gold">{lang==="fr"?"Dossier documentaire":"Research dossier"}</p>
   <h2 className="font-serif text-4xl text-bone mt-3">{lang==="fr"?d.title:d.en}</h2></>}
-  {lang!=="fr"&&<p className="text-sm text-bone/55 mt-3">This extended chapter is currently available in French; English editorial translation is pending.</p>}
+  {!fr&&!translated&&<p className="text-sm text-bone/55 mt-3">This extended chapter is currently available in French; English editorial translation is pending.</p>}
   {introPhoto&&<ArchiveFigure key={dossierId+"-intro"} photo={introPhoto}/>}
   <div className="mt-7 border border-bone/10 rounded-xl p-4 bg-[#14110e]" style={{borderTopColor:accent}}>
    <div className="flex flex-wrap justify-between items-center gap-3"><span className="text-sm text-bone/80">{count} {fr?"chapitres":"chapters"}{mode==="guided"?" · "+(active+1)+"/"+count:""}</span><div className="flex flex-wrap gap-2">
@@ -57,20 +61,25 @@ export default function EditorialDossier({dossierId,hideHeader=false,accent="#d4
    <button type="button" aria-pressed={mode==="guided"} onClick={()=>{setMode("guided");setChapter(0);}} className={"rounded-full px-4 py-2 text-xs border "+(mode==="guided"?"border-gold text-gold":"border-bone/20 text-bone/70")}>{fr?"Visite guidée":"Guided visit"}</button></div></div>
    {mode==="guided"&&<div className="w-full rounded-full bg-bone/10 h-1.5 mt-4" role="progressbar" aria-label={fr?"Progression du parcours":"Visit progress"} aria-valuenow={active+1} aria-valuemin={1} aria-valuemax={count}><div className="h-full rounded-full transition-[width] motion-reduce:transition-none" style={{background:accent,width:((active+1)/count*100)+"%"}}/></div>}
   </div>
+  {locations&&<section className="mt-8">
+   <ThematicMap key={dossierId+String(overview)} title={fr?"Lieux cités dans les archives":"Places in the records"} points={locations} temporal={dossierId==="trelawny-freetown"&&overview} focus={overview?null:locations[Math.min(active,locations.length-1)]} note={fr?"Repères approximatifs sur un fond actuel. Les dates renvoient aux événements du dossier. Les sources sont indiquées sous chaque chapitre. Aucun tracé maritime ni limite communautaire ne sont déduits de ces points.":"Approximate locations on a present-day map. Dates refer to events in this dossier. See each chapter for evidence. No sea routes or community boundaries are inferred from these points."}/>
+   {locations.length>=count&&<button type="button" className="text-gold text-sm border border-gold/40 rounded-full px-4 py-2" onClick={()=>setOverview(v=>!v)}>{overview?(fr?"Centrer sur le chapitre":"Focus on chapter"):(fr?"Voir tous les lieux":"Show all places")}</button>}
+   <ul className="flex flex-wrap gap-3 text-sm text-bone/75 mt-3">{locations.map(p=><li key={p.id}>{p.name[fr?"fr":"en"]}{p.year?" · "+p.year:""}</li>)}</ul>
+  </section>}
   {narrativePoints.length>0&&<ThematicMap title={fr?"Carte du récit":"Story map"} points={narrativePoints} focus={narrativePoints[Math.min(active,narrativePoints.length-1)]} note={fr?"Repères des étapes de lecture sur un fond actuel ; aucun itinéraire exact n’est affirmé.":"Chapter reference locations on a current map, not an exact itinerary."}/>}
 
-  <nav className="mt-6 flex flex-wrap gap-2" aria-label="Chapitres">{d.chapters.map((c,i)=><button type="button" key={i} onClick={()=>move(i)} aria-current={mode==="guided"&&active===i?"step":undefined} className={"text-left rounded-full border px-3 py-2 text-xs "+(mode==="guided"&&active===i?"border-gold text-gold":"border-bone/15 text-gold/90")}>{c.title}</button>)}</nav>
-  <div className="space-y-12 mt-10" lang="fr">{d.chapters.map((c,i)=>(mode==="continuous"||i===active)&&<article key={i} id={"dossier-"+dossierId+"-"+i} data-exhibit-dossier={dossierId} data-exhibit-index={i} className="scroll-mt-24">
+  <nav className="mt-6 flex flex-wrap gap-2" aria-label={fr?"Chapitres":"Chapters"}>{d.chapters.map((c,i)=><button type="button" key={i} onClick={()=>move(i)} aria-current={mode==="guided"&&active===i?"step":undefined} className={"text-left rounded-full border px-3 py-2 text-xs "+(mode==="guided"&&active===i?"border-gold text-gold":"border-bone/15 text-gold/90")}>{c.title}</button>)}</nav>
+  <div className="space-y-12 mt-10" lang={fr||!translated?"fr":"en"}>{d.chapters.map((c,i)=>(mode==="continuous"||i===active)&&<article key={i} id={"dossier-"+dossierId+"-"+i} data-exhibit-dossier={dossierId} data-exhibit-index={i} className="scroll-mt-24">
    <h3 className="font-serif text-2xl md:text-3xl" style={{color:accent}}>{c.title}</h3>
    {c.body.map((p,j)=><p key={j} className="text-bone/80 leading-8 mt-4"><RichText text={p}/></p>)}
    {photoFor(c,i)&&<ArchiveFigure key={dossierId+"-"+i} photo={photoFor(c,i)}/>}
    {c.visual&&<aside className="rounded-xl border border-gold/20 bg-gold/5 p-5 mt-5"><p className="overline text-gold">{c.visual.label}</p><div className="flex flex-wrap gap-3 mt-4">{c.visual.items.map((item,k)=><span key={k} className="rounded border border-gold/20 px-3 py-2 text-sm text-bone/80">{item}</span>)}</div>{c.visual.link&&<Link to={c.visual.link} className="inline-block text-gold mt-4 text-sm">Explorer le dossier associé →</Link>}{c.visual.external&&<a href={c.visual.external} target="_blank" rel="noreferrer" className="inline-block text-gold mt-4 text-sm">Consulter la source originale →</a>}</aside>}
-   <details className="text-sm text-bone/60 mt-5"><summary className="cursor-pointer text-gold/90">Sources du chapitre</summary><ReferenceList refs={c.sources}/></details>
+   <details className="text-sm text-bone/60 mt-5"><summary className="cursor-pointer text-gold/90">{fr?"Sources du chapitre":"Chapter sources"}</summary><ReferenceList refs={c.sources}/></details>
   </article>)}</div>
   {mode==="guided"&&<div className="mt-8 flex items-center justify-between gap-3"><button type="button" disabled={active===0} className="border border-gold/30 px-4 py-3 text-gold disabled:opacity-40" onClick={()=>move(active-1)}>{fr?"← Précédent":"← Previous"}</button><button type="button" disabled={active===count-1} className="bg-gold text-ebony px-4 py-3 disabled:opacity-40" onClick={()=>move(active+1)}>{fr?"Suivant →":"Next →"}</button></div>}
-  <section className="mt-12 border-t border-gold/20 pt-8" lang="fr" aria-label="Bibliographie">
-    <h3 className="font-serif text-2xl text-gold">Bibliographie et ressources documentaires</h3>
-    <p className="text-sm text-bone/65 mt-3">Les titres d’origine et liens vers les publications permettent de vérifier le récit. Les dates d’inscription patrimoniale et dates d’objets ne sont pas des dates de publication.</p>
+  <section className="mt-12 border-t border-gold/20 pt-8" lang={fr?"fr":"en"} aria-label={fr?"Bibliographie":"Bibliography"}>
+    <h3 className="font-serif text-2xl text-gold">{fr?"Bibliographie et ressources documentaires":"Bibliography and further reading"}</h3>
+    <p className="text-sm text-bone/65 mt-3">{fr?"Les titres d’origine et liens vers les publications permettent de vérifier le récit. Les dates d’inscription patrimoniale et dates d’objets ne sont pas des dates de publication.":"Original titles link to the publications. Heritage listing and object dates differ from publication dates."}</p>
     <ReferenceList refs={bibliography}/>
   </section>
  </section>

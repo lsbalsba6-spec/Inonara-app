@@ -7,13 +7,14 @@ import EditorialDossier from "./EditorialDossier";
 import ThematicMap from "./ThematicMap";
 
 const MODULES={
- people:{title:["Peuples","Peoples"],topics:["fang","vili"]},
+ people:{title:["Peuples","Peoples"],topics:["fang","vili","swahili-coast","mijikenda"]},
  civilizations:{title:["Civilisations","Civilizations"],topics:["kingdom-kongo","mali","egypt","lunda-empire"]},
  figures:{title:["Personnalités","Figures"],topics:["njinga-mbandi","rosa-parks","louis-armstrong","abbas-ibn-firnas"]},
  culture:{title:["Culture","Culture"],topics:["congolese-rumba","soul-food","capoeira"]},
- diaspora:{title:["Diasporas","Diasporas"],topics:["african-american","fernandinos"]},
+ diaspora:{title:["Diasporas","Diasporas"],topics:["african-american","fernandinos","trelawny-freetown","windrush","melbourne","deccan"]},
 };
 const KEYWORDS={
+ "swahili-coast":"Kenya Tanzania Tanzanie Zanzibar Lamu Kilwa kiswahili",mijikenda:"Kenya kayas Kambi", "trelawny-freetown":"Sierra Leone Canada Jamaïque Jamaica Nova Scotia Halifax Afrique Amériques Africa Americas",deccan:"Asie Asia Inde India Sidi Malik Ambar",windrush:"Europe Britain UK Caraïbes Caribbean Tilbury",melbourne:"Océanie Oceania Sudan Soudan Australia Australie Kenya Ethiopia Éthiopie",
  egypt:"Égypte ancienne Ancient Egypt Nile Nil Giza Gizeh", "lunda-empire":"Lunda empire Angola RDC Congo Zambie", "louis-armstrong":"Louis Armstrong jazz trompette", "abbas-ibn-firnas":"Abbas ibn Firnas Cordoue Cordoba al Andalus aviation", capoeira:"Capoeira Brésil Brazil Bahia Salvador roda",
  "vili":"Congo Brazzaville Loango Kouilou Kongo Gabon",
  "fang":"Gabon Cameroun Guinée équatoriale Afrique centrale",

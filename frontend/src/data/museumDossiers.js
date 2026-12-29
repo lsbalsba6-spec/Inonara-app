@@ -1,4 +1,3 @@
-// Original, source-grounded museum research dossiers. French editorial corpus; English titles.
 export const MUSEUM_DOSSIERS = {
   "era-civilizations": {
     "title": "Les civilisations africaines : habiter, gouverner et échanger",
@@ -259,7 +258,12 @@ export const MUSEUM_DOSSIERS = {
             ]
           ]
         ],
-        "photo": "great"
+        "photo": "great",
+        "titleEn": "What does diaspora mean?",
+        "bodyEn": [
+          "The word **diaspora** describes ties, memories and forms of belonging shaped by dispersal. Descendants of enslaved people, voluntary migrants, families formed across continents and their children experience different realities.",
+          "Documenting these histories calls for dates, social context, places of settlement and the terms people use for themselves. Compare self-identification and official categories in the [United States](/country/united-states) and [Brazil](/country/brazil)."
+        ]
       },
       {
         "title": "Atlantique, Caraïbes et Amériques",
@@ -302,7 +306,12 @@ export const MUSEUM_DOSSIERS = {
             ]
           ]
         ],
-        "photo": "valongo"
+        "photo": "valongo",
+        "titleEn": "The Atlantic, the Caribbean and the Americas",
+        "bodyEn": [
+          "Over several centuries, Atlantic slavery forced millions of people across the ocean. Their descendants built communities under different legal, political and linguistic systems. In the United States internal migration after emancipation and the Great Migration reshaped cities and family networks.",
+          "The [Great Migration](/story/great-migration-us-story), collective action and food traditions offer additional ways to understand African American history. In Brazil, memories of Valongo bring together urban history, archaeology and transmission."
+        ]
       },
       {
         "title": "L’océan Indien et les communautés connectées",
@@ -323,7 +332,12 @@ export const MUSEUM_DOSSIERS = {
             ]
           ]
         ],
-        "photo": "kilwa"
+        "photo": "kilwa",
+        "titleEn": "The Indian Ocean and connected communities",
+        "bodyEn": [
+          "Connections between East Africa and Asian shores reach far into the past. Swahili markets and ports in Arabia and the Indian subcontinent were linked through trade, travel and forced movement. Ancient commerce and present-day migration require different evidence.",
+          "The [India dossier](/country/india) explores communities of African descent. The [Kilwa story](/story/kilwa-ocean-indien) examines a maritime city. Mapping these subjects separately avoids assuming that every community shares one place of origin."
+        ]
       }
     ]
   },
@@ -452,7 +466,12 @@ export const MUSEUM_DOSSIERS = {
             ]
           ]
         ],
-        "photo": "egypt"
+        "photo": "egypt",
+        "titleEn": "Building and governing",
+        "bodyEn": [
+          "Monuments of Egypt’s Old Kingdom required organised labour, measurement and the coordination of resources. Material contexts and administrative records help researchers understand these abilities without resorting to extraordinary claims unsupported by evidence.",
+          "Historians ask what archives reveal and what they leave out. Evidence from funerary architecture must be read alongside settlement remains, everyday objects and inscriptions."
+        ]
       },
       {
         "title": "Tombouctou : des savoirs qui voyagent",
@@ -484,7 +503,12 @@ export const MUSEUM_DOSSIERS = {
             ]
           ]
         ],
-        "photo": "manuscript"
+        "photo": "manuscript",
+        "titleEn": "Timbuktu and the movement of knowledge",
+        "bodyEn": [
+          "Timbuktu’s role in scholarly exchange grew with commercial and religious networks. Its collections include legal, theological and scientific texts that families sometimes copied, annotated, preserved and handed down. A manuscript is both an intellectual work and a physical object.",
+          "Study the writing surface, handwriting, additions and history of custody. A text can be far older than its photographed copy. The [manuscript story](/story/timbuktu-manuscripts) explores the role of these libraries and the challenges of safeguarding them."
+        ]
       },
       {
         "title": "Innovation : examiner les preuves",
@@ -515,6 +539,11 @@ export const MUSEUM_DOSSIERS = {
               ""
             ]
           ]
+        ],
+        "titleEn": "Innovation and the evidence",
+        "bodyEn": [
+          "Accounts of an invention can rest on narratives written long after the events. The case of [Abbas ibn Firnas](/figure/abbas-ibn-firnas) in ninth-century Córdoba shows why historians distinguish early testimony, later transmission and modern reconstruction.",
+          "The museum places technical achievements in their historical networks. Gaps in surviving records cannot establish who came first worldwide. Knowledge crossed regions, languages and generations."
         ]
       }
     ]
@@ -1386,7 +1415,12 @@ export const MUSEUM_DOSSIERS = {
             ]
           ]
         ],
-        "photo": "kilwa"
+        "photo": "kilwa",
+        "titleEn": "Islands off the Tanzanian coast",
+        "bodyEn": [
+          "Kilwa Kisiwani and Songo Mnara lie off the coast of Tanzania. The remains of these towns shed light on Swahili societies. They developed as African urban centres within networks connecting coastal communities to the wider Indian Ocean, well beyond the role of isolated stopovers or later European outposts.",
+          "Kilwa’s ruins reveal successive periods of occupation. The seascape, buildings and archaeological finds offer different clues to how the port worked."
+        ]
       },
       {
         "title": "Le commerce et les relations de l’arrière-pays",
@@ -1406,6 +1440,11 @@ export const MUSEUM_DOSSIERS = {
               "Bien n° 144"
             ]
           ]
+        ],
+        "titleEn": "Trade and connections inland",
+        "bodyEn": [
+          "In the medieval period, Kilwa’s merchants exchanged precious metals, textiles, ceramics and other goods. Finding imported objects here cannot establish that the town’s inhabitants came from the places that made them.",
+          "The work of communities along the coast and inland in Africa was central to these exchanges. The port brought goods together from many places. [Explore Swahili communities](/people?topic=swahili-coast)."
         ]
       },
       {
@@ -1427,7 +1466,12 @@ export const MUSEUM_DOSSIERS = {
             ]
           ]
         ],
-        "photo": "kilwa"
+        "photo": "kilwa",
+        "titleEn": "Reading buildings and ruins",
+        "bodyEn": [
+          "The Great Mosque and other ruins reveal the importance of religious institutions, construction techniques and urban communities. A modern photograph records a monument as it survives today. Reconstructing the fourteenth-century town takes additional evidence.",
+          "The site joined the World Heritage List in 1981. Current concerns include conserving the buildings, interpreting them for visitors and respecting local communities."
+        ]
       }
     ]
   },
@@ -1464,6 +1508,11 @@ export const MUSEUM_DOSSIERS = {
               ""
             ]
           ]
+        ],
+        "titleEn": "A city of exchange and learning",
+        "bodyEn": [
+          "Close to Saharan routes and the Niger basin, Timbuktu became a centre for the circulation of goods and texts. Networks of teachers, students, copyists and merchants built its intellectual reputation.",
+          "Places of learning, private libraries and personal relationships between scholars shaped the institutions of their day. Modern university structures provide an imperfect analogy."
         ]
       },
       {
@@ -1496,7 +1545,12 @@ export const MUSEUM_DOSSIERS = {
             ]
           ]
         ],
-        "photo": "manuscript"
+        "photo": "manuscript",
+        "titleEn": "The material life of a text",
+        "bodyEn": [
+          "Successive generations could copy, annotate, pass on, sell or protect a manuscript. This photographed copy dates to **1733**. It comes from the Mamma Haidara Library and appeared in a Library of Congress exhibition. The date of copying alone cannot tell us when the original work was written.",
+          "Studying the handwriting, writing surface, marginal notes and journey of the object connects this knowledge to the people who preserved it."
+        ]
       },
       {
         "title": "Sauvegarde et transmission",
@@ -1527,6 +1581,11 @@ export const MUSEUM_DOSSIERS = {
               ""
             ]
           ]
+        ],
+        "titleEn": "Preservation and transmission",
+        "bodyEn": [
+          "Physical decay and historical upheavals threaten these archives. Family and public collections need conservation measures suited to their storage conditions and arrangements for access.",
+          "These documents open a history of African intellectual life beyond the biographies of powerful rulers. [Medieval Mali](/civilization/mali) and the [knowledge gallery](/module/knowledge) offer further context."
         ]
       }
     ]
@@ -1554,7 +1613,12 @@ export const MUSEUM_DOSSIERS = {
             ]
           ]
         ],
-        "photo": "valongo"
+        "photo": "valongo",
+        "titleEn": "One wharf, several layers of history",
+        "bodyEn": [
+          "In Rio de Janeiro’s old port district, Valongo Wharf was built in the early nineteenth century to receive people forcibly transported from Africa. Later urban redevelopment left several layers of construction one above the other.",
+          "Archaeologists have uncovered material traces of that history. Visitors see fragments that connect written sources to a contemporary place. The stones alone cannot tell us the entire lives of those who crossed them."
+        ]
       },
       {
         "title": "La ville et les mémoires afro-brésiliennes",
@@ -1585,6 +1649,11 @@ export const MUSEUM_DOSSIERS = {
               ""
             ]
           ]
+        ],
+        "titleEn": "The city and Afro-Brazilian memories",
+        "bodyEn": [
+          "People brought through this port and other landing places experienced different forms of forced labour, resistance and social connection. Records survive unevenly. Many individual journeys cannot be identified.",
+          "The [Brazil dossier](/country/brazil) places these changes in a longer history, including the formation of Afro-Brazilian communities and their cultural heritage."
         ]
       },
       {
@@ -1617,7 +1686,12 @@ export const MUSEUM_DOSSIERS = {
             ]
           ]
         ],
-        "photo": "capoeira"
+        "photo": "capoeira",
+        "titleEn": "Visiting a place of memory with care",
+        "bodyEn": [
+          "World Heritage listing in 2017 drew attention to the need to protect this site and pass on its history. A respectful visit puts the stones in context, avoids turning trauma into spectacle and recognises the work of Afro-descendant communities.",
+          "Archives, documented stories and links to communities and places sustain this memory. [Capoeira](/culture?topic=capoeira) offers a way into a living dimension of this history."
+        ]
       }
     ]
   },
@@ -1808,6 +1882,646 @@ export const MUSEUM_DOSSIERS = {
           ]
         ],
         "photo": "jazz"
+      }
+    ]
+  },
+  "KE": {
+    "title": "Kenya · Les maisons, les remparts et la forêt",
+    "en": "Kenya · Homes, ramparts and forest",
+    "chapters": [
+      {
+        "title": "Lamu, du seuil à la cour",
+        "titleEn": "Lamu, from threshold to courtyard",
+        "body": [
+          "Sur l’île de **Lamu**, une porte en bois sculpté attire souvent le regard avant les murs. Arrête-toi au seuil. Derrière la façade, la cour intérieure et la véranda organisent la circulation entre la rue et les espaces domestiques. La pierre corallienne et le bois de palétuvier relient l’architecture de la ville aux ressources du littoral.",
+          "Depuis le XIXᵉ siècle, les grandes fêtes musulmanes attirent aussi des visiteurs. Comment préserver une ville où des familles habitent, étudient et accueillent des pèlerins ? La conservation des maisons dépend aussi de la transmission des techniques des bâtisseurs. Retrouve cette histoire dans les [cités swahilies](/people?topic=swahili-coast)."
+        ],
+        "bodyEn": [
+          "On **Lamu** Island a carved wooden door often catches the eye before the walls do. Pause at the threshold. Beyond the façade, an inner courtyard and veranda organise movement between the street and domestic spaces. Coral stone and mangrove timber connect the town’s architecture to coastal resources.",
+          "Major Muslim festivals have also brought visitors here since the nineteenth century. How do you preserve a town where families live, study and welcome pilgrims? Conserving its houses depends in part on passing on building skills. Explore the [Swahili towns](/people?topic=swahili-coast)."
+        ],
+        "sources": [
+          [
+            "UNESCO — Lamu Old Town",
+            "https://whc.unesco.org/en/list/1055/"
+          ]
+        ],
+        "photo": "lamu"
+      },
+      {
+        "title": "Mombasa, qui contrôle le port ?",
+        "titleEn": "Mombasa, who controlled the harbour?",
+        "body": [
+          "À Mombasa, les Portugais font construire **Fort Jesus entre 1593 et 1596**. Giovanni Battista Cairati en dessine le plan. En regardant les angles des remparts, cherche ce qu’ils permettent de surveiller. La maîtrise du port dépendait autant de la mer qui bordait le fort que des murs eux-mêmes.",
+          "Le périmètre patrimonial inclut des vestiges sous-marins et le fossé voisin de la vieille ville. Compare ce choix à celui de Lamu. Une maison conserve des traces de la vie quotidienne. La forteresse et ses abords renseignent sur les moyens déployés pour imposer une autorité sur les échanges."
+        ],
+        "bodyEn": [
+          "In Mombasa the Portuguese built **Fort Jesus between 1593 and 1596** to a design by Giovanni Battista Cairati. Look at the angles of its ramparts. What could be watched from them? Control of the port depended as much on the water facing the fort as on its walls.",
+          "The heritage area includes underwater remains and the moat beside the old town. Compare this choice with Lamu. A house preserves evidence of daily life. The fortress and its surroundings reveal the resources spent trying to control trade."
+        ],
+        "sources": [
+          [
+            "UNESCO — Fort Jesus, Mombasa",
+            "https://whc.unesco.org/en/list/1295/"
+          ],
+          [
+            "UNESCO — Lamu Old Town",
+            "https://whc.unesco.org/en/list/1055/"
+          ]
+        ],
+        "photo": "fort"
+      },
+      {
+        "title": "Des villages au cœur des forêts",
+        "titleEn": "Villages inside the forests",
+        "body": [
+          "Sur quelque 200 kilomètres de côte, dix ensembles forestiers inscrits par l’UNESCO abritent les traces de villages fortifiés, les **kayas**. Une carte limitée aux ports laisserait disparaître ces lieux où s’inscrivent la mémoire des familles et les obligations envers les ancêtres.",
+          "Les conseils d’anciens veillent sur des savoirs qui régissent notamment la collecte des ressources. Pour comprendre pourquoi une forêt subsiste à cet endroit, il faut donc aussi étudier qui a le droit d’y entrer et d’y prélever des plantes. [Explorer les communautés mijikenda](/people?topic=mijikenda)."
+        ],
+        "bodyEn": [
+          "Along about 200 kilometres of coast, ten forest sites listed by UNESCO contain traces of fortified villages known as **kayas**. A map limited to ports would leave out places that hold family memories and obligations towards ancestors.",
+          "Councils of elders safeguard knowledge that governs the gathering of resources. To understand why a forest survives here, we also need to ask who may enter it and gather plants. [Explore Mijikenda communities](/people?topic=mijikenda)."
+        ],
+        "sources": [
+          [
+            "UNESCO — Sacred Mijikenda Kaya Forests",
+            "https://whc.unesco.org/en/list/1231/"
+          ],
+          [
+            "UNESCO — Traditions and practices associated with the Kayas in the sacred forests of the Mijikenda",
+            "https://ich.unesco.org/en/RL/traditions-and-practices-associated-with-the-kayas-in-the-sacred-forests-of-the-mijikenda-00313"
+          ]
+        ]
+      }
+    ]
+  },
+  "TZ": {
+    "title": "Tanzanie · Des abris de Kondoa aux villes de l’océan Indien",
+    "en": "Tanzania · From Kondoa’s shelters to Indian Ocean towns",
+    "chapters": [
+      {
+        "title": "Kondoa, plusieurs temps sur une paroi",
+        "titleEn": "Kondoa, layers of time on a rock face",
+        "body": [
+          "Sur le bord oriental de l’escarpement masaï, la roche forme des auvents naturels. Dans la région de **Kondoa**, des peintres ont utilisé les parois protégées pendant au moins deux millénaires. Le dossier de classement recense plus de 150 abris. Leur dispersion oblige à regarder le paysage autour des images.",
+          "Certaines scènes évoquent la chasse, d’autres des sociétés liées à l’élevage et à l’agriculture. Les chercheurs confrontent motifs, superpositions et contextes. Attribuer toutes ces peintures à une seule population contemporaine effacerait la durée de cette histoire."
+        ],
+        "bodyEn": [
+          "On the eastern side of the Maasai escarpment, rock forms natural overhangs. Around **Kondoa**, painters used sheltered surfaces for at least two millennia. The nomination records over 150 shelters. Their distribution invites us to look at the landscape around the images.",
+          "Some scenes evoke hunting, others societies associated with herding and farming. Researchers compare motifs, overlapping images and contexts. Attributing every painting to one present-day population would erase that long history."
+        ],
+        "sources": [
+          [
+            "UNESCO — Kondoa Rock-Art Sites",
+            "https://whc.unesco.org/en/list/1183/"
+          ]
+        ]
+      },
+      {
+        "title": "Kilwa, ce que raconte une céramique",
+        "titleEn": "Kilwa, what pottery can tell us",
+        "body": [
+          "Entre le XIIIᵉ et le XVIᵉ siècle, les marchands de Kilwa négocient notamment l’or, l’argent et les perles. Au milieu des marchandises apparaissent des céramiques persanes et de la porcelaine chinoise. Pour parvenir sur l’île, une coupe pouvait changer plusieurs fois de mains.",
+          "Son origine de fabrication renseigne sur la distance parcourue par l’objet. Pour identifier les personnes qui l’ont transporté ou possédé, il faudrait d’autres indices. [Visiter Kilwa Kisiwani et Songo Mnara](/story/kilwa-ocean-indien)."
+        ],
+        "bodyEn": [
+          "Between the thirteenth and sixteenth centuries, Kilwa merchants traded gold, silver and pearls among other goods. Persian ceramics and Chinese porcelain also circulated. A bowl could have changed hands several times before reaching the island.",
+          "Where it was made helps us estimate how far the object travelled. Identifying the people who carried or owned it would require other evidence. [Visit Kilwa Kisiwani and Songo Mnara](/story/kilwa-ocean-indien)."
+        ],
+        "sources": [
+          [
+            "UNESCO — Ruins of Kilwa Kisiwani and Ruins of Songo Mnara",
+            "https://whc.unesco.org/en/list/144/"
+          ]
+        ],
+        "photo": "kilwa"
+      },
+      {
+        "title": "Zanzibar, une ville au-delà de la carte postale",
+        "titleEn": "Zanzibar beyond the postcard",
+        "body": [
+          "Sur l’île d’Unguja, **Stone Town** désigne la vieille ville de Zanzibar. Ng’ambo, « l’autre côté », ouvre sur une autre histoire de son développement. Suis sur la photographie la ligne des façades et la largeur de la rue. Que changerait le passage quotidien de véhicules dans cet espace ?",
+          "L’atlas urbain de l’UNESCO relève la pression touristique, le trafic et la taille de nouvelles constructions. Dans un quartier habité, préserver le patrimoine engage aussi l’avenir des déplacements quotidiens et de l’usage des bâtiments."
+        ],
+        "bodyEn": [
+          "On Unguja Island, **Stone Town** is the old part of Zanzibar City. Ng’ambo, “the other side”, offers another perspective on its growth. Follow the façades and the width of the street in the photograph. How would everyday vehicle traffic change this space?",
+          "UNESCO’s urban atlas identifies tourism pressure, traffic and the scale of new buildings. In a living neighbourhood, heritage conservation also shapes how people will move around and use buildings."
+        ],
+        "sources": [
+          [
+            "UNESCO — Stone Town of Zanzibar",
+            "https://whc.unesco.org/en/list/173/"
+          ],
+          [
+            "UNESCO · Urban Heritage Atlas — Stone Town of Zanzibar (United Republic of Tanzania)",
+            "https://whc.unesco.org/en/urban-heritage-atlas/stone-town/"
+          ]
+        ],
+        "photo": "stone"
+      }
+    ]
+  },
+  "MZ": {
+    "title": "Mozambique · Une île, une capitale et les voix du timbila",
+    "en": "Mozambique · An island, a capital and the voices of timbila",
+    "chapters": [
+      {
+        "title": "Deux façons de bâtir sur une même île",
+        "titleEn": "Two ways to build on one island",
+        "body": [
+          "Depuis le fort São Sebastião, le photographe Stig Nygaard cadre le rivage et, au loin, le pont vers le continent. Sur l’**île de Mozambique**, les façades en pierre et à la chaux dominent la partie nord. Au sud, le mot macuti désigne les feuilles de palmier qui couvrent les toits et, par extension, un quartier entier.",
+          "Ces matériaux ne vieillissent pas au même rythme. Une toiture régulièrement refaite peut transmettre un savoir ancien, même si ses feuilles sont récentes. Qu’est-ce qui fait alors l’ancienneté d’une maison ?"
+        ],
+        "bodyEn": [
+          "From São Sebastião Fort, photographer Stig Nygaard frames the shore and the bridge to the mainland in the distance. On the **Island of Mozambique**, stone and lime façades dominate the north. In the south, macuti refers to the palm leaves used for roofing and, by extension, a whole neighbourhood.",
+          "These materials age at different rates. A regularly renewed roof can transmit old knowledge even when its leaves are new. What, then, makes a house historic?"
+        ],
+        "sources": [
+          [
+            "UNESCO — Island of Mozambique",
+            "https://whc.unesco.org/en/list/599/"
+          ]
+        ],
+        "photo": "island"
+      },
+      {
+        "title": "Le déplacement de la capitale",
+        "titleEn": "When the capital moved",
+        "body": [
+          "L’île a servi de comptoir portugais sur la route de l’Inde et de centre administratif colonial. Le transfert de la capitale vers Lourenço Marques, aujourd’hui **Maputo**, déplace le centre politique vers le sud. Sur la carte, observe l’écart entre les deux villes.",
+          "Les échanges de l’océan Indien précèdent l’installation portugaise. La comparaison avec [Kilwa](/story/kilwa-ocean-indien) restitue la place des marchands africains dans une histoire que les fortifications coloniales risquent de dominer à elles seules."
+        ],
+        "bodyEn": [
+          "The island served as a Portuguese trading post on the route to India and a colonial administrative centre. Moving the capital to Lourenço Marques, now **Maputo**, shifted political authority south. Notice the distance between the two towns on the map.",
+          "Indian Ocean exchange predates Portuguese settlement. A comparison with [Kilwa](/story/kilwa-ocean-indien) brings African merchants back into a history that colonial fortifications might otherwise dominate."
+        ],
+        "sources": [
+          [
+            "UNESCO — Island of Mozambique",
+            "https://whc.unesco.org/en/list/599/"
+          ],
+          [
+            "UNESCO — Ruins of Kilwa Kisiwani and Ruins of Songo Mnara",
+            "https://whc.unesco.org/en/list/144/"
+          ]
+        ]
+      },
+      {
+        "title": "Le son d’une lame de bois",
+        "titleEn": "The sound of a wooden key",
+        "body": [
+          "Dans le sud de la province d’Inhambane, des communautés **chopi** assemblent des orchestres de xylophones appelés timbila. Sous chaque lame de bois de mwenje, une calebasse sert de résonateur. La cire d’abeille assure l’étanchéité de l’assemblage. La sonorité de l’ensemble commence donc bien avant le premier geste du musicien.",
+          "Le m’zeno associe un chant solennel, des danseurs et un accompagnement retenu. Conserver un instrument en vitrine ne transmet qu’une partie de ce patrimoine. Il faut aussi apprendre à l’accorder, à écouter les autres pupitres et à faire place à la parole chantée."
+        ],
+        "bodyEn": [
+          "In southern Inhambane Province, **Chopi** communities assemble orchestras of xylophones called timbila. Beneath each mwenje wooden key a gourd acts as a resonator. Beeswax seals the joint. The sound of the ensemble begins long before the musician’s first movement.",
+          "The m’zeno combines solemn song, dancers and restrained accompaniment. Preserving an instrument in a case passes on only part of this heritage. Musicians also learn to tune it, listen to the other sections and make space for the sung words."
+        ],
+        "sources": [
+          [
+            "UNESCO — Chopi Timbila",
+            "https://ich.unesco.org/en/RL/chopi-timbila-00133"
+          ],
+          [
+            "UNESCO — Safeguarding the Chopi Timbila tradition in Mozambique",
+            "https://ich.unesco.org/en/projects/safeguarding-the-chopi-timbila-tradition-in-mozambique-00041"
+          ]
+        ]
+      }
+    ]
+  },
+  "SL": {
+    "title": "Sierra Leone · Freetown et les mémoires de la péninsule",
+    "en": "Sierra Leone · Freetown and the memories of the peninsula",
+    "chapters": [
+      {
+        "title": "1787 et 1792, deux dates à distinguer",
+        "titleEn": "1787 and 1792, two distinct dates",
+        "body": [
+          "Sur la péninsule de l’actuelle Freetown, des personnes noires venues de Londres s’installent en **1787** dans une colonie soutenue par des philanthropes britanniques. En **1792**, l’arrivée de Loyalistes noirs venus d’Amérique du Nord marque une nouvelle étape dans la fondation de Freetown. Les deux dates renvoient à des groupes et à des projets différents.",
+          "Les récits de fondation commencent souvent à l’arrivée des bateaux. Ce choix laisse dans l’ombre les habitants antérieurs de la péninsule. La notice patrimoniale retenue ici décrit surtout les installations successives. Elle ne permet pas de restituer les limites foncières des communautés présentes avant 1787."
+        ],
+        "bodyEn": [
+          "On the peninsula of present-day Freetown, Black settlers from London arrived in **1787** in a settlement backed by British philanthropists. In **1792**, Black Loyalists arriving from North America marked a new stage in the founding of Freetown. The two dates refer to different groups and projects.",
+          "Founding accounts often begin when ships arrive. That choice obscures earlier inhabitants of the peninsula. The heritage submission used here describes successive settlements. It cannot establish the land boundaries of communities present before 1787."
+        ],
+        "sources": [
+          [
+            "Sierra Leone · UNESCO, liste indicative / Tentative List — Western Area Peninsula National Park",
+            "https://whc.unesco.org/en/tentativelists/5741/"
+          ],
+          [
+            "Parks Canada — The Jamaican Maroons in Nova Scotia National Historic Event",
+            "https://parks.canada.ca/culture/designation/evenement-event/marrons-maroons"
+          ]
+        ]
+      },
+      {
+        "title": "1800, un autre départ depuis la Nouvelle-Écosse",
+        "titleEn": "1800, another departure from Nova Scotia",
+        "body": [
+          "Le **30 septembre 1800**, le navire Asia mouille au large de Freetown. Les familles marronnes de Trelawny Town à son bord avaient été déportées de Jamaïque en 1796. Elles avaient ensuite multiplié les pétitions pour obtenir le droit de quitter la Nouvelle-Écosse. Elles ont donc connu deux traversées sous des contraintes différentes.",
+          "Regarde la vue publiée en 1803. L’image paraît proche de l’événement, mais trois années les séparent. Elle donne à voir une ville depuis un point de vue choisi par un auteur. Pour connaître les revendications des familles, il faut changer de document. [Suivre leur histoire](/story/trelawny-freetown)."
+        ],
+        "bodyEn": [
+          "On **30 September 1800**, the Asia anchored off Freetown. The Maroon families from Trelawny Town aboard it had been deported from Jamaica in 1796. They subsequently petitioned repeatedly for permission to leave Nova Scotia. Their two crossings took place under different constraints.",
+          "Look at the view published in 1803. The image seems close to the event, yet three years separate them. It shows the town from a viewpoint chosen by an author. To learn what families demanded we need a different document. [Follow their story](/story/trelawny-freetown)."
+        ],
+        "sources": [
+          [
+            "Parks Canada — The Jamaican Maroons in Nova Scotia National Historic Event",
+            "https://parks.canada.ca/culture/designation/evenement-event/marrons-maroons"
+          ],
+          [
+            "Parks Canada — The Jamaican Maroons in Nova Scotia",
+            "https://parks.canada.ca/lhn-nhs/ns/halifax/culture/histoire-history/marrons-maroons"
+          ],
+          [
+            "Thomas Masterman Winterbottom · 1803 — A view of Freetown",
+            "https://commons.wikimedia.org/wiki/File:A_view_of_Freetown,_1803.jpg"
+          ]
+        ],
+        "photo": "freetown"
+      },
+      {
+        "title": "Après 1808, des arrivées sous administration coloniale",
+        "titleEn": "After 1808, arrivals under colonial rule",
+        "body": [
+          "À partir de 1808, la Grande-Bretagne fait de la péninsule une colonie et utilise Freetown comme base de lutte contre la traite maritime. Les personnes débarquées après l’interception de navires négriers apparaissent dans les archives sous la catégorie « Liberated Africans ».",
+          "Ce terme décrit une décision administrative. Il ne donne ni la langue d’une personne, ni sa communauté d’origine, ni la possibilité réelle de retrouver sa famille. La carte retient Freetown comme lieu d’arrivée attesté. Pour remonter vers un village d’origine, il faudrait des dossiers individuels."
+        ],
+        "bodyEn": [
+          "From 1808 Britain made the peninsula a colony and used Freetown as a base against the maritime slave trade. People landed after the interception of slave ships appear in the archives under the category “Liberated Africans”.",
+          "The term describes an administrative decision. It reveals neither a person’s language nor their home community or prospects of finding relatives. The map records Freetown as a documented landing place. Tracing a home village would require individual records."
+        ],
+        "sources": [
+          [
+            "Sierra Leone · UNESCO, liste indicative / Tentative List — Western Area Peninsula National Park",
+            "https://whc.unesco.org/en/tentativelists/5741/"
+          ]
+        ]
+      }
+    ]
+  },
+  "swahili-coast": {
+    "title": "Les sociétés swahilies · Habiter plusieurs rivages",
+    "en": "Swahili societies · Living across shores",
+    "chapters": [
+      {
+        "title": "La ville comme point de départ",
+        "titleEn": "Starting with a town",
+        "body": [
+          "À Lamu, la langue, les techniques de construction et les institutions religieuses se rencontrent dans la vie d’un même quartier. Le **kiswahili** appartient à la famille des langues bantoues. Parler cette langue pour commercer, l’apprendre à l’école ou la transmettre en famille sont cependant des expériences différentes.",
+          "Une carte de tous ses locuteurs couvrirait donc un autre espace qu’une carte des villes historiques swahilies. Les points présentés ici correspondent à des sites documentés, sans fixer l’identité de leurs habitants."
+        ],
+        "bodyEn": [
+          "In Lamu, language, building techniques and religious institutions meet in neighbourhood life. **Kiswahili** belongs to the Bantu language family. Using it in trade, learning it at school and passing it down at home are nevertheless different experiences.",
+          "A map of all its speakers would cover a different area from one of historic Swahili towns. These points represent documented places without assigning identities to their inhabitants."
+        ],
+        "sources": [
+          [
+            "UNESCO — Lamu Old Town",
+            "https://whc.unesco.org/en/list/1055/"
+          ],
+          [
+            "The Metropolitan Museum of Art — Eastern and Southern Africa, 500–1000 A.D.",
+            "https://www.metmuseum.org/de/toah/ht/06/afa.html"
+          ]
+        ],
+        "photo": "lamu"
+      },
+      {
+        "title": "Les liens avec l’intérieur du continent",
+        "titleEn": "Connections inland",
+        "body": [
+          "À **Kilwa**, les marchandises venues d’Asie ont longtemps attiré l’attention des visiteurs. Suivre l’or dans l’autre sens change la perspective. Pour faire circuler ce métal jusqu’aux ports, les marchands dépendaient de relais à l’intérieur de l’Afrique. Le commerce maritime s’appuyait sur ces liens terrestres.",
+          "La découverte d’un produit importé établit une relation entre des régions. Elle laisse ouverte la question de la langue utilisée à chaque étape et de la personne qui fixait le prix. [Lire le récit de Kilwa](/story/kilwa-ocean-indien)."
+        ],
+        "bodyEn": [
+          "At **Kilwa**, goods from Asia have long attracted visitors’ attention. Following gold in the opposite direction changes the perspective. Bringing the metal to the ports depended on intermediaries inland in Africa. Maritime trade rested on these land connections.",
+          "An imported object establishes a connection between regions. It leaves open which language people used at each stage and who set the price. [Read the Kilwa story](/story/kilwa-ocean-indien)."
+        ],
+        "sources": [
+          [
+            "UNESCO — Ruins of Kilwa Kisiwani and Ruins of Songo Mnara",
+            "https://whc.unesco.org/en/list/144/"
+          ],
+          [
+            "The Metropolitan Museum of Art — Eastern and Southern Africa, 500–1000 A.D.",
+            "https://www.metmuseum.org/de/toah/ht/06/afa.html"
+          ]
+        ],
+        "photo": "kilwa"
+      },
+      {
+        "title": "Des histoires urbaines distinctes",
+        "titleEn": "Distinct urban histories",
+        "body": [
+          "À Zanzibar, les constructions en pierre corallienne rappellent celles de Lamu. Les formes de maisons et les usages de la rue reflètent aussi des histoires locales. L’UNESCO distingue à Zanzibar la vieille ville de Stone Town et le développement de Ng’ambo.",
+          "Compare les photographies des deux villes. Quelles parties de la vie urbaine échappent au visiteur qui se tient dans la rue ? Les cours, les espaces d’enseignement et les relations familiales restent largement hors champ. [Retour en Tanzanie](/country/tanzania)."
+        ],
+        "bodyEn": [
+          "In Zanzibar, coral stone buildings recall those in Lamu. House forms and uses of the street also reflect local histories. UNESCO distinguishes the old town of Stone Town from the development of Ng’ambo.",
+          "Compare the two photographs. Which aspects of urban life escape a visitor standing in the street? Courtyards, spaces of learning and family relationships largely remain out of frame. [Return to Tanzania](/country/tanzania)."
+        ],
+        "sources": [
+          [
+            "UNESCO — Stone Town of Zanzibar",
+            "https://whc.unesco.org/en/list/173/"
+          ],
+          [
+            "UNESCO · Urban Heritage Atlas — Stone Town of Zanzibar (United Republic of Tanzania)",
+            "https://whc.unesco.org/en/urban-heritage-atlas/stone-town/"
+          ],
+          [
+            "UNESCO — Lamu Old Town",
+            "https://whc.unesco.org/en/list/1055/"
+          ]
+        ],
+        "photo": "stone"
+      }
+    ]
+  },
+  "mijikenda": {
+    "title": "Les Mijikenda · La forêt comme lieu de mémoire",
+    "en": "Mijikenda communities · Forests as places of memory",
+    "chapters": [
+      {
+        "title": "Neuf communautés, dix sites classés",
+        "titleEn": "Nine communities, ten listed sites",
+        "body": [
+          "Le nom **Mijikenda** rassemble neuf groupes de langues bantoues de la côte kényane. L’UNESCO, de son côté, regroupe dix sites forestiers dans une seule inscription au patrimoine mondial. Pourquoi ces nombres diffèrent-ils ? Le premier compte des communautés, le second des espaces retenus pour leur conservation.",
+          "Les anciens villages fortifiés ont laissé des traces au milieu des arbres. Certains lieux restent associés aux sépultures et à la mémoire des ancêtres. Dessiner dix territoires ethniques à partir du classement patrimonial conduirait donc à une lecture erronée."
+        ],
+        "bodyEn": [
+          "The name **Mijikenda** brings together nine Bantu-speaking groups on the Kenyan coast. UNESCO groups ten forest sites in a single World Heritage listing. Why do these figures differ? One counts communities, the other places selected for conservation.",
+          "Former fortified settlements left traces among the trees. Some places remain associated with graves and ancestral memory. Drawing ten ethnic territories from the heritage listing would therefore misrepresent the evidence."
+        ],
+        "sources": [
+          [
+            "UNESCO — Traditions and practices associated with the Kayas in the sacred forests of the Mijikenda",
+            "https://ich.unesco.org/en/RL/traditions-and-practices-associated-with-the-kayas-in-the-sacred-forests-of-the-mijikenda-00313"
+          ],
+          [
+            "UNESCO — Sacred Mijikenda Kaya Forests",
+            "https://whc.unesco.org/en/list/1231/"
+          ]
+        ]
+      },
+      {
+        "title": "Qui décide de l’usage de la forêt ?",
+        "titleEn": "Who decides how the forest is used?",
+        "body": [
+          "Les **Kambi**, conseils d’anciens, ont la responsabilité des kayas et de pratiques qui s’y rattachent. La connaissance des plantes comprend des règles de prélèvement. La protection des bois sacrés a ainsi contribué à maintenir des fragments de la forêt côtière.",
+          "L’urbanisation et la pression foncière compliquent la transmission. Une carte touristique pourrait rendre visibles des lieux dont l’accès relève de décisions locales. Ce dossier renvoie donc au périmètre régional et à la documentation publique du [Kenya](/country/kenya), sans localiser de tombes ni proposer de circuit rituel."
+        ],
+        "bodyEn": [
+          "The **Kambi**, councils of elders, have responsibilities for the kayas and associated practices. Knowledge of plants includes rules about harvesting. Protection of sacred groves has helped preserve fragments of coastal forest.",
+          "Urbanisation and pressure on land complicate transmission. A tourist map could expose places where access rests on local decisions. This dossier therefore refers to the regional setting and public documentation for [Kenya](/country/kenya), without locating graves or proposing a ritual itinerary."
+        ],
+        "sources": [
+          [
+            "UNESCO — Traditions and practices associated with the Kayas in the sacred forests of the Mijikenda",
+            "https://ich.unesco.org/en/RL/traditions-and-practices-associated-with-the-kayas-in-the-sacred-forests-of-the-mijikenda-00313"
+          ],
+          [
+            "UNESCO — Sacred Mijikenda Kaya Forests",
+            "https://whc.unesco.org/en/list/1231/"
+          ]
+        ]
+      },
+      {
+        "title": "Deux archives pour un même lieu",
+        "titleEn": "Two records for one place",
+        "body": [
+          "Ouvre les deux notices de l’UNESCO ci-dessous. Dans la fiche du patrimoine mondial, cherche les traces matérielles qui rendent reconnaissable un ancien village. Dans celle du patrimoine immatériel, relève les personnes qui ont la charge de ces lieux et les savoirs qu’elles transmettent.",
+          "La première lecture situe des vestiges dans le paysage. La seconde éclaire les décisions qui maintiennent la forêt en vie. Pour documenter une kaya en particulier, il faudrait encore confronter ces notices aux récits des personnes habilitées à parler de ce lieu et respecter ce qu’elles souhaitent garder confidentiel."
+        ],
+        "bodyEn": [
+          "Open the two UNESCO records below. In the World Heritage entry, look for the material traces that identify a former village. In the intangible heritage record, find the people who care for these places and the knowledge they pass on.",
+          "One reading locates remains in the landscape. The other illuminates the decisions that keep the forest alive. Documenting a specific kaya would also require consulting those authorised to speak about that place and respecting what they wish to keep private."
+        ],
+        "sources": [
+          [
+            "UNESCO — Sacred Mijikenda Kaya Forests",
+            "https://whc.unesco.org/en/list/1231/"
+          ],
+          [
+            "UNESCO — Traditions and practices associated with the Kayas in the sacred forests of the Mijikenda",
+            "https://ich.unesco.org/en/RL/traditions-and-practices-associated-with-the-kayas-in-the-sacred-forests-of-the-mijikenda-00313"
+          ]
+        ]
+      }
+    ]
+  },
+  "trelawny-freetown": {
+    "title": "De Trelawny Town à Freetown · Les pétitions des Marrons",
+    "en": "From Trelawny Town to Freetown · Maroon petitions",
+    "chapters": [
+      {
+        "title": "Jamaïque, 1796 · L’exil imposé",
+        "titleEn": "Jamaica, 1796 · Forced exile",
+        "body": [
+          "Dans les montagnes du nord-ouest de la Jamaïque, les Marrons de **Trelawny Town** forment une communauté issue de personnes ayant échappé à l’esclavage et de leurs descendants. À l’issue de la guerre de 1795–1796, les autorités britanniques déportent plus de cinq cents personnes vers la Nouvelle-Écosse.",
+          "Commence par le point régional sur la carte. Il situe le pays montagneux d’où vient le groupe. Le faire passer pour un quai d’embarquement ajouterait à cette histoire une précision que les documents retenus ne donnent pas."
+        ],
+        "bodyEn": [
+          "In the mountains of north-western Jamaica, the Maroons of **Trelawny Town** formed a community of people who had escaped slavery and their descendants. After the war of 1795–96, British authorities deported more than five hundred people to Nova Scotia.",
+          "Start with the regional point on the map. It locates the mountainous area the community came from. Treating it as an embarkation quay would add a precision that these records do not provide."
+        ],
+        "sources": [
+          [
+            "Parks Canada — The Jamaican Maroons in Nova Scotia National Historic Event",
+            "https://parks.canada.ca/culture/designation/evenement-event/marrons-maroons"
+          ],
+          [
+            "Parks Canada — The Jamaican Maroons in Nova Scotia",
+            "https://parks.canada.ca/lhn-nhs/ns/halifax/culture/histoire-history/marrons-maroons"
+          ]
+        ]
+      },
+      {
+        "title": "Nouvelle-Écosse · Travail, foi et refus",
+        "titleEn": "Nova Scotia · Work, faith and refusal",
+        "body": [
+          "À Halifax, des Marrons travaillent aux fortifications. La citadelle visible aujourd’hui a remplacé celle du XVIIIᵉ siècle. Le nom **Maroon Bastion** conserve la mémoire de cette main-d’œuvre, même si les murs ont changé. Des familles s’installent ensuite dans la région de Preston.",
+          "Les pressions pour se convertir et accepter des travaux peu payés provoquent des réponses diverses. Certains refusent de travailler, d’autres négocient. Les pétitions répétées pour quitter la colonie donnent à lire une volonté politique collective, malgré des désaccords sur les moyens d’agir."
+        ],
+        "bodyEn": [
+          "In Halifax, Maroons worked on fortifications. The citadel visible today replaced the eighteenth-century structure. The name **Maroon Bastion** preserves a memory of that labour even though the walls have changed. Families later settled in the Preston area.",
+          "Pressure to convert and accept poorly paid work drew varied responses. Some withheld labour, others negotiated. Repeated petitions to leave the colony reveal collective political determination despite disagreements about how to act."
+        ],
+        "sources": [
+          [
+            "Parks Canada — The Jamaican Maroons in Nova Scotia National Historic Event",
+            "https://parks.canada.ca/culture/designation/evenement-event/marrons-maroons"
+          ],
+          [
+            "Parks Canada — The Jamaican Maroons in Nova Scotia",
+            "https://parks.canada.ca/lhn-nhs/ns/halifax/culture/histoire-history/marrons-maroons"
+          ]
+        ]
+      },
+      {
+        "title": "Freetown, 1800 · Ce que compte un registre",
+        "titleEn": "Freetown, 1800 · What a register counts",
+        "body": [
+          "À bord de l’Asia, Parcs Canada dénombre **177 femmes, 151 hommes et 222 enfants** à l’arrivée au large de Freetown. Sur 550 personnes, plus de deux sur cinq sont donc des enfants. Cette proportion change la manière d’imaginer le débarquement et les besoins des familles.",
+          "La vue de 1803 permet de regarder la ville, sans identifier les personnes recensées. Les Loyalistes noirs arrivés en 1792 et les Marrons de 1800 ont en commun la Nouvelle-Écosse. Leurs histoires de départ diffèrent. [Retrouver la chronologie de la Sierra Leone](/country/sierra-leone)."
+        ],
+        "bodyEn": [
+          "Parks Canada counts **177 women, 151 men and 222 children** aboard the Asia on arrival off Freetown. More than two in five of the 550 people were children. That proportion changes how we picture the landing and the needs of families.",
+          "The 1803 view lets us see the town without identifying the people counted. Black Loyalists arriving in 1792 and Maroons arriving in 1800 shared a connection to Nova Scotia. Their departures had different histories. [Explore the chronology of Sierra Leone](/country/sierra-leone)."
+        ],
+        "sources": [
+          [
+            "Parks Canada — The Jamaican Maroons in Nova Scotia National Historic Event",
+            "https://parks.canada.ca/culture/designation/evenement-event/marrons-maroons"
+          ],
+          [
+            "Sierra Leone · UNESCO, liste indicative / Tentative List — Western Area Peninsula National Park",
+            "https://whc.unesco.org/en/tentativelists/5741/"
+          ],
+          [
+            "Thomas Masterman Winterbottom · 1803 — A view of Freetown",
+            "https://commons.wikimedia.org/wiki/File:A_view_of_Freetown,_1803.jpg"
+          ]
+        ],
+        "photo": "freetown"
+      }
+    ]
+  },
+  "windrush": {
+    "title": "Royaume-Uni · Les passagers du Windrush",
+    "en": "Britain · Windrush passengers",
+    "chapters": [
+      {
+        "title": "Une liste, deux dates",
+        "titleEn": "One list, two dates",
+        "body": [
+          "La liste des passagers de l’**Empire Windrush** donne le 21 juin 1948. Le Royaume-Uni commémore l’arrivée le 22 juin. Les Archives nationales britanniques évoquent une explication possible, l’accostage de nuit à Tilbury suivi du débarquement le lendemain. Le registre seul ne tranche pas cette question.",
+          "Parmi les 1 027 personnes inscrites figurent plus de 300 femmes. Leur présence invite à relire les images d’actualité qui ont donné à cette migration un visage souvent masculin. Le lieu de départ d’un navire ne donne pas à lui seul la nationalité de chaque passager."
+        ],
+        "bodyEn": [
+          "The **Empire Windrush** passenger list gives 21 June 1948. Britain commemorates the arrival on 22 June. The National Archives suggest a possible explanation, docking at Tilbury at night followed by disembarkation the next day. The register alone cannot settle this question.",
+          "More than 300 women appear among the 1,027 people listed. Their presence invites a second look at news images that have often given this migration a male face. A vessel’s departure port alone cannot establish each passenger’s nationality."
+        ],
+        "sources": [
+          [
+            "The National Archives · UK — Postwar Caribbean migration",
+            "https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/postwar/postwar-caribbean-migration/"
+          ],
+          [
+            "The National Archives · UK — Ormonde, Almanzora and Windrush",
+            "https://www.nationalarchives.gov.uk/explore-the-collection/stories/ormonde-almanzora-windrush/"
+          ]
+        ]
+      },
+      {
+        "title": "Avant le navire, après le quai",
+        "titleEn": "Before the ship, beyond the dock",
+        "body": [
+          "L’Ormonde et l’Almanzora avaient déjà transporté des migrants des Caraïbes après la guerre. Les comparer à l’Empire Windrush restitue une chronologie que la célébrité d’un seul bateau a raccourcie. Le terme « génération Windrush » englobe ainsi bien davantage de vies que celles d’une liste de passagers.",
+          "À terre, la presse noire renseigne sur d’autres préoccupations, du logement à l’éducation et à l’aide juridique. En passant du registre aux journaux, on change aussi de narrateur. Les personnes classées par les autorités deviennent productrices de leurs propres archives."
+        ],
+        "bodyEn": [
+          "The Ormonde and Almanzora had already carried post-war Caribbean migrants. Comparing them with the Empire Windrush restores a timeline shortened by the fame of one ship. The “Windrush generation” thus encompasses many more lives than a single passenger list.",
+          "On shore, the Black press documents other concerns, from housing to education and legal support. Moving from registers to newspapers changes the narrator too. People classified by the authorities become creators of their own archives."
+        ],
+        "sources": [
+          [
+            "The National Archives · UK — Ormonde, Almanzora and Windrush",
+            "https://www.nationalarchives.gov.uk/explore-the-collection/stories/ormonde-almanzora-windrush/"
+          ],
+          [
+            "The National Archives · UK — Postwar Caribbean migration",
+            "https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/postwar/postwar-caribbean-migration/"
+          ]
+        ]
+      }
+    ]
+  },
+  "deccan": {
+    "title": "Inde · Des Africains à la cour du Deccan",
+    "en": "India · Africans at the courts of the Deccan",
+    "chapters": [
+      {
+        "title": "Habshi et Sidi, les mots des sources",
+        "titleEn": "Habshi and Sidi, the language of records",
+        "body": [
+          "Dans son étude des portraits du Deccan, Courtney A. Stewart relève deux termes. **Habshi** renvoie à l’Abyssinie dans le vocabulaire arabe. **Sidi** porte une marque de respect. Le sens de ces noms dépend de la personne qui les emploie et de l’époque.",
+          "Parmi les Africains arrivés en Inde figurent des marchands, des pêcheurs et des personnes réduites en esclavage. Les portraits de cour rendent particulièrement visibles ceux qui ont accédé au pouvoir. Les familles dont les activités n’ont donné lieu à aucune commande artistique sont plus difficiles à retrouver."
+        ],
+        "bodyEn": [
+          "In her study of Deccan portraits, Courtney A. Stewart identifies two terms. **Habshi** refers to Abyssinia in Arabic usage. **Sidi** conveys respect. The meanings of these names depend on who used them and when.",
+          "Africans reaching India included traders, fishers and enslaved people. Court portraits give particular visibility to those who attained power. Families whose activities prompted no artistic commissions are harder to trace."
+        ],
+        "sources": [
+          [
+            "Courtney A. Stewart · The Metropolitan Museum of Art · 2015 — Habshi and Sidi: Africans in the Deccan",
+            "https://www.metmuseum.org/perspectives/habshi-and-sidi"
+          ]
+        ]
+      },
+      {
+        "title": "Chapu, Ambar, Malik",
+        "titleEn": "Chapu, Ambar, Malik",
+        "body": [
+          "Né en Éthiopie vers 1548 sous le nom de Chapu, le futur **Malik Ambar** passe par le marché d’esclaves de Bagdad. Il prend le nom d’Ambar et, après son affranchissement, accède à la noblesse. Il exerce un pouvoir déterminant à Ahmadnagar. Ses noms successifs permettent de suivre les changements de son statut.",
+          "Ouvre le portrait reproduit dans l’article du Metropolitan Museum. Quels indices de rang le peintre choisit-il de montrer ? L’image célèbre une position acquise. Les violences du parcours antérieur restent en dehors du cadre. [Explorer l’Inde](/country/india)."
+        ],
+        "bodyEn": [
+          "Born in Ethiopia around 1548 as Chapu, the future **Malik Ambar** passed through the slave market in Baghdad. He took the name Ambar and after manumission entered the nobility. He came to exercise decisive power in Ahmadnagar. His successive names trace changes in status.",
+          "Open the portrait reproduced in the Metropolitan Museum article. Which signs of rank did the painter choose to show? The image celebrates an achieved position. The violence of the earlier journey remains outside the frame. [Explore India](/country/india)."
+        ],
+        "sources": [
+          [
+            "Courtney A. Stewart · The Metropolitan Museum of Art · 2015 — Habshi and Sidi: Africans in the Deccan",
+            "https://www.metmuseum.org/perspectives/habshi-and-sidi"
+          ]
+        ]
+      }
+    ]
+  },
+  "melbourne": {
+    "title": "Australie · Les objets de Nyabana Riek",
+    "en": "Australia · Nyabana Riek’s belongings",
+    "chapters": [
+      {
+        "title": "Deux sœurs sur les routes de l’exil",
+        "titleEn": "Two sisters in exile",
+        "body": [
+          "En 1986, **Nyabana Riek** a neuf ans. Pour fuir la guerre, elle quitte le sud du Soudan avec sa sœur aînée Mary. Leurs parents restent sur place. À cette date, la région fait partie du Soudan. La notice de Michelle Stevenson suit les sœurs dans des camps en Éthiopie puis au Kenya.",
+          "Au Kenya se dessine la possibilité de rejoindre le mari de Mary en Australie. Le temps de l’attente administrative fait partie du déplacement. L’archive consultée ne localise pas chaque camp avec assez de précision pour en faire un point de visite."
+        ],
+        "bodyEn": [
+          "In 1986 **Nyabana Riek** was nine. To escape war she left southern Sudan with her older sister Mary. Their parents remained behind. At that date the region was part of Sudan. Michelle Stevenson’s account follows the sisters through camps in Ethiopia and later Kenya.",
+          "In Kenya the possibility emerged of joining Mary’s husband in Australia. Time spent waiting for administrative decisions was part of displacement. The record consulted does not locate each camp precisely enough to plot it as a stop."
+        ],
+        "sources": [
+          [
+            "Michelle Stevenson · Museums Victoria — Nyabana Riek, Sudanese Refugee, 1995",
+            "https://collections.museumsvictoria.com.au/articles/2978"
+          ]
+        ]
+      },
+      {
+        "title": "Melbourne, hiver 1995",
+        "titleEn": "Melbourne, winter 1995",
+        "body": [
+          "Neuf ans après son départ, Nyabana arrive à Melbourne avec quelques objets conservés depuis l’enfance et les années de camp. Dans les collections de Museums Victoria, ces biens relient des moments de sa vie que les catégories administratives séparent.",
+          "La notice décrit aussi les obstacles rencontrés par une jeune femme noire dans sa recherche d’autonomie et de formation. Cette biographie documente une expérience singulière. On ne peut en déduire un parcours commun à toutes les familles soudanaises établies en Australie."
+        ],
+        "bodyEn": [
+          "Nine years after leaving home, Nyabana arrived in Melbourne with a few possessions kept from childhood and the years in camps. In the Museums Victoria collections, these belongings connect moments in her life that administrative categories separate.",
+          "The account also describes obstacles faced by a young Black woman seeking independence and education. This biography records one experience. It cannot establish a common trajectory for all Sudanese families settled in Australia."
+        ],
+        "sources": [
+          [
+            "Michelle Stevenson · Museums Victoria — Nyabana Riek, Sudanese Refugee, 1995",
+            "https://collections.museumsvictoria.com.au/articles/2978"
+          ]
+        ]
       }
     ]
   }
