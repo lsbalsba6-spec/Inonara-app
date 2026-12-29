@@ -1,4 +1,4 @@
-import EditorialDossier from "../components/EditorialDossier";
+import { EditorialCollection, EditorialTopicPage, hasEditorialTopic } from "../components/EditorialCollection";
 import { Link } from "react-router-dom";
 import { useEffect, useState, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
@@ -40,14 +40,16 @@ const Culture = () => {
   const illustrated = useMemo(() => items.filter((i) => i.image_url || i.wikipedia_title).length, [items]);
   const categoryCopy = CATEGORY_COPY[lang] || CATEGORY_COPY.en;
 
+  if(hasEditorialTopic("culture",searchParams.get("topic")))return <EditorialTopicPage module="culture" id={searchParams.get("topic")}/>;
   return (
     <div className="pt-32 pb-24 max-w-[1600px] mx-auto px-6 md:px-10" data-testid="culture-page">
       <p className="overline">{t("page.culture.overline")}</p>
       <h1 className="font-serif text-5xl md:text-6xl text-bone mt-3 tracking-tight" data-testid="culture-title">{t("page.culture.title")}</h1>
       <p className="text-bone/70 max-w-2xl mt-6 font-light">{t("page.culture.lead")}</p>
+      <EditorialCollection module="culture" query={query}/>
 
-      {searchParams.get("topic")==="soul-food"?<EditorialDossier dossierId="soul-food"/>:<Link to="/culture?topic=soul-food" className="museum-card block mt-8 p-5"><p className="overline">Dossier</p><p className="font-serif text-2xl text-gold mt-2">Soul food — {lang==="fr"?"la cuisine comme mémoire":"food as memory"} →</p></Link>}
-      <section className="mt-10 grid gap-4 md:grid-cols-3">
+
+      {items.length>0&&<section className="mt-10 grid gap-4 md:grid-cols-3">
         <div className="rounded-xl border border-gold/20 bg-gold/[0.05] p-5">
           <p className="overline text-gold">{t("culture.corpus.label")}</p>
           <p className="mt-2 font-serif text-3xl text-bone">{items.length}</p>
@@ -63,7 +65,7 @@ const Culture = () => {
           <p className="mt-2 font-serif text-3xl text-bone">{illustrated}</p>
           <p className="mt-1 text-xs text-bone/50">{t("culture.visual.copy")}</p>
         </div>
-      </section>
+      </section>}
 
       <section className="mt-10 rounded-2xl border border-bone/10 bg-bone/[0.02] p-5">
         <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t("culture.search.placeholder")} aria-label={t("culture.search.placeholder")} className="w-full rounded-xl border border-bone/15 bg-ebony px-4 py-3 text-sm text-bone outline-none placeholder:text-bone/35 focus:border-gold/50" />

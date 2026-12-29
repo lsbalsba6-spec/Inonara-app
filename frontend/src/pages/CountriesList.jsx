@@ -20,6 +20,8 @@ export function buildCountrySlug(country, dossierByIso = new Map()) {
   const dossier = dossierByIso.get(country.iso2);
   if(country.iso2==="US")return "united-states";
   if(country.iso2==="GA")return "gabon";
+  const canonical={CM:"cameroon",CG:"republic-of-the-congo",CD:"democratic-republic-of-the-congo",AO:"angola",GQ:"equatorial-guinea"};
+  if(canonical[country.iso2])return canonical[country.iso2];
   return dossier?.slug || slugify(dossier?.name || country.display_name || country.name || country.iso2 || "");
 }
 

@@ -11,6 +11,7 @@ import { useI18n } from "../i18n";
 
 const COUNTRY_META = {
   US: { numeric: "840", bounds: [[18.8, -179.9], [71.6, -66.5]], center: [39.5, -98.5] },
+  GQ: { numeric: "226", bounds: [[-1.65, 5.4], [3.95, 11.55]], center: [1.55, 9.6] },
   GA: { numeric: "266", bounds: [[-4.1, 8.3], [2.4, 14.7]], center: [-0.75, 11.7] },
   NA: { numeric: "516", bounds: [[-29.3, 11.4], [-16.7, 25.5]], center: [-22.1, 17.1] },
   BW: { numeric: "072", bounds: [[-27.2, 19.7], [-17.6, 29.5]], center: [-22.2, 24.7] },
@@ -32,6 +33,7 @@ const KIND_STYLE = {
   region: { color: "#6A7880", fillColor: "#ffffff", radius: 5 },
   river: { color: "#2F80A3", fillColor: "#8BC5DD", radius: 4 },
   mountain: { color: "#7A6A58", fillColor: "#D7C6AA", radius: 5 },
+  community: {color:"#8d42a0",fillColor:"#d6b4e5",radius:5},
   coast: {color:"#237f85",fillColor:"#a1d6d3",radius:5},
 };
 
@@ -99,7 +101,7 @@ export default function CountryShapeMap({
 
   if (!meta) return null;
 
-  const layers={capital:["Capitales","Capitals"],city:["Villes","Cities"],region:["Régions","Regions"],river:["Eaux","Water"],mountain:["Relief","Relief"],coast:["Littoral","Coast"],heritage:["Patrimoine","Heritage"],"natural-heritage":["Nature","Nature"]};
+  const layers={community:["Communautés","Communities"],capital:["Capitales","Capitals"],city:["Villes","Cities"],region:["Régions","Regions"],river:["Eaux","Water"],mountain:["Relief","Relief"],coast:["Littoral","Coast"],heritage:["Patrimoine","Heritage"],"natural-heritage":["Nature","Nature"]};
   return (<div>
     <div className="flex flex-wrap gap-2 mb-3">{["borders",...new Set(normalizedPlaces.map(p=>p.kind||"city"))].map(k=><button key={k} aria-pressed={!hidden[k]} onClick={()=>setHidden(h=>({...h,[k]:!h[k]}))} className={"rounded-full border px-3 py-1.5 text-xs "+(hidden[k]?"border-bone/10 text-bone/40":"border-gold/30 text-gold")}>{k==="borders"?(lang==="fr"?"Frontière":"Boundary"):(layers[k]?.[lang==="fr"?0:1]||k)}</button>)}</div>
     <InonaraLeafletMap

@@ -45,3 +45,13 @@ Pour chaque fiche : état de recherche (à documenter / géographie seule / édi
 - Pour les illustrations : légende, auteur/conservation, source originale, licence et lien de licence ; un lien vers une notice n’autorise pas automatiquement la reproduction. Les reproductions générées ou reconstitutions doivent être signalées.
 - Les références sont des pistes de vérification, pas une garantie que toute affirmation a été contrôlée individuellement. Le contenu préexistant et les traductions nécessitent une revue progressive.
 - Chaque fiche doit être publiée en tant que dossier documenté ou explicitement identifiée comme fiche géographique à compléter. Ne pas confondre couverture de l’index mondial et achèvement du corpus.
+
+## Lot Afrique centrale — 29 décembre 2026
+
+- 5 dossiers pays documentés : Cameroun, République du Congo (Congo-Brazzaville), République démocratique du Congo, Angola, Guinée équatoriale. 25 chapitres.
+- 5 dossiers autonomes liés : Vili (Peuples), royaume du Kongo (Civilisations), Njinga Mbandi (Figures), rumba congolaise (Culture), Fernandinos (Diaspora). 15 chapitres.
+- 6 illustrations distinctes sous licences compatibles, dont une gravure historique de 1687, avec notice, auteur et licence. Les photos restent des repères de contexte, non des preuves d'attribution ethnique.
+- Cartes pays enrichies de repères de villes, patrimoine, fleuves et reliefs ; cartes thématiques distinctes pour les 5 dossiers liés. Les nouveaux repères sont approximatifs si précisé, aucun contour historique n'est inventé.
+- Les dossiers éditoriaux sont accessibles dans les modules par le répertoire local même si le catalogue dynamique est indisponible. Les fiches anciennes, le catalogue mondial et ses contenus sont conservés.
+- Correction du statut de capitale en Guinée équatoriale conformément au décret-loi du 2 janvier 2026 ; Malabo est distinguée comme capitale historique. La liste indicative UNESCO n'est pas assimilée au classement mondial.
+- Le corpus géographique, les biographies individuelles et les traductions restent incomplets ; l'ajout de ces dossiers ne signifie pas que tous les articles consacrés aux pays ou peuples concernés sont terminés.

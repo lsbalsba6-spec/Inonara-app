@@ -1,3 +1,4 @@
+import { EditorialCollection, EditorialTopicPage, hasEditorialTopic } from "../components/EditorialCollection";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { fetchCivilizations } from "../lib/api";
@@ -84,6 +85,7 @@ const Civilizations = () => {
   const earliest = civs.length ? Math.min(...civs.map((c) => c.era_start).filter(Number.isFinite)) : null;
   const latest = civs.length ? Math.max(...civs.map((c) => c.era_end).filter(Number.isFinite)) : null;
 
+  if(hasEditorialTopic("civilizations",searchParams.get("topic")))return <EditorialTopicPage module="civilizations" id={searchParams.get("topic")}/>;
   return (
     <div className="pt-32 pb-24 max-w-[1600px] mx-auto px-6 md:px-10" data-testid="civilizations-page">
       <p className="overline">{t("page.civilizations.overline")}</p>
@@ -91,8 +93,10 @@ const Civilizations = () => {
       <p className="text-bone/70 max-w-2xl mt-6 font-light leading-relaxed">
         {t("page.civilizations.lead")}
       </p>
+      <EditorialCollection module="civilizations" query={query}/>
 
-      <section className="mt-10 grid gap-4 md:grid-cols-3">
+
+      {civs.length>0&&<section className="mt-10 grid gap-4 md:grid-cols-3">
         <div className="rounded-xl border border-gold/20 bg-gold/[0.05] p-5">
           <p className="overline text-gold">{t("civilizations.corpus.label")}</p>
           <p className="mt-2 font-serif text-3xl text-bone">{civs.length}</p>
@@ -108,7 +112,7 @@ const Civilizations = () => {
           <p className="mt-2 font-serif text-xl text-bone">{t("civilizations.explore.title")}</p>
           <p className="mt-1 text-xs text-bone/50">{t("civilizations.explore.copy")}</p>
         </Link>
-      </section>
+      </section>}
 
       <section className="mt-10 rounded-2xl border border-bone/10 bg-bone/[0.02] p-5">
         <div className="grid gap-4 lg:grid-cols-[1fr_auto]">

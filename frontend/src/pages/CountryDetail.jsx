@@ -15,9 +15,12 @@ import { GABON_PLACES } from "../data/memoryPlaces";
 import { mergeCountryRegistry, AFRICAN_CODES } from "../data/countryIndex";
 import { COUNTRY_PLACES } from "../data/thematicPlaces";
 import EditorialDossier from "../components/EditorialDossier";
+import { DOSSIERS } from "../data/editorialDossiers";
 import CountryDossierView from "../components/CountryDossierView";
 import { useI18n } from "../i18n";
 import { useTranslated } from "../lib/useTranslated";
+
+const COUNTRY_ALIASES={cameroon:"CM",cameroun:"CM",cm:"CM","congo-brazzaville":"CG","republic-of-the-congo":"CG","republic-of-congo":"CG","republique-du-congo":"CG",cg:"CG","democratic-republic-of-the-congo":"CD","democratic-republic-of-congo":"CD","congo-kinshasa":"CD","republique-democratique-du-congo":"CD",cd:"CD",rdc:"CD",angola:"AO",ao:"AO","equatorial-guinea":"GQ","guinee-equatoriale":"GQ",gq:"GQ"};
 
 export function slugify(name) {
   const value = typeof name === "object" && name !== null ? (name.en || name.fr || name.text || "") : (name || "");
@@ -213,7 +216,7 @@ function CountryDetailContent({ id }) {
 
   useEffect(() => {
     let cancelled = false;
-    const indexedDossier = dossierIndex.find((dossier) => dossier.slug === id);
+    const indexedDossier = dossierIndex.find((dossier) => dossier.slug === id || (COUNTRY_ALIASES[id] && dossier.iso2 === COUNTRY_ALIASES[id]));
     const dossierIso = indexedDossier?.iso2 || (id === "afrique-du-sud" ? "ZA" : null);
     if (dossierIso) {
       fetchCountryDossier(dossierIso)
@@ -227,7 +230,7 @@ function CountryDetailContent({ id }) {
     }
     fetchAfricaOriginCountries()
       .then((list) => {
-        const match = list.find((c) => slugify(c.country) === id);
+        const match = list.find((c) => slugify(c.country) === id || (COUNTRY_ALIASES[id] && c.country_iso2===COUNTRY_ALIASES[id]));
         if (!match) {
           if (!cancelled) setLoadingGeneric(false);
           return;
@@ -243,8 +246,8 @@ function CountryDetailContent({ id }) {
     return () => { cancelled = true; };
   }, [id, bespoke, dossierIndex]);
 
-  const genericDiasporaMatches = allDiaspora.filter((d) => slugify(d.country) === id || (id==="united-states"&&d.country_iso2==="US"));
-  const countryRecord = mergeCountryRegistry(countryRegistry).find(record => [record.display_name,record.name,record.iso2,record.iso2==="US"?"united-states":null].some(value=>slugify(value)===id));
+  const genericDiasporaMatches = allDiaspora.filter((d) => (COUNTRY_ALIASES[id] && d.country_iso2===COUNTRY_ALIASES[id]) || slugify(d.country) === id || (id==="united-states"&&d.country_iso2==="US"));
+  const countryRecord = mergeCountryRegistry(countryRegistry).find(record => record.iso2===COUNTRY_ALIASES[id] || [record.display_name,record.name,record.iso2,record.iso2==="US"?"united-states":null].some(value=>slugify(value)===id));
   const countryIso = originCountry?.country_iso2 || countryRecord?.iso2 || genericDiasporaMatches[0]?.country_iso2 || (id === "gabon" ? "GA" : null);
 
   if (loadingGeneric && !countryRecord) {
@@ -324,7 +327,7 @@ function CountryDetailContent({ id }) {
         <p className="text-xs text-bone/55 mt-3">{lang === "fr" ? "Zoomez pour découvrir les localités et les détails géographiques." : "Zoom to explore local geography."}</p>
       </section>}
       {!getCountryMapMeta(countryIso) && <p className="text-bone/60 mb-6">{lang==="fr"?"Le contour de ce territoire n’est pas disponible dans les données cartographiques locales.":"This territory’s outline is unavailable in the local map dataset."}</p>}
-      {!originCountry && !genericDiasporaMatches.length && !["US","GA","BR","IN","ZA"].includes(countryIso) && <p className="text-bone/60 mb-6">{lang==="fr"?"Fiche géographique ouverte ; corpus historique et diasporique à documenter.":"Geographic entry available; historical and diaspora corpus awaiting research."}</p>}
+      {!originCountry && !genericDiasporaMatches.length && !DOSSIERS[countryIso] && <p className="text-bone/60 mb-6">{lang==="fr"?"Fiche géographique ouverte ; corpus historique et diasporique à documenter.":"Geographic entry available; historical and diaspora corpus awaiting research."}</p>}
       <EditorialDossier dossierId={countryIso} />
       {originCountry && (
         <div className="space-y-6">

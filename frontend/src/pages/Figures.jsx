@@ -1,3 +1,4 @@
+import { EditorialCollection, EditorialTopicPage, hasEditorialTopic } from "../components/EditorialCollection";
 import EditorialDossier from "../components/EditorialDossier";
 import { useEffect, useState, useMemo } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
@@ -92,13 +93,16 @@ export const FiguresList = () => {
   const regions = useMemo(() => new Set(items.map((i) => searchableText(i.region)).filter(Boolean)).size, [items]);
   const illustrated = useMemo(() => items.filter((i) => i.image_url || i.wikipedia_title).length, [items]);
 
+  if(hasEditorialTopic("figures",searchParams.get("topic")))return <EditorialTopicPage module="figures" id={searchParams.get("topic")}/>;
   return (
     <div className="pt-32 pb-24 max-w-[1600px] mx-auto px-6 md:px-10" data-testid="figures-page">
       <p className="overline">{t("figures.overline")}</p>
       <h1 className="font-serif text-5xl md:text-6xl text-bone mt-3 tracking-tight">{t("figures.title")}</h1>
       <p className="text-bone/70 max-w-2xl mt-6 font-light leading-relaxed">{t("figures.copy")}</p>
+      <EditorialCollection module="figures" query={query}/>
 
-      <section className="mt-10 grid gap-4 md:grid-cols-3">
+
+      {items.length>0&&<section className="mt-10 grid gap-4 md:grid-cols-3">
         <div className="rounded-xl border border-gold/20 bg-gold/[0.05] p-5">
           <p className="overline text-gold">{t("figures.corpus.label")}</p>
           <p className="mt-2 font-serif text-3xl text-bone">{items.length}</p>
@@ -114,7 +118,7 @@ export const FiguresList = () => {
           <p className="mt-2 font-serif text-xl text-bone">{t("figures.time.title")}</p>
           <p className="mt-1 text-xs text-bone/50">{t("figures.time.copy").replace("{n}", illustrated)}</p>
         </Link>
-      </section>
+      </section>}
 
       <section className="mt-10 rounded-2xl border border-bone/10 bg-bone/[0.02] p-5">
         <input value={query} onChange={(event) => updateQuery(event.target.value)} placeholder={t("figures.search.placeholder")} aria-label={t("figures.search.placeholder")} className="w-full rounded-xl border border-bone/15 bg-ebony px-4 py-3 text-sm text-bone outline-none placeholder:text-bone/35 focus:border-gold/50" />
