@@ -17,7 +17,8 @@ function Mark({point, label, active}) {
   <Popup><strong>{label}</strong>{point.description&&<p>{point.description}</p>}{point.href&&<p><Link to={point.href}>Voir le dossier / Open dossier →</Link></p>}</Popup>
  </CircleMarker>
 }
-export default function ThematicMap({title,points=[],routes=[],focus=null,note,temporal=false}) {
+const EMPTY_ROUTES=[];
+export default function ThematicMap({title,points=[],routes=EMPTY_ROUTES,focus=null,note,temporal=false}) {
  const {lang}=useI18n(); const fr=lang==="fr";
  const safePoints=useMemo(()=>points.filter(p=>valid([p.lat,p.lon])),[points]);
  const safeRoutes=useMemo(()=>routes.filter(r=>Array.isArray(r.points)&&r.points.length>=2&&r.points.every(valid)),[routes]);
@@ -28,6 +29,7 @@ export default function ThematicMap({title,points=[],routes=[],focus=null,note,t
    const all=focus&&valid([focus.lat,focus.lon])?[[focus.lat,focus.lon]]:[...safePoints.map(p=>[p.lat,p.lon]),...safeRoutes.flatMap(r=>r.points)];
    if(!all.length)return null;
    const ys=all.map(p=>Number(p[0])),xs=all.map(p=>Number(p[1]));
+   if(all.length===1&&focus?.span){const r=focus.span;return [[ys[0]-r,xs[0]-r*1.5],[ys[0]+r,xs[0]+r*1.5]];}
    if(all.length===1)return [[Math.max(-80,ys[0]-2),Math.max(-180,xs[0]-3)],[Math.min(80,ys[0]+2),Math.min(180,xs[0]+3)]];
    return [[Math.max(-80,Math.min(...ys)-.45),Math.max(-180,Math.min(...xs)-.45)],[Math.min(80,Math.max(...ys)+.45),Math.min(180,Math.max(...xs)+.45)]];
  },[safePoints,safeRoutes,focus]);

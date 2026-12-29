@@ -1,3 +1,4 @@
+import { ATLANTIC_DOSSIERS } from "./atlanticEditions";
 import {NEW_CENTRAL,enrichCentral} from "./centralEditions";
 import { MUSEUM_DOSSIERS } from "./museumDossiers";
 import { CENTRAL_AFRICA_DOSSIERS } from "./centralAfricaDossiers";
@@ -35,6 +36,7 @@ const S={
 };
 const ch=(title,body,sources,visual)=>({title,body,sources:sources.map(k=>S[k]),visual});
 export const DOSSIERS=enrichCentral({
+ ...ATLANTIC_DOSSIERS,
  ...NEW_CENTRAL,
  ...CENTRAL_AFRICA_DOSSIERS,
  ...MUSEUM_DOSSIERS,

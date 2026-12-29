@@ -1,6 +1,58 @@
 // Rights registry: asset URL, original notice, attribution and license. Photos are displayed as documents, not reconstructions.
 export const MUSEUM_PHOTOS = {
 
+  "wassu": {
+    "caption": "Cercle de Wassu / Wassu stone circle · 2008",
+    "credit": "Ikiwaner/Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Wassu_stone_circle.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/8/84/Wassu_stone_circle.jpg"
+  },
+  "saloum": {
+    "caption": "Mangrove du Saloum / Saloum mangrove · 2023",
+    "credit": "Evrard Adekplovi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Mangrove_delta_du_saloum.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Mangrove_delta_du_saloum.jpg/1280px-Mangrove_delta_du_saloum.jpg",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Mangrove_delta_du_saloum.jpg"
+  },
+  "goree": {
+    "caption": "Maison des Esclaves, Gorée / House of Slaves, Gorée · 2006",
+    "credit": "Nina Volare",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:La_Maison_des_Esclaves.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/2/2c/La_Maison_des_Esclaves.jpg"
+  },
+  "cidade": {
+    "caption": "Cidade Velha, Santiago · 2018",
+    "credit": "Los viajeros 77",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Cidade_Velha%2C_Cabo_Verde_1.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Cidade_Velha%2C_Cabo_Verde_1.jpg"
+  },
+  "kunta": {
+    "caption": "Île Kunta Kinteh depuis la rive / Kunta Kinteh Island from the shore · 2019",
+    "credit": "Kenneth Aitchison",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Kunta_Kinteh_Island_seen_from_Albadar_beach.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Kunta_Kinteh_Island_seen_from_Albadar_beach.jpg"
+  },
+  "ship": {
+    "caption": "Goélette Ernestina / Schooner Ernestina · New Bedford, 2013",
+    "credit": "Magicpiano",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:NewBedfordMA_SchoonerErnestina.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/4/49/NewBedfordMA_SchoonerErnestina.jpg"
+  }
+,
+
+
   "pog": {
     "credit": "Brian Ecton",
     "caption": "Port-Gentil depuis un hélicoptère / Port-Gentil from a helicopter · 2007",
@@ -407,6 +459,32 @@ export const ERA_EXHIBITS = {
   }
 };
 export const MUSEUM_STORIES = [
+
+  {
+    "id": "ernestina",
+    "photo": "ship",
+    "title": "Ernestina • A daughter’s name on a ship",
+    "title_fr": "Ernestina • Le bateau qui portait le nom d’une fille",
+    "era_fr": "1947–1982",
+    "era": "1947–1982",
+    "era_start": 1947,
+    "summary_fr": "Du Cap-Vert à New Bedford, retrouvez les traces de familles de marins dans les archives du Massachusetts.",
+    "summary": "From Cabo Verde to New Bedford, trace seafaring families through the records of Massachusetts.",
+    "module_id": "migration"
+  },
+  {
+    "id": "senegambia-stones",
+    "photo": "wassu",
+    "title": "Senegambia • Four landscapes in stone",
+    "title_fr": "Sénégambie • Quatre paysages de pierre",
+    "era_fr": "IIIᵉ s. av. J.-C. – XVIᵉ s.",
+    "era": "3rd c. BCE – 16th c. CE",
+    "era_start": -300,
+    "summary_fr": "De Wassu à Sine Ngayène, enquête sur le travail des bâtisseurs et la datation des sépultures.",
+    "summary": "From Wassu to Sine Ngayène, investigate the work of builders and the dating of burials.",
+    "module_id": "civilizations"
+  }
+,
 {
   "id": "oreniga",
   "title": "Oréniga · A night of storytelling in Nkomi",
@@ -853,6 +931,228 @@ export const MUSEUM_DETAIL_MAPS = {
 };
 
 export const RESEARCH_POINTS = {
+
+  "senegambia-stones": [
+    {
+      "id": "wassu",
+      "name": {
+        "fr": "Wassu",
+        "en": "Wassu"
+      },
+      "lat": 13.692,
+      "lon": -14.873,
+      "kind": "heritage",
+      "span": 0.01
+    },
+    {
+      "id": "kerbatch",
+      "name": {
+        "fr": "Kerbatch",
+        "en": "Kerbatch"
+      },
+      "lat": 13.7545,
+      "lon": -15.0679,
+      "kind": "heritage",
+      "span": 0.01
+    },
+    {
+      "id": "wanar",
+      "name": {
+        "fr": "Wanar",
+        "en": "Wanar"
+      },
+      "lat": 13.8564,
+      "lon": -15.61776,
+      "kind": "heritage",
+      "span": 0.01
+    },
+    {
+      "id": "sine",
+      "name": {
+        "fr": "Sine Ngayène",
+        "en": "Sine Ngayène"
+      },
+      "lat": 13.69528,
+      "lon": -15.5353,
+      "kind": "heritage",
+      "span": 0.01
+    }
+  ],
+  "SN": [
+    {
+      "id": "saloum",
+      "name": {
+        "fr": "Delta du Saloum",
+        "en": "Saloum Delta"
+      },
+      "lat": 13.8353,
+      "lon": -16.4986,
+      "kind": "heritage",
+      "span": 0.21
+    },
+    {
+      "id": "wanar",
+      "name": {
+        "fr": "Wanar",
+        "en": "Wanar"
+      },
+      "lat": 13.8564,
+      "lon": -15.61776,
+      "kind": "heritage",
+      "span": 0.01
+    },
+    {
+      "id": "sine",
+      "name": {
+        "fr": "Sine Ngayène",
+        "en": "Sine Ngayène"
+      },
+      "lat": 13.69528,
+      "lon": -15.5353,
+      "kind": "heritage",
+      "span": 0.01
+    },
+    {
+      "id": "goree",
+      "name": {
+        "fr": "Gorée",
+        "en": "Gorée"
+      },
+      "lat": 14.66722,
+      "lon": -17.4008,
+      "kind": "heritage",
+      "span": 0.01
+    }
+  ],
+  "GM": [
+    {
+      "id": "kunta",
+      "name": {
+        "fr": "Île Kunta Kinteh",
+        "en": "Kunta Kinteh Island"
+      },
+      "lat": 13.31764,
+      "lon": -16.36135,
+      "kind": "heritage",
+      "span": 0.01
+    },
+    {
+      "id": "chapel",
+      "name": {
+        "fr": "Chapelle d’Albreda",
+        "en": "Albreda chapel"
+      },
+      "lat": 13.33272,
+      "lon": -16.38728,
+      "kind": "heritage",
+      "span": 0.002
+    },
+    {
+      "id": "cfao",
+      "name": {
+        "fr": "Entrepôt CFAO",
+        "en": "CFAO warehouse"
+      },
+      "lat": 13.33319,
+      "lon": -16.38497,
+      "kind": "exchange",
+      "span": 0.002
+    },
+    {
+      "id": "maurel",
+      "name": {
+        "fr": "Juffureh · Maurel Frères",
+        "en": "Juffureh · Maurel Frères"
+      },
+      "lat": 13.33631,
+      "lon": -16.38236,
+      "kind": "heritage",
+      "span": 0.01
+    },
+    {
+      "id": "battery",
+      "name": {
+        "fr": "Batterie de six canons",
+        "en": "Six-Gun Battery"
+      },
+      "lat": 13.45233,
+      "lon": -16.57178,
+      "kind": "heritage",
+      "span": 0.01
+    },
+    {
+      "id": "bullen",
+      "name": {
+        "fr": "Fort Bullen",
+        "en": "Fort Bullen"
+      },
+      "lat": 13.48526,
+      "lon": -16.54747,
+      "kind": "heritage",
+      "span": 0.01
+    },
+    {
+      "id": "wassu",
+      "name": {
+        "fr": "Wassu",
+        "en": "Wassu"
+      },
+      "lat": 13.692,
+      "lon": -14.873,
+      "kind": "heritage",
+      "span": 0.01
+    },
+    {
+      "id": "kerbatch",
+      "name": {
+        "fr": "Kerbatch",
+        "en": "Kerbatch"
+      },
+      "lat": 13.7545,
+      "lon": -15.0679,
+      "kind": "heritage",
+      "span": 0.01
+    }
+  ],
+  "CV": [
+    {
+      "id": "cidade",
+      "name": {
+        "fr": "Cidade Velha",
+        "en": "Cidade Velha"
+      },
+      "lat": 14.9151,
+      "lon": -23.6052,
+      "kind": "heritage",
+      "span": 0.01
+    }
+  ],
+  "ernestina": [
+    {
+      "id": "cv",
+      "name": {
+        "fr": "Cap-Vert · archipel",
+        "en": "Cabo Verde · archipelago"
+      },
+      "lat": 16,
+      "lon": -24,
+      "kind": "reference",
+      "span": 1.65
+    },
+    {
+      "id": "newbedford",
+      "name": {
+        "fr": "New Bedford",
+        "en": "New Bedford"
+      },
+      "lat": 41.635,
+      "lon": -70.924,
+      "kind": "settlement",
+      "span": 0.03
+    }
+  ]
+,
+
   "myene": [
     {
       "id": "pog",
