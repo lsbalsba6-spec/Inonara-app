@@ -1,6 +1,57 @@
 // Rights registry: asset URL, original notice, attribution and license. Photos are displayed as documents, not reconstructions.
 export const MUSEUM_PHOTOS = {
 
+  "takienta": {
+    "caption": "Maison-tour, nord du Togo / Tower house, northern Togo · 2021",
+    "credit": "Aboukey",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Aboukey_koutamakou.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Aboukey_koutamakou.jpg"
+  },
+  "abomey": {
+    "caption": "Palais royal, Abomey / Royal palace, Abomey · 2012",
+    "credit": "samurai_dave",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Abomey_Royal_Palace.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Abomey_Royal_Palace.jpg"
+  },
+  "bonwire": {
+    "caption": "Kente, Bonwire, Ghana · 2024",
+    "credit": "Amuzujoe",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Kente_79.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Kente_79.jpg"
+  },
+  "elmina": {
+    "caption": "Château d’Elmina et océan Atlantique / Elmina Castle and the Atlantic · 2014",
+    "credit": "Albert Twumasi Ankrah",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Overview_of_Elmina_Castle_and_the_sea.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Overview_of_Elmina_Castle_and_the_sea.jpg"
+  },
+  "porto": {
+    "caption": "Grande Mosquée de Porto-Novo / Porto-Novo Grand Mosque · 2016",
+    "credit": "GBETONGNINOUGBO JOSEPH HERVE AHISSOU",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Grande_Mosquee_Porto-Novo_Benin_Joseph_Herve_Ahissou.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Grande_Mosquee_Porto-Novo_Benin_Joseph_Herve_Ahissou.jpg"
+  },
+  "lome": {
+    "caption": "Grand Marché, Lomé / Grand Market, Lomé · 2022",
+    "credit": "Ognakossan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Lom%C3%A9_grand_market.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Lom%C3%A9_grand_market.jpg"
+  }
+,
+
+
   "wassu": {
     "caption": "Cercle de Wassu / Wassu stone circle · 2008",
     "credit": "Ikiwaner/Wikimedia Commons",
@@ -459,6 +510,20 @@ export const ERA_EXHIBITS = {
   }
 };
 export const MUSEUM_STORIES = [
+
+  {
+    "id": "aguda",
+    "photo": "porto",
+    "title": "Agudas • Two generations between Bahia and Ouidah",
+    "title_fr": "Agudàs • Deux générations entre Bahia et Ouidah",
+    "era_fr": "1830–1840 · Mémoire familiale",
+    "era": "1830–1840 · Family memory",
+    "era_start": 1830,
+    "summary_fr": "Un père et son fils arrivent à Ouidah. Pour lequel des deux ce voyage est-il un retour ? En couverture, la Grande Mosquée de Porto-Novo ouvre le dernier chapitre.",
+    "summary": "A father and son arrive in Ouidah. For which of them is this journey a return? The cover photograph of Porto-Novo’s Grand Mosque introduces the final chapter.",
+    "module_id": "migration"
+  }
+,
 
   {
     "id": "ernestina",
@@ -931,6 +996,185 @@ export const MUSEUM_DETAIL_MAPS = {
 };
 
 export const RESEARCH_POINTS = {
+
+  "BJ": [
+    {
+      "id": "abomey",
+      "name": {
+        "fr": "Abomey",
+        "en": "Abomey"
+      },
+      "lat": 7.185,
+      "lon": 1.99,
+      "kind": "heritage",
+      "span": 0.035
+    },
+    {
+      "id": "porto",
+      "name": {
+        "fr": "Porto-Novo",
+        "en": "Porto-Novo"
+      },
+      "lat": 6.4969,
+      "lon": 2.6289,
+      "kind": "heritage",
+      "span": 0.035
+    },
+    {
+      "id": "ouidah",
+      "name": {
+        "fr": "Ouidah",
+        "en": "Ouidah"
+      },
+      "lat": 6.363,
+      "lon": 2.085,
+      "kind": "settlement",
+      "span": 0.035
+    },
+    {
+      "id": "kb",
+      "name": {
+        "fr": "Koutammakou · Bénin",
+        "en": "Koutammakou · Benin"
+      },
+      "lat": 10.39146,
+      "lon": 1.05891,
+      "kind": "reference",
+      "span": 0.31
+    }
+  ],
+  "GH": [
+    {
+      "id": "kumasi",
+      "name": {
+        "fr": "Kumasi",
+        "en": "Kumasi"
+      },
+      "lat": 6.69,
+      "lon": -1.62,
+      "kind": "reference",
+      "span": 0.17
+    },
+    {
+      "id": "bonwire",
+      "name": {
+        "fr": "Bonwire",
+        "en": "Bonwire"
+      },
+      "lat": 6.79334,
+      "lon": -1.47323,
+      "kind": "community",
+      "span": 0.055
+    },
+    {
+      "id": "elmina",
+      "name": {
+        "fr": "Elmina",
+        "en": "Elmina"
+      },
+      "lat": 5.0824,
+      "lon": -1.348,
+      "kind": "heritage",
+      "span": 0.012
+    }
+  ],
+  "TG": [
+    {
+      "id": "kt",
+      "name": {
+        "fr": "Koutammakou · Togo",
+        "en": "Koutammakou · Togo"
+      },
+      "lat": 10.06667,
+      "lon": 1.13333,
+      "kind": "reference",
+      "span": 0.19
+    },
+    {
+      "id": "lome",
+      "name": {
+        "fr": "Lomé",
+        "en": "Lomé"
+      },
+      "lat": 6.126,
+      "lon": 1.225,
+      "kind": "exchange",
+      "span": 0.035
+    }
+  ],
+  "batammariba": [
+    {
+      "id": "kt",
+      "name": {
+        "fr": "Koutammakou · Togo",
+        "en": "Koutammakou · Togo"
+      },
+      "lat": 10.06667,
+      "lon": 1.13333,
+      "kind": "reference",
+      "span": 0.19
+    },
+    {
+      "id": "kb",
+      "name": {
+        "fr": "Koutammakou · Bénin",
+        "en": "Koutammakou · Benin"
+      },
+      "lat": 10.39146,
+      "lon": 1.05891,
+      "kind": "reference",
+      "span": 0.31
+    }
+  ],
+  "aguda": [
+    {
+      "id": "bahia",
+      "name": {
+        "fr": "Bahia · région de naissance",
+        "en": "Bahia · birth region"
+      },
+      "lat": -12.5,
+      "lon": -41.7,
+      "kind": "reference",
+      "span": 5.9
+    },
+    {
+      "id": "ouidah",
+      "name": {
+        "fr": "Ouidah",
+        "en": "Ouidah"
+      },
+      "lat": 6.363,
+      "lon": 2.085,
+      "kind": "settlement",
+      "span": 0.035,
+      "year": 1840
+    },
+    {
+      "id": "porto",
+      "name": {
+        "fr": "Porto-Novo",
+        "en": "Porto-Novo"
+      },
+      "lat": 6.4969,
+      "lon": 2.6289,
+      "kind": "heritage",
+      "span": 0.035
+    },
+    {
+      "id": "lagos",
+      "name": {
+        "fr": "Lagos",
+        "en": "Lagos"
+      },
+      "lat": 6.455,
+      "lon": 3.39,
+      "kind": "heritage",
+      "span": 0.1
+    }
+  ]
+,
+
 
   "senegambia-stones": [
     {

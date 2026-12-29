@@ -7,13 +7,15 @@ import EditorialDossier from "./EditorialDossier";
 import ThematicMap from "./ThematicMap";
 
 const MODULES={
- people:{title:["Peuples","Peoples"],topics:["fang","vili","myene","punu","swahili-coast","mijikenda"]},
+ people:{title:["Peuples","Peoples"],topics:["fang","vili","myene","punu","swahili-coast","mijikenda","batammariba"]},
  civilizations:{title:["Civilisations","Civilizations"],topics:["kingdom-kongo","mali","egypt","lunda-empire"]},
  figures:{title:["Personnalités","Figures"],topics:["njinga-mbandi","rosa-parks","louis-armstrong","abbas-ibn-firnas"]},
  culture:{title:["Culture","Culture"],topics:["congolese-rumba","soul-food","capoeira"]},
- diaspora:{title:["Diasporas","Diasporas"],topics:["african-american","fernandinos","trelawny-freetown","windrush","melbourne","deccan","ernestina"]},
+ diaspora:{title:["Diasporas","Diasporas"],topics:["african-american","fernandinos","trelawny-freetown","windrush","melbourne","deccan","ernestina","aguda"]},
 };
 const KEYWORDS={
+ aguda:"Agoudas Brésil Brazil diaspora afro-brésilienne Bahia Ouidah Benin Porto-Novo Olufade Antonio Bernardino",
+ batammariba:"Togo Bénin Koutammakou Tamberma Takienta Sikien Litammari Ditammari",
  ernestina:"Cap-Vert Cabo Verde Cape Verde New Bedford Massachusetts USA États-Unis Henrique Mendes",
  myene:"Gabon Port-Gentil Lambaréné Mpongwe Orungu Galwa Adyumba Enenga Nkomi Libreville Oréniga",punu:"Pounou Gabon Congo yipunu Mouila Divenié Mayumba Mukudj",
  "swahili-coast":"Kenya Tanzania Tanzanie Zanzibar Lamu Kilwa kiswahili",mijikenda:"Kenya kayas Kambi", "trelawny-freetown":"Sierra Leone Canada Jamaïque Jamaica Nova Scotia Halifax Afrique Amériques Africa Americas",deccan:"Asie Asia Inde India Sidi Malik Ambar",windrush:"Europe Britain UK Caraïbes Caribbean Tilbury",melbourne:"Océanie Oceania Sudan Soudan Australia Australie Kenya Ethiopia Éthiopie",

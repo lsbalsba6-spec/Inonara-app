@@ -158,7 +158,7 @@ const MuseumStoryDetail=({story})=>{
  <p className="overline mt-6">{localizedValue(story.era,lang)}</p><h1 className="font-serif text-4xl md:text-5xl text-bone mt-3">{localizedValue(story.title,lang)}</h1>
  <p className="mt-5 text-bone/75 leading-relaxed">{localizedValue(story.summary,lang)}</p>
  <ArchiveFigure photo={photo}/>
- <EditorialDossier dossierId={story.id} hideHeader accent="#7caeae" narrativePoints={NEW_STORY_POINTS[story.id]}/>
+ <EditorialDossier dossierId={story.id} narrativeCover={story.photo} hideHeader accent="#7caeae" narrativePoints={NEW_STORY_POINTS[story.id]}/>
  </main>
 };
 const ExistingStoryDetail = () => {
