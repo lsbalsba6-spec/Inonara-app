@@ -110,7 +110,7 @@ export function yearToSlider(year) {
  * @returns {TimelineMode}
  */
 export function modeForYear(year) {
-  if (year < -70000) return "geological";
+  if (year < -300000) return "geological";
   if (year < -3500) return "prehistoric";
   return "historical";
 }
