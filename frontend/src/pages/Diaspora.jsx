@@ -11,6 +11,8 @@ import { localizedValue, searchableText, sortAlphabetically } from "../lib/conte
 import { SmartImage } from "../components/SmartImage";
 
 const displayValue = (value, lang) => localizedValue(value, lang) || "";
+const ANCESTRY_RESEARCH_ID = "ancient-cold-adaptation-greenland";
+const isAncestryResearch = (entry) => entry?.id === ANCESTRY_RESEARCH_ID;
 const stableKey = (value, lang, fallback) => searchableText(displayValue(value, lang)) || fallback;
 
 const TranslatedText = ({ value, className }) => {
@@ -42,10 +44,15 @@ export const DiasporaList = () => {
   const { t, lang } = useI18n();
   const [searchParams, setSearchParams] = useSearchParams();
   const [items, setItems] = useState([]);
+  const [research, setResearch] = useState(null);
   const [query, setQuery] = useState(() => searchParams.get("q") || "");
   const [region, setRegion] = useState("all");
 
-  useEffect(() => { fetchDiaspora().then(setItems).catch(() => {}); }, []);
+  useEffect(() => { fetchDiaspora().then(rows => {
+    const all=Array.isArray(rows)?rows:[];
+    setItems(all.filter(d=>!isAncestryResearch(d)));
+    setResearch(all.find(isAncestryResearch)||null);
+  }).catch(() => {}); }, []);
   useEffect(() => {
     const urlQuery = searchParams.get("q") || "";
     setQuery((current) => (current === urlQuery ? current : urlQuery));
@@ -139,6 +146,11 @@ export const DiasporaList = () => {
         })}
       </div>
       {!visible.length && <div className="mt-8 rounded-xl border border-bone/10 p-6 text-bone/60">{t("diaspora.empty")}</div>}
+      {research&&<section className="mt-16 pt-8 border-t border-gold/20">
+        <h2 className="font-serif text-3xl text-gold">{lang==="fr"?"Recherche connexe : origines et génétique":"Related research: origins and genetics"}</h2>
+        <p className="text-sm text-bone/65 mt-3">{lang==="fr"?"Ces études concernent l’histoire biologique ancienne des populations humaines, et non le répertoire des communautés diasporiques.":"These studies concern ancient human population history, not the directory of diaspora communities."}</p>
+        <Link to={"/diaspora/"+research.id} className="block mt-5 p-5 border border-gold/20 rounded-lg hover:border-gold/60 text-bone">{lang==="fr"?"Adaptations au froid et génétique des populations arctiques":"Cold adaptation and Arctic population genetics"} <span className="text-gold">→</span></Link>
+      </section>}
     </div>
   );
 };
@@ -163,6 +175,22 @@ export const DiasporaDetail = () => {
   const tStory = useTranslated(d?.story || "");
   const tModern = useTranslated(d?.modern || "");
   if (!d) return <div className="pt-32 text-center text-bone/40 overline">{t("common.loading")}</div>;
+  if (isAncestryResearch(d)) return <main className="pt-32 pb-24 px-6 max-w-3xl mx-auto">
+    <Link to="/diaspora" className="text-gold text-sm">← {t("common.back.diaspora")}</Link>
+    <p className="overline mt-9">{lang==="fr"?"Dossier scientifique · Préhistoire":"Science dossier · Prehistory"}</p>
+    <h1 className="font-serif text-4xl md:text-5xl text-bone mt-3">{lang==="fr"?"Adaptations au froid et histoire des populations arctiques":"Cold adaptation and Arctic population history"}</h1>
+    <p className="mt-6 text-bone/80 leading-8">{lang==="fr"?"Des études génétiques sur des populations humaines anciennes identifient des signatures de sélection associées à l’adaptation à différents environnements. L’une d’elles explore l’hypothèse d’une phase d’adaptation après la sortie d’Afrique, avant la dispersion en Eurasie. D’autres étudient des variants chez des populations actuelles de l’Arctique et leurs relations avec l’héritage génétique d’anciens hominines.":"Genetic studies of ancient human populations identify signatures of selection associated with adaptation to different environments. One explores a possible adaptation phase after dispersal from Africa, before expansion across Eurasia. Others analyze variants in present-day Arctic populations and their relationship to archaic hominin ancestry."}</p>
+    <aside className="my-8 p-5 border border-gold/35 bg-gold/5 rounded-lg">
+      <h2 className="font-serif text-2xl text-gold">{lang==="fr"?"Ce que ces travaux ne démontrent pas":"What these studies do not demonstrate"}</h2>
+      <p className="mt-3 text-bone/80 leading-7">{lang==="fr"?"Une similarité de signatures génétiques ne prouve pas une migration directe de l’Afrique au Groenland, encore moins une migration forcée. L’origine africaine ancienne de notre espèce ne suffit pas à classer les Inuit comme diaspora africaine historique. Cette fiche est donc distincte des routes de diaspora et ne leur attribue pas une identité culturelle.":"Similar genetic signatures do not establish a direct migration from Africa to Greenland, let alone forced migration. The ancient African origin of our species does not classify Inuit people as a historical African diaspora. This research is therefore separated from diaspora routes and does not assign them a cultural identity."}</p>
+    </aside>
+    <h2 className="font-serif text-2xl text-gold">{lang==="fr"?"Sources scientifiques":"Scientific sources"}</h2>
+    <ul className="mt-4 space-y-4 text-sm text-bone/80">
+      <li><a href="https://doi.org/10.1073/pnas.2213061120" target="_blank" rel="noreferrer" className="underline">Tobler et al. (2023), PNAS — The role of genetic selection and climatic factors in the dispersal of anatomically modern humans out of Africa.</a></li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5430617/" target="_blank" rel="noreferrer" className="underline">Racimo et al. (2017), Molecular Biology and Evolution — Archaic Adaptive Introgression in TBX15/WARS2.</a></li>
+    </ul>
+    <Link to="/atlas" className="inline-block mt-8 text-gold underline">{lang==="fr"?"Explorer l’Atlas des origines humaines":"Explore the human origins Atlas"} →</Link>
+  </main>;
 
   const name = displayValue(d.name, lang);
   const summary = tSummary || displayValue(d.summary, lang);
