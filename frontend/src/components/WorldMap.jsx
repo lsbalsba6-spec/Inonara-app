@@ -6,6 +6,7 @@ import { feature, merge } from "topojson-client";
 import worldTopo from "../data/world-countries-50m.json";
 import countryContinentMap from "../data/country-continent-map.json";
 import { getPlateGroup, lerpTransform } from "../lib/plateGroups";
+import PaleoSurface from "./PaleoSurface";
 import { ATLAS_COLORS } from "../lib/designTokens";
 
 // PR1: colors now come from the centralized lib/designTokens.js instead of
@@ -36,7 +37,7 @@ const COLORS = {
  * Fully responsive to the actual container size via ResizeObserver.
  */
 const PALETTE={"Africa":"#d4ab59","Europe":"#75a5b1","Asia":"#8eaa76","North America":"#b58eac","South America":"#55a994","Oceania":"#d49272","Antarctica":"#d6e6e9"};
-const WorldMap = ({ variant, modernBorders=true, scientificData=null, onRouteProjectionReady, onProjectionReady, onGeoProjectionReady, onZoomChange, highlightAfrica = true, geoFusion = null, children }) => {
+const WorldMap = ({ variant, modernBorders=true, paleoAge=null, scientificData=null, onRouteProjectionReady, onProjectionReady, onGeoProjectionReady, onZoomChange, highlightAfrica = true, geoFusion = null, children }) => {
   const containerRef = useRef(null);
   const svgRef = useRef(null);
   const zoomRef=useRef(null);
@@ -208,7 +209,7 @@ const WorldMap = ({ variant, modernBorders=true, scientificData=null, onRoutePro
         data-testid="world-map-svg"
       >
         <g transform={transform.toString()}>
-          {geoFusion === null &&
+          {paleoAge === null && geoFusion === null &&
             countries.map((c) => {
               const name = c.properties?.name || "";
               const isAfrica = highlightAfrica && countryContinentMap[name] === "Africa";
@@ -224,8 +225,8 @@ const WorldMap = ({ variant, modernBorders=true, scientificData=null, onRoutePro
               );
             })}
 
-          {geoFusion!==null&&scientificPaths.length>0&&scientificPaths.map((d,i)=><path key={"scientific-"+i} d={d} fill="#b9b879" stroke="#71886b" strokeWidth=".35"/>)}
-          {geoFusion !== null && scientificPaths.length===0 &&
+          {paleoAge===null&&geoFusion!==null&&scientificPaths.length>0&&scientificPaths.map((d,i)=><path key={"scientific-"+i} d={d} fill="#b9b879" stroke="#71886b" strokeWidth=".35"/>)}
+          {paleoAge===null&&geoFusion !== null && scientificPaths.length===0 &&
             (() => {
               // At full Pangaea (geoFusion=1), internal modern-country
               // borders are hidden entirely so the supercontinent reads as
@@ -243,11 +244,12 @@ const WorldMap = ({ variant, modernBorders=true, scientificData=null, onRoutePro
 
             })()}
 
+          {paleoAge!==null&&<PaleoSurface age={paleoAge} width={width} height={height}/>}
           {children}
         </g>
       </svg>
-      {colorful&&<div className="absolute right-4 top-[40%] z-[450] flex flex-col gap-1">
-        {[["+",1.5],["−",1/1.5],["↺",0]].map(([label,factor])=><button key={label} aria-label={factor===0?"Reset map / Réinitialiser":factor>1?"Zoom in / Agrandir":"Zoom out / Réduire"} className="bg-[#163d50] border border-white/40 text-white w-10 h-10 rounded shadow" onClick={()=>{if(!zoomRef.current)return;const svg=select(svgRef.current);factor===0?svg.call(zoomRef.current.transform,zoomIdentity):svg.call(zoomRef.current.scaleBy,factor);}}>{label}</button>)}
+      {colorful&&<div className="absolute right-3 top-3 z-[450] flex flex-col gap-1">
+        {[["+",1.5],["−",1/1.5],["↺",0]].map(([label,factor])=><button key={label} aria-label={factor===0?"Reset map / Réinitialiser":factor>1?"Zoom in / Agrandir":"Zoom out / Réduire"} className="bg-[#163d50] border border-white/40 text-white w-9 h-9 md:w-10 md:h-10 rounded shadow" onClick={()=>{if(!zoomRef.current)return;const svg=select(svgRef.current);factor===0?svg.call(zoomRef.current.transform,zoomIdentity):svg.call(zoomRef.current.scaleBy,factor);}}>{label}</button>)}
       </div>}
     </div>
   );

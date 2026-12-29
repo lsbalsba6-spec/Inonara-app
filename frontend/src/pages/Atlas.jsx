@@ -15,6 +15,7 @@ import { Slider } from "../components/ui/slider";
 import { useI18n } from "../i18n";
 import { useTranslated } from "../lib/useTranslated";
 import WorldMap from "../components/WorldMap";
+import { PALEO_COLORS, paleoBracket } from "../components/PaleoSurface";
 import { SLIDER_MIN, SLIDER_MAX, sliderToYear, yearToSlider, modeForYear, eraLabel } from "../lib/timeScale";
 import { ATLAS_COLORS } from "../lib/designTokens";
 import { getHistoricalDataSource, isPilotV3Enabled } from "../lib/featureFlags";
@@ -35,6 +36,9 @@ import PilotV3InfoPanel from "../components/PilotV3InfoPanel";
 const CURRENT_YEAR = new Date().getFullYear();
 const MILESTONES = [
   { year: -300000000, label: { fr: "Pangée", en: "Pangaea" } },
+  { year: -250000000, label: { fr: "250 Ma", en: "250 Ma" } },
+  { year: -200000000, label: { fr: "Fragmentation", en: "Breakup" } },
+  { year: -100000000, label: { fr: "Crétacé", en: "Cretaceous" } },
   { year: -66000000, label: { fr: "Fin des dinosaures", en: "End of the dinosaurs" } },
   { year: -300000, label: { fr: "Homo sapiens", en: "Homo sapiens" } },
   { year: -70000, label: { fr: "Sortie d'Afrique", en: "Out of Africa" } },
@@ -112,9 +116,9 @@ const Atlas = () => {
   const [polities, setPolities] = useState([]);
   const [paleo, setPaleo] = useState([]);
   const [plateEpochs, setPlateEpochs] = useState([]);
-  const [sliderPos, setSliderPos] = useState(yearToSlider(-70000));
+  const [sliderPos, setSliderPos] = useState(SLIDER_MIN);
   const [playing,setPlaying]=useState(false);
-  useEffect(()=>{if(!playing)return;const start=performance.now();const initial=sliderPos;let frame;let last=0;const tick=now=>{if(now-last>65){last=now;const next=Math.min(SLIDER_MAX,Math.round(initial+(now-start)*(SLIDER_MAX-SLIDER_MIN)/36000));setSliderPos(next);if(next>=SLIDER_MAX){setPlaying(false);return;}}frame=requestAnimationFrame(tick);};frame=requestAnimationFrame(tick);return()=>cancelAnimationFrame(frame);/* capture starting position once when playback starts */
+  useEffect(()=>{if(!playing)return;const start=performance.now();const initial=sliderPos;let frame;let last=0;const tick=now=>{if(now-last>65){last=now;const next=Math.min(SLIDER_MAX,Math.round(initial+(now-start)*(SLIDER_MAX-SLIDER_MIN)/52000));setSliderPos(next);if(next>=SLIDER_MAX){setPlaying(false);return;}}frame=requestAnimationFrame(tick);};frame=requestAnimationFrame(tick);return()=>cancelAnimationFrame(frame);/* capture starting position once when playback starts */
   // eslint-disable-next-line react-hooks/exhaustive-deps
   },[playing]);
   const [activeRoutes, setActiveRoutes] = useState({});
@@ -124,11 +128,7 @@ const Atlas = () => {
   const [showDiaspora, setShowDiaspora] = useState(true);
   const [showPolities, setShowPolities] = useState(true);
   const [project, setProject] = useState(null);
-  const [geoProject, setGeoProject] = useState(null);
   const [routeProjection,setRouteProjection]=useState(null);
-  const [scientific,setScientific]=useState(null);
-  const [scienceStatus,setScienceStatus]=useState("");
-  const [sciencePending,setSciencePending]=useState(false);
   const [zoomScale, setZoomScale] = useState(1);
   const [selected, setSelected] = useState(null);
   const [pilotV3Data, setPilotV3Data] = useState(null);
@@ -170,7 +170,6 @@ const Atlas = () => {
 
   const onProjectionReady = useCallback((fn) => setProject(() => fn), []);
   const onRouteProjectionReady=useCallback(fn=>setRouteProjection(()=>fn),[]);
-  const onGeoProjectionReady = useCallback((fn) => setGeoProject(() => fn), []);
 
   const jumpToYear = (y) => {
     setPlaying(false);
@@ -267,20 +266,12 @@ const Atlas = () => {
     return {...nearest,labels:nearest.labels||[],sources:nearest.sources||["USGS — What was Pangea?"],fusion_factor:Number(lo.fusion_factor)+(Number(hi.fusion_factor)-Number(lo.fusion_factor))*ratio};
   }, [mode, plateEpochs, year]);
 
-  const scientificAge=Math.max(0,Math.round(-year/1000000));
-  const activeScience=mode==="geological"&&scientific?.age===scientificAge?scientific.data:null;
-  async function loadScientific(){
-    if(sciencePending)return;
-    setPlaying(false);setSciencePending(true);setScienceStatus("");
-    try{
-      const response=await fetch("https://gws.gplates.org/reconstruct/coastlines/?time="+scientificAge+"&model=MULLER2022",{signal:AbortSignal.timeout(20000)});
-      if(!response.ok)throw Error("HTTP "+response.status);
-      const data=await response.json();
-      if(data?.type!=="FeatureCollection"||!Array.isArray(data.features)||!data.features.length)throw Error("No features");
-      setScientific({age:scientificAge,data});
-      setScienceStatus("ready");
-    }catch{setScienceStatus("error");}finally{setSciencePending(false);}
-  }
+  const paleoAge = Math.max(0, -year / 1000000);
+  const bracket = paleoBracket(paleoAge);
+  const exactFrame = bracket.t < 0.0001 || bracket.t > 0.9999;
+  const frameLabel = exactFrame ? (bracket.t > .9999 ? bracket.older : bracket.younger) + " Ma" : bracket.older + "–" + bracket.younger + " Ma";
+  const paleoTitle = paleoAge >= 250 ? {fr:"La Pangée",en:"Pangaea"} : paleoAge >= 200 ? {fr:"Du supercontinent à sa fragmentation",en:"From supercontinent to breakup"} : paleoAge >= 66 ? {fr:"L'ouverture des océans",en:"Opening oceans"} : paleoAge >= 5 ? {fr:"Vers les continents actuels",en:"Towards the modern continents"} : {fr:"Un monde presque contemporain",en:"A near-modern world"};
+  const paleoCaption = lang==="fr" ? "Modèle de reliefs et d’océans, sans frontières modernes. Les transitions entre les reconstructions de 5 Ma sont interpolées visuellement." : "Elevation and ocean model without modern borders. Transitions between 5 Ma reconstructions are visual interpolations.";
   const toPolyPoints = (coords) => {
     if (!project) return "";
     return coords
@@ -291,7 +282,7 @@ const Atlas = () => {
   };
 
   return (
-    <div className="pt-[72px] h-screen h-[100dvh] flex flex-col" data-testid="atlas-page">
+    <div className="pt-[72px] min-h-[100svh] lg:h-[100dvh] flex flex-col" data-testid="atlas-page">
       <DevDataSourceIndicator />
       {isPilotV3Enabled() && (
         <div
@@ -318,44 +309,25 @@ const Atlas = () => {
       {selectedPilotV3Marker && (
         <PilotV3InfoPanel marker={selectedPilotV3Marker} onClose={() => setSelectedPilotV3Marker(null)} />
       )}
-      {/* Current era indicator */}
-      <div className="absolute top-[84px] left-1/2 -translate-x-1/2 z-[500] glass px-6 py-2 rounded-full" data-testid="atlas-era-indicator">
-        <p className="font-serif text-gold text-sm md:text-base whitespace-nowrap">{eraLabel(year, lang)}</p>
+      {/* Keep the date in normal flow so the mobile header never obscures it. */}
+      <div className="bg-[#0d171a] border-b border-gold/20 px-4 py-3 text-center" data-testid="atlas-era-indicator">
+        <p className="font-serif text-gold text-lg md:text-xl">{eraLabel(year, lang)}</p>
+        {mode==="geological"&&<p className="text-[11px] text-bone/70 mt-1">{paleoTitle[lang] || paleoTitle.en} · {lang==="fr"?"Modèle":"Model"} {frameLabel}</p>}
       </div>
 
       {/* Map */}
-      <div className="flex-1 relative min-h-0">
-        <div className="absolute bottom-3 left-3 z-[500] glass rounded-lg border border-gold/20 px-3 py-2 max-w-[250px]" data-testid="equal-earth-badge">
+      <div className="relative h-[clamp(245px,42svh,400px)] lg:flex-1 lg:h-auto lg:min-h-[300px] bg-[#173d57]">
+        <div className="hidden sm:block absolute bottom-3 left-3 z-[500] glass rounded-lg border border-gold/20 px-3 py-2 max-w-[250px]" data-testid="equal-earth-badge">
           <p className="text-[0.6rem] uppercase tracking-[0.18em] text-gold">{lang === "fr" ? "Projection Equal Earth" : "Equal Earth projection"}</p>
           <p className="mt-1 text-[0.65rem] leading-4 text-bone/55">{t("atlas.equalEarth.copy")}</p>
         </div>
         <WorldMap
-          variant="atlas" modernBorders={mode==="historical"&&year>=1900} scientificData={activeScience} onRouteProjectionReady={onRouteProjectionReady}
+          variant="atlas" modernBorders={mode==="historical"&&year>=1900} paleoAge={mode==="geological"?paleoAge:null} onRouteProjectionReady={onRouteProjectionReady}
           onProjectionReady={onProjectionReady}
-          onGeoProjectionReady={onGeoProjectionReady}
           onZoomChange={setZoomScale}
           highlightAfrica={mode !== "geological"}
-          geoFusion={mode === "geological" && currentEpoch ? currentEpoch.fusion_factor : null}
+          geoFusion={null}
         >
-          {/* Geological mode: labels anchored to their drifting plate group */}
-          {mode === "geological" && !activeScience && currentEpoch && geoProject && currentEpoch.labels.map((l, index) => {
-            const p = geoProject(l.group || "Africa", l.lat, l.lon);
-            if (!p) return null;
-            return (
-              <LocalizedText
-                key={`${l.lat}-${l.lon}-${index}`}
-                as="text"
-                value={l.text}
-                x={p[0]}
-                y={p[1]}
-                fontSize={l.size}
-                fill={ATLAS_COLORS.textBone}
-                textAnchor="middle"
-                style={{ fontFamily: "serif", letterSpacing: "0.05em", pointerEvents: "none" }}
-              />
-            );
-          })}
-
           {/* Prehistoric mode: land bridges */}
           {mode === "prehistoric" && project && visiblePaleo.map((p) => (
             <polygon
@@ -539,7 +511,7 @@ const Atlas = () => {
         </WorldMap>
 
         {/* Side panel */}
-        <aside className="hidden lg:block absolute top-6 left-6 z-[400] glass w-[320px] max-h-[70vh] overflow-y-auto" data-testid="atlas-side-panel">
+        <aside className="hidden xl:block absolute top-3 left-3 z-[400] glass w-[260px] max-h-[70%] overflow-y-auto" data-testid="atlas-side-panel">
           {mode === "historical" && (
             <>
               <div className="p-5 border-b border-[#2A2421]">
@@ -591,11 +563,11 @@ const Atlas = () => {
                 <p className="font-serif text-xl text-bone mt-2"><LocalizedText value={currentEpoch.name} /></p>
                 <p className="text-bone/60 text-xs mt-2 leading-relaxed"><LocalizedText value={currentEpoch.summary} /></p>
                 <p className="text-bone/40 text-[0.65rem] mt-3 italic leading-relaxed">
-                  {t("atlas.geological.disclaimer")}
+                  {paleoCaption}
                 </p>
               </div>
               <div className="p-5 border-t border-[#2A2421]">
-                <p className="text-bone/40 text-[0.65rem] italic leading-relaxed">{t("atlas.sources")} : <LocalizedSourceList values={currentEpoch.sources || []} /></p>
+                <p className="text-bone/60 text-[0.65rem] leading-relaxed">{t("atlas.sources")} : <a className="underline" href="https://doi.org/10.5281/zenodo.5460860" target="_blank" rel="noreferrer">Scotese &amp; Wright (2018), PALEOMAP PaleoDEMs</a> · CC BY 4.0 · 1°</p>
               </div>
             </>
           )}
@@ -606,7 +578,7 @@ const Atlas = () => {
             never appeared on phones at all). */}
         <button
           onClick={() => setShowLegendPanel((v) => !v)}
-          className="absolute bottom-10 right-6 z-[401] glass px-3 py-2 text-[0.65rem] uppercase tracking-[0.15em] text-gold"
+          className="absolute bottom-3 right-3 z-[401] glass px-3 py-2 text-[0.65rem] uppercase tracking-[0.15em] text-gold"
           data-testid="legend-toggle-button"
           aria-expanded={showLegendPanel}
         >
@@ -617,18 +589,13 @@ const Atlas = () => {
             prehistoric / historical), since lines and points appear in all
             three, not just "historical". */}
         {showLegendPanel && (
-          <div className="absolute bottom-24 right-6 z-[400] glass p-4 max-h-[60vh] overflow-y-auto w-[85vw] max-w-xs" data-testid="route-legend">
+          <div className="absolute bottom-14 right-3 z-[400] glass p-4 max-h-[80%] overflow-y-auto w-[85vw] max-w-xs" data-testid="route-legend">
             <p className="overline mb-3">{t("atlas.layers")}</p>
 
             {mode === "geological" && (
               <div className="space-y-2">
-                <p className="text-bone/80 text-xs">
-                  {t("atlas.pangea.copy")}
-                </p>
-                <div className="flex items-center gap-3">
-                  <span className="w-6 h-[2px]" style={{ background: ATLAS_COLORS.landAfricaBorder }} />
-                  <span className="text-bone/80 text-xs">{t("atlas.landmass")}</span>
-                </div>
+                {(lang==="fr"?["Océans profonds","Mers peu profondes","Basses terres","Terres élevées","Montagnes","Très hautes altitudes"]:["Deep oceans","Shallow seas","Lowlands","Uplands","Mountains","High elevations"]).map((label,i)=><div key={label} className="flex items-center gap-3"><span className="w-5 h-3 rounded-sm" style={{background:PALEO_COLORS[i]}}/><span className="text-bone/90 text-xs">{label}</span></div>)}
+                <p className="text-bone/60 text-xs">{paleoCaption}</p>
               </div>
             )}
 
@@ -808,43 +775,26 @@ const Atlas = () => {
         )}
       </div>
 
-      {/* Unified timeline bar — one continuous non-linear slider, Pangaea to today */}
-      <div className="glass border-t border-gold/20 px-6 md:px-10 py-5" data-testid="atlas-timeline">
+      {/* The time slider stays continuous; milestone buttons are a separate
+          wrapping grid rather than overlapping absolute labels on the track. */}
+      <div className="glass border-t border-gold/20 px-4 md:px-8 py-4 shrink-0" data-testid="atlas-timeline">
         <div className="max-w-[1600px] mx-auto">
-          <div className="flex items-center justify-between gap-3 mb-3">
-            <button type="button" className="rounded-full px-4 py-2 border border-gold/40 text-xs text-gold" onClick={()=>{if(playing)setPlaying(false);else {if(sliderPos>=SLIDER_MAX){setSliderPos(SLIDER_MIN);}setPlaying(true);}}}>{playing?(lang==="fr"?"Ⅱ Pause":"Ⅱ Pause"):(lang==="fr"?"▶ Animer le temps":"▶ Animate time")}</button>
-            {mode==="geological"&&<div className="flex items-center flex-wrap justify-end gap-2">
-              <button type="button" disabled={sciencePending} onClick={loadScientific} className="border border-gold/40 px-3 py-2 text-xs text-gold rounded-full disabled:opacity-50">{sciencePending?(lang==="fr"?"Chargement du modèle…":"Loading model…"):(lang==="fr"?"Carte scientifique · "+scientificAge+" Ma":"Scientific map · "+scientificAge+" Ma")}</button>
-              <a href={activeScience?"https://doi.org/10.5194/se-13-1127-2022":"https://www.usgs.gov/faqs/what-was-pangea"} target="_blank" rel="noreferrer" className="text-[10px] text-bone/65 underline">{activeScience?"Müller et al. (2022) / GPlates":(lang==="fr"?"Animation schématique":"Schematic animation")}</a>
-            </div>}
-
+          <div className="flex items-center justify-between gap-2 mb-4">
+            <button type="button" className="rounded-full shrink-0 px-4 py-2 border border-gold/60 text-xs text-gold" onClick={()=>{if(playing)setPlaying(false);else {if(sliderPos>=SLIDER_MAX){setSliderPos(SLIDER_MIN);}setPlaying(true);}}}>{playing?"Ⅱ Pause":(lang==="fr"?"▶ Animer le temps":"▶ Animate time")}</button>
+            <span className="text-xs text-bone/70 text-right">{lang==="fr"?"300 Ma → aujourd’hui":"300 Ma → today"}</span>
           </div>
-          {mode==="geological"&&scienceStatus==="error"&&<p role="status" className="text-xs text-bone/70 mb-2">{lang==="fr"?"Le service GPlates n’a pas répondu ; affichage schématique conservé.":"GPlates did not respond; schematic retained."}</p>}
-          {activeScience&&<p className="text-xs text-bone/70 mb-2">{lang==="fr"?"Contours continentaux actuels reconstruits selon le modèle tectonique : ni bathymétrie ni littoraux anciens exacts.":"Modern coastlines reconstructed by the tectonic model; not exact ancient shorelines or bathymetry."}</p>}
-          <Slider
-            value={[sliderPos]}
-            min={SLIDER_MIN}
-            max={SLIDER_MAX}
-            step={1}
-            onValueChange={(v) => { setPlaying(false); setSliderPos(v[0]); setSelected(null); }}
-            data-testid="timeline-slider"
-          />
-          <div className="relative mt-3 h-12">
-            {MILESTONES.map((m, i) => (
-              <button
-                key={m.year}
-                onClick={() => jumpToYear(m.year)}
-                className="absolute -translate-x-1/2 text-[9px] md:text-[10px] uppercase tracking-[0.15em] text-bone/40 hover:text-gold transition-colors whitespace-nowrap"
-                style={{
-                  left: `${Math.min(97, (yearToSlider(m.year) / SLIDER_MAX) * 100)}%`,
-                  top: i % 2 === 0 ? 0 : 16,
-                }}
-                data-testid={`milestone-${m.year}`}
-              >
-                {m.label[lang] || m.label.en}
-              </button>
-            ))}
+          <Slider value={[sliderPos]} min={SLIDER_MIN} max={SLIDER_MAX} step={1} aria-label={lang==="fr"?"Époque historique":"Historical period"} onValueChange={(v)=>{setPlaying(false);setSliderPos(v[0]);setSelected(null);}} data-testid="timeline-slider"/>
+          <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 xl:grid-cols-11 gap-1.5 mt-4">
+            {MILESTONES.map(m=><button type="button" key={m.year}
+              className={"min-h-[36px] px-2 py-1.5 rounded border text-[11px] leading-tight text-center transition-colors "+(sliderPos===yearToSlider(m.year)?"bg-gold/15 border-gold/80 text-gold":"border-white/10 text-bone/70 hover:border-gold/40")}
+              aria-pressed={sliderPos===yearToSlider(m.year)} onClick={()=>jumpToYear(m.year)} data-testid={`milestone-${m.year}`}>{m.label[lang]||m.label.en}</button>)}
           </div>
+          {mode==="geological"&&<div className="mt-4 flex flex-wrap items-center gap-2 text-[11px] text-bone/65">
+             <span className="text-gold">{lang==="fr"?"Reconstruction paléogéographique":"Paleogeographic reconstruction"}</span>
+             <a className="underline" href="https://doi.org/10.5281/zenodo.5460860" target="_blank" rel="noreferrer">PALEOMAP · Scotese &amp; Wright (2018) · CC BY 4.0</a>
+             <p className="basis-full">{paleoCaption} {lang==="fr"?"Résolution : 1° ; estimations, pas des observations directes.":"Resolution: 1°; estimates rather than direct observations."}</p>
+          </div>}
+          {mode==="prehistoric"&&<p className="mt-3 text-xs text-bone/65 xl:hidden">{t("atlas.prehistoric.copy")}</p>}
         </div>
       </div>
     </div>

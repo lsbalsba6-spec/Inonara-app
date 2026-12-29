@@ -31,21 +31,24 @@ export const CURRENT_YEAR = new Date().getFullYear();
 
 // Anchor points: [sliderFraction, year]. Both must be strictly increasing.
 export const TIME_ANCHORS = [
-  [0.00, -300000000], // Pangaea assembles
-  [0.03, -200000000], // Pangaea begins to rift
-  [0.06, -150000000], // Laurasia / Gondwana separate
-  [0.09, -100000000], // Atlantic Ocean opens
-  [0.12, -66000000],  // End of the dinosaurs
-  [0.135, -35000000], // India collides with Asia
-  [0.15, -14000000],  // Near-modern world (geological mode ends here)
-  [0.25, -70000],     // Out-of-Africa dispersal begins (prehistoric mode starts)
-  [0.35, -10000],     // Last Ice Age ends, land bridges submerge
-  [0.38, -3500],      // Recorded civilizations begin (historical mode starts)
-  [0.55, 1000],       // Medieval period / early West African empires
-  [0.68, 1500],       // Eve of the transatlantic slave trade
-  [0.82, 1885],       // Berlin Conference — height of colonization
-  [0.92, 1960],       // Wave of African independence
-  [1.00, CURRENT_YEAR], // Today
+  [0.00, -300000000],
+  [0.035, -250000000],
+  [0.07, -200000000],
+  [0.12, -150000000],
+  [0.17, -100000000],
+  [0.22, -66000000],
+  [0.26, -35000000],
+  [0.29, -14000000],
+  [0.33, -5000000],
+  [0.38, -300000],
+  [0.43, -70000],
+  [0.50, -10000],
+  [0.54, -3500],
+  [0.67, 1000],
+  [0.77, 1500],
+  [0.87, 1885],
+  [0.94, 1960],
+  [1.00, CURRENT_YEAR],
 ];
 
 export const SLIDER_MIN = 0;
