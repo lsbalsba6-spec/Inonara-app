@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { fetchCountries, fetchCountryDossiers } from "../lib/api";
+import { DOSSIERS } from "../data/editorialDossiers";
 import { slugify } from "./CountryDetail";
 import { mergeCountryRegistry, AFRICAN_CODES } from "../data/countryIndex";
 import { FRENCH_COUNTRY_NAMES } from "../data/africa-regions";
@@ -98,7 +99,7 @@ export default function CountriesList() {
         <h2 id={group.id} className="font-serif text-3xl text-gold mb-4">{group.title} <span className="text-bone/50 text-sm">({group.entries.length})</span></h2>
         <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-2">{group.entries.map(country=>{
           const dossier=dossierByIso.get(country.iso2);
-          return <Link key={country.iso2} to={"/country/"+buildCountrySlug(country,dossierByIso)} className="flex items-center justify-between gap-3 border border-bone/10 rounded px-3 py-3 text-bone/75 hover:border-gold/40 hover:text-gold"><span>{displayCountryName(country,lang,dossier)}</span>{(dossier||["GA","US","BR"].includes(country.iso2))&&<span className="text-[10px] uppercase text-gold">{t("countries.dossier")}</span>}</Link>
+          return <Link key={country.iso2} to={"/country/"+buildCountrySlug(country,dossierByIso)} className="flex items-center justify-between gap-3 border border-bone/10 rounded px-3 py-3 text-bone/75 hover:border-gold/40 hover:text-gold"><span>{displayCountryName(country,lang,dossier)}</span>{(dossier||Boolean(DOSSIERS[country.iso2]))&&<span className="text-[10px] uppercase text-gold">{t("countries.dossier")}</span>}</Link>
         })}</div>
       </section>)}</div>
 

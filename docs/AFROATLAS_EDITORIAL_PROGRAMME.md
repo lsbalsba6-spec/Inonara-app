@@ -25,7 +25,7 @@ Zoom progressif : couches de labels du fond cartographique, seuils des marqueurs
 
 ## État de cette livraison
 - Répertoire géographique mondial : 249 codes ISO présents dans les données locales ; deux ensembles, Afrique et monde/diasporas, tri alphabétique, recherche. Un index ne vaut pas dossier historique. Certains petits territoires n'ont pas de polygone dans Natural Earth 50m.
-- Dossiers approfondis FR : Gabon, États-Unis, Fang, diaspora afro-américaine, Mali médiéval, Rosa Parks, soul food, origines humaines, Brésil ; quatre dossiers narratifs distincts (Lopé-Okanda, Montgomery–Detroit, Mansa Musa et Grande Migration). 41 chapitres au total. Des visuels d'archives/licences ont été ajoutés aux dossiers Gabon, Mali et Rosa Parks ; les autres nécessitent des illustrations supplémentaires. Traductions éditoriales complètes à faire.
+- Dossiers approfondis FR : Gabon, États-Unis, Fang, diaspora afro-américaine, Mali médiéval, Rosa Parks, soul food, origines humaines, Brésil ; quatre dossiers narratifs distincts (Lopé-Okanda, Montgomery–Detroit, Mansa Musa et Grande Migration). 41 chapitres initiaux, auxquels s’ajoutent 7 chapitres sur l’Inde et l’Afrique du Sud (48 au total). Des visuels d'archives/licences ont été ajoutés aux dossiers Gabon, Mali et Rosa Parks ; les autres nécessitent des illustrations supplémentaires. Traductions éditoriales complètes à faire.
 - Carte narrative synchronisée pour les récits localement renseignés ; autres récits et trajets historiques encore à documenter.
 - Comparaison : repères chronologiques des fiches et essai Mali–Songhaï ; les autres paires nécessitent des analyses éditoriales originales.
 - Aucun corpus exhaustif ne peut être considéré comme achevé : les dossiers et données préexistants sont conservés.
@@ -37,3 +37,11 @@ Zoom progressif : couches de labels du fond cartographique, seuils des marqueurs
 4. Illustrations ouvertes, traductions et contrôle éditorial systématique ; index des sources et couverture réelle.
 
 Pour chaque fiche : état de recherche (à documenter / géographie seule / éditorial partiel / vérifié), chapitres, visuels, cartes et relations. Ne jamais afficher une fiche comme complète si un élément manque.
+
+## Norme de référencement à appliquer à chaque publication
+
+- Références par chapitre et bibliographie générale dédoublonnée : titre original, auteur/institution, type de document, date ou mention « date non indiquée », URL directe ; DOI, ISBN, identifiant d’inventaire ou d’inscription si disponible.
+- Distinguer dates de publication, dates historiques, dates d’objet et dates de classement patrimonial. Ne pas inventer de date ou de référence.
+- Pour les illustrations : légende, auteur/conservation, source originale, licence et lien de licence ; un lien vers une notice n’autorise pas automatiquement la reproduction. Les reproductions générées ou reconstitutions doivent être signalées.
+- Les références sont des pistes de vérification, pas une garantie que toute affirmation a été contrôlée individuellement. Le contenu préexistant et les traductions nécessitent une revue progressive.
+- Chaque fiche doit être publiée en tant que dossier documenté ou explicitement identifiée comme fiche géographique à compléter. Ne pas confondre couverture de l’index mondial et achèvement du corpus.

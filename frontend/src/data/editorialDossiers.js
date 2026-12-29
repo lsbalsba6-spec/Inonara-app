@@ -1,27 +1,70 @@
 // Original editorial synthesis. Each chapter lists its research references.
 // Institutional resource links are not claims of image reuse permission.
 const S={
- lope:["UNESCO — Lopé-Okanda","https://whc.unesco.org/en/list/1147/"],
- gabon:["UK Permanent Committee on Geographical Names — Gabon","https://assets.publishing.service.gov.uk/media/64f5a3d4a78c5f000dc6f49b/Gabon_Toponymic_Factfile.pdf"],
- fang:["Metropolitan Museum — Nlo Bieri","https://www.metmuseum.org/art/collection/search/312334"],
- fang2:["Metropolitan Museum — reliquaire fang","https://www.metmuseum.org/art/collection/search/310984"],
- slave:["SlaveVoyages — archives des voyages","https://www.slavevoyages.org/"],
- kin:["SlaveVoyages — African Origins & Oceans of Kinfolk","https://legacy.slavevoyages.org/past/database"],
- great:["Library of Congress — The Great Migration","https://www.loc.gov/exhibitions/world-war-i-american-experiences/about-this-exhibition/over-here/a-changing-america/the-great-migration/"],
- parks:["Library of Congress — Rosa Parks: In Her Own Words","https://www.loc.gov/exhibitions/rosa-parks-in-her-own-words/"],
- detroit:["Library of Congress — Detroit, 1957 and beyond","https://www.loc.gov/exhibitions/rosa-parks-in-her-own-words/about-this-exhibition/detroit-1957-and-beyond/"],
- food:["Smithsonian NMAAHC — Foodways","https://nmaahc.si.edu/foodways"],
- mali:["Metropolitan Museum — Trans-Saharan Gold Trade","https://www.metmuseum.org/essays/the-trans-saharan-gold-trade-7th-14th-century"],
- human:["Smithsonian — Homo sapiens","https://humanorigins.si.edu/evidence/human-fossils/species/homo-sapiens"],
- human2:["Smithsonian — Our species arose at least 300,000 years ago","https://humanorigins.si.edu/research/whats-hot-human-origins/our-species-arose-least-300000-years-ago"],
- valongo:["UNESCO — Valongo Wharf","https://whc.unesco.org/en/list/1548"],
- valongoMemory:["UNESCO — Washing of the Valongo Wharf","https://whc.unesco.org/en/canopy/valongo/"],
- quilombo:["IBGE — O Brasil Quilombola, Censo 2022","https://www.ibge.gov.br/brasil-quilombola/"],
- capoeira:["UNESCO — Capoeira circle","https://ich.unesco.org/en/RL/capoeira-00892"],
- earth:["USGS — What was Pangea?","https://www.usgs.gov/faqs/what-was-pangea"]
+ lope:["UNESCO — Lopé-Okanda","https://whc.unesco.org/en/list/1147/",["Notice patrimoniale","Centre du patrimoine mondial de l’UNESCO","Ecosystem and Relict Cultural Landscape of Lopé-Okanda","Inscription : 2007","Bien n° 1147"]],
+ gabon:["UK Permanent Committee on Geographical Names — Gabon","https://assets.publishing.service.gov.uk/media/64f5a3d4a78c5f000dc6f49b/Gabon_Toponymic_Factfile.pdf",["Rapport toponymique","Permanent Committee on Geographical Names (PCGN)","Toponymic Factfile: Gabon","2023"]],
+ fang:["Metropolitan Museum — Nlo Bieri","https://www.metmuseum.org/art/collection/search/312334",["Notice d’objet","The Metropolitan Museum of Art","Male Reliquary Figure (Nlo Bieri)","Objet : XIXe–XXe siècle","1979.206.119"]],
+ fang2:["Metropolitan Museum — reliquaire fang","https://www.metmuseum.org/art/collection/search/310984",["Notice d’objet","The Metropolitan Museum of Art","Figure from a Reliquary Element: Seated Male (Nlo Bieri)","Objet : XIXe–XXe siècle","1978.412.523"]],
+ slave:["SlaveVoyages — archives des voyages","https://www.slavevoyages.org/",["Base de données","SlaveVoyages","SlaveVoyages","Base évolutive"]],
+ kin:["SlaveVoyages — African Origins & Oceans of Kinfolk","https://legacy.slavevoyages.org/past/database",["Base de données","SlaveVoyages","African Origins & Oceans of Kinfolk","Base évolutive"]],
+ great:["Library of Congress — The Great Migration","https://www.loc.gov/exhibitions/world-war-i-american-experiences/about-this-exhibition/over-here/a-changing-america/the-great-migration/",["Exposition numérique","Library of Congress","The Great Migration — Echoes of the Great War","Date non indiquée"]],
+ parks:["Library of Congress — Rosa Parks: In Her Own Words","https://www.loc.gov/exhibitions/rosa-parks-in-her-own-words/",["Exposition numérique","Library of Congress","Rosa Parks: In Her Own Words","Exposition : 2019–2022"]],
+ detroit:["Library of Congress — Detroit, 1957 and beyond","https://www.loc.gov/exhibitions/rosa-parks-in-her-own-words/about-this-exhibition/detroit-1957-and-beyond/",["Exposition numérique","Library of Congress","Detroit, 1957 and Beyond","Exposition : 2019–2022"]],
+ food:["Smithsonian NMAAHC — Foodways","https://nmaahc.si.edu/foodways",["Ressource muséale","Smithsonian National Museum of African American History and Culture","Foodways","Date non indiquée"]],
+ mali:["Metropolitan Museum — Trans-Saharan Gold Trade","https://www.metmuseum.org/essays/the-trans-saharan-gold-trade-7th-14th-century",["Article de synthèse","Department of Arts of Africa, Oceania, and the Americas, Metropolitan Museum of Art","The Trans-Saharan Gold Trade (7th–14th Century)","Octobre 2000"]],
+ human:["Smithsonian — Homo sapiens","https://humanorigins.si.edu/evidence/human-fossils/species/homo-sapiens",["Fiche scientifique","Smithsonian Human Origins Program","Homo sapiens","Date non indiquée"]],
+ human2:["Smithsonian — Our species arose at least 300,000 years ago","https://humanorigins.si.edu/research/whats-hot-human-origins/our-species-arose-least-300000-years-ago",["Article scientifique de vulgarisation","Smithsonian Human Origins Program","Our species arose at least 300,000 years ago","8 juin 2017"]],
+ valongo:["UNESCO — Valongo Wharf","https://whc.unesco.org/en/list/1548",["Notice patrimoniale","Centre du patrimoine mondial de l’UNESCO","Valongo Wharf Archaeological Site","Inscription : 2017","Bien n° 1548"]],
+ valongoMemory:["UNESCO — Washing of the Valongo Wharf","https://whc.unesco.org/en/canopy/valongo/",["Notice patrimoniale","UNESCO","Washing of the Valongo Wharf, Rio de Janeiro (Brazil)","Date non indiquée"]],
+ quilombo:["IBGE — O Brasil Quilombola, Censo 2022","https://www.ibge.gov.br/brasil-quilombola/",["Recensement","Instituto Brasileiro de Geografia e Estatística (IBGE)","O Brasil Quilombola","Recensement : 2022"]],
+ capoeira:["UNESCO — Capoeira circle","https://ich.unesco.org/en/RL/capoeira-00892",["Notice patrimoniale","UNESCO","Capoeira circle","Inscription : 2014","Élément n° 00892"]],
+ earth:["USGS — What was Pangea?","https://www.usgs.gov/faqs/what-was-pangea",["Fiche scientifique","U.S. Geological Survey","What was Pangea?","Date non indiquée"]],
+ parksBook:["Library of Congress — Rosa Parks: In Her Own Words (livre)","https://www.loc.gov/item/library-publications/rosa-parks/",["Livre","Susan Reyburn ; préface Carla D. Hayden","Rosa Parks: In Her Own Words","2019","ISBN 9780820356921 · University of Georgia Press / Library of Congress"]],
+ foodways:["Smithsonian — Black Foodways and Cuisine","https://nmaahc.si.edu/explore/stories/black-foodways-and-cuisine",["Article muséal","Smithsonian NMAAHC","Black Foodways and Cuisine","Date non indiquée"]],
+ deccan:["Met — Habshi and Sidi","https://www.metmuseum.org/perspectives/habshi-and-sidi",["Article muséal","The Metropolitan Museum of Art","Habshi and Sidi: Africans in the Deccan","2015"]],
+ deccanBook:["Met — Sultans of Deccan India","https://www.metmuseum.org/met-publications/sultans-of-deccan-india-1500-1700",["Catalogue d’exposition","Navina Najat Haidar et Marika Sardar","Sultans of Deccan India, 1500–1700: Opulence and Fantasy","2015","384 p. · The Metropolitan Museum of Art"]],
+ siddi:["Sahapedia — Who are the Siddis?","https://www.sahapedia.org/who-are-siddis-multiple-pasts-and-presents-african-community-india",["Article historique","Anisha Padma","Who are the Siddis? Multiple Pasts and Presents of an African Community of India","Date non indiquée"]],
+ siddiGen:["AJHG — Indian Siddis","https://pmc.ncbi.nlm.nih.gov/articles/PMC3135801/",["Article de recherche","Anish M. Shah et al.","Indian Siddis: African Descendants with Indian Admixture","2011","American Journal of Human Genetics, 89(1), 154–161 · DOI 10.1016/j.ajhg.2011.05.030"]],
+ mapungubwe:["UNESCO — Mapungubwe","https://whc.unesco.org/en/list/1099/",["Notice patrimoniale","Centre du patrimoine mondial de l’UNESCO","Mapungubwe Cultural Landscape","Inscription : 2003","Bien n° 1099"]],
+ slaveLodge:["Iziko Museums — Slave Lodge","https://slavery.iziko.org.za/slavelodge/",["Notice muséale","Iziko Museums of South Africa","Slave Lodge","Date non indiquée"]],
+ natal:["SAHO — Indian Indentured Labour","https://sahistory.org.za/article/indian-indentured-labour-natal-1860-1911",["Article historique","South African History Online","Indian Indentured Labour in Natal 1860–1911","3 avril 2011"]],
+ robben:["UNESCO — Robben Island","https://whc.unesco.org/en/list/916/",["Notice patrimoniale","Centre du patrimoine mondial de l’UNESCO","Robben Island","Inscription : 1999","Bien n° 916"]]
 };
 const ch=(title,body,sources,visual)=>({title,body,sources:sources.map(k=>S[k]),visual});
 export const DOSSIERS={
+ IN:{title:"Inde : les héritages africains de l’océan Indien",en:"India: African legacies of the Indian Ocean",chapters:[
+ ch("Des routes maritimes bien antérieures à l’Atlantique",[
+ "L’océan Indien est un espace de contacts anciens entre l’Afrique orientale, la péninsule Arabique et le sous-continent indien. Les trajectoires africaines vers l’Inde se sont inscrites dans plusieurs systèmes de circulation : commerce, navigation, déplacements militaires, travail contraint et esclavage. Il ne faut pas plaquer sur cet espace un modèle exclusivement atlantique. Les trajectoires et les conditions de départ ne sont ni identiques ni uniformément documentées.",
+ "Les archives et l’art des cours du Deccan permettent de retrouver des personnes d’origine africaine occupant des positions très différentes. Les appellations historiques Habshi et Sidi ne désignent pas une origine unique ou une communauté immuable. Elles prennent des significations distinctes selon les périodes, les lieux et les sources."
+ ],["deccan","siddi"]),
+ ch("Les cours du Deccan et Malik Ambar",[
+ "Malik Ambar (1548–1626), originaire de la région de l’actuelle Éthiopie, fut réduit en esclavage avant d’accéder à des responsabilités politiques et militaires dans le sultanat d’Ahmadnagar. Son itinéraire montre qu’il existait des possibilités de mobilité sociale dans certains milieux de cour ; il ne doit pourtant pas masquer la violence des systèmes esclavagistes. Son portrait et ceux de personnages comme Ikhlas Khan éclairent les relations entre pouvoir, représentation et identité.",
+ "Les œuvres du Deccan témoignent de liens entre plusieurs mondes artistiques. Le catalogue du Metropolitan Museum offre un point d’entrée vers les peintures, textiles, architectures et objets qui permettent de replacer ces trajectoires dans leur contexte historique."
+ ],["deccan","deccanBook"],{label:"Une archive à explorer",items:["Ahmadnagar","Bijapur","Malik Ambar","Peinture de cour"],external:"https://www.metmuseum.org/perspectives/habshi-and-sidi"}),
+ ch("Les communautés siddies aujourd’hui",[
+ "Les Siddis et Habshis sont notamment présents au Gujarat, au Karnataka, au Maharashtra et au Telangana. Des familles ont développé des traditions, des formes de sociabilité et des mémoires en dialogue avec leurs environnements locaux. Elles sont pleinement inscrites dans l’histoire de l’Inde ; les décrire seulement par leur ascendance reviendrait à effacer leur citoyenneté et leurs expériences contemporaines.",
+ "L’histoire orale constitue une voie essentielle : Anisha Padma étudie notamment les mémoires des communautés de Hyderabad. Une étude génétique de 2011 traite aussi de l’ascendance de certains échantillons, mais elle ne peut définir les identités culturelles ou tenir lieu de recensement. Pour la carte, les villes constituent des repères documentaires, pas des limites ethniques."
+ ],["siddi","siddiGen","deccan"])
+ ]},
+ ZA:{title:"Afrique du Sud : mémoires africaines et carrefour de l’océan Indien",en:"South Africa: African memories and the Indian Ocean crossroads",chapters:[
+ ch("Avant la colonisation : une histoire de sociétés et d’échanges",[
+ "L’Afrique du Sud actuelle ne peut être comprise en commençant uniquement avec l’installation européenne au Cap. Dans le nord du pays, les vestiges de Mapungubwe permettent d’étudier l’organisation politique, les activités économiques et les liens commerciaux d’une société entre les Xe et XIIIe siècles environ. Le paysage archéologique près du Limpopo et du Shashe témoigne de transformations successives de l’habitat et de la concentration du pouvoir.",
+ "Ce site du patrimoine mondial invite à relier l’histoire de l’Afrique australe aux échanges à longue distance, tout en distinguant les sociétés anciennes des frontières contemporaines. Une carte doit situer Mapungubwe dans un espace aux confins de l’actuel Botswana et du Zimbabwe, plutôt que réduire ce passé à un récit national fermé."
+ ],["mapungubwe"],{label:"Lieu de mémoire",items:["Limpopo","Shashe","Mapungubwe","Patrimoine mondial"],external:"https://whc.unesco.org/en/list/1099/"}),
+ ch("Le Cap : esclavage, circulations et mémoires",[
+ "Le port du Cap s’inscrit dans l’histoire maritime des empires européens et de l’océan Indien. Le Slave Lodge, construit en 1679 et utilisé par la Compagnie néerlandaise des Indes orientales, matérialise l’histoire de personnes mises en esclavage. Il constitue aujourd’hui un lieu de médiation muséale. Les origines et les biographies individuelles restent souvent difficiles à reconstituer à partir des seules archives coloniales.",
+ "Cette histoire explique pourquoi les héritages culturels du pays ne peuvent être séparés des routes de l’océan Indien. Il faut néanmoins distinguer les communautés africaines présentes depuis longtemps dans la région, les personnes déplacées par contrainte et les circulations plus récentes. Les catégories administratives imposées par les autorités ne résument pas les appartenances vécues."
+ ],["slaveLodge"]),
+ ch("Le Natal : une diaspora indienne et des histoires entremêlées",[
+ "Entre 1860 et 1911, des travailleurs sous contrat originaires d’Inde arrivent au Natal, notamment pour l’économie sucrière. Ces déplacements relèvent d’un système de recrutement colonial marqué par des conditions de travail et des restrictions importantes. La fin de l’engagement ne signifiait pas pour tous un retour : de nombreuses familles ont construit une vie en Afrique australe.",
+ "Les Indo-Sud-Africains forment une diaspora d’origine indienne, et ne doivent pas être automatiquement qualifiés d’Afro-descendants. Leur histoire appartient au récit des circulations en Afrique et peut être étudiée en relation avec celle des [communautés africaines d’Inde](/country/india), sans confondre les deux directions de migration. Durban et les territoires de l’ancien Natal sont des repères pour explorer ces mémoires."
+ ],["natal","siddi"]),
+ ch("L’apartheid et les lieux de mémoire",[
+ "Robben Island, au large du Cap, porte les traces de plusieurs usages de détention et d’exclusion. L’ancienne prison de l’époque de l’apartheid permet de comprendre la répression politique et l’importance des luttes collectives. Ce lieu est à lire avec les témoignages des personnes qui y ont été détenues et les archives de la résistance, pas seulement à travers les grandes figures.",
+ "Une visite de mémoire doit relier les sites aux institutions, aux communautés et aux débats sur l’héritage de l’apartheid. La reconnaissance patrimoniale n’efface ni les inégalités contemporaines ni la pluralité des expériences sud-africaines."
+ ],["robben"],{label:"Parcours mémoriel",items:["Le Cap","Robben Island","Héritages de l’apartheid"],external:"https://whc.unesco.org/en/list/916/"})
+ ]},
+
  GA:{title:"Gabon : un territoire, une pluralité de mémoires",en:"Gabon: territory and historical memory",chapters:[
  ch("Un pays façonné par les eaux",[
  "À cheval sur l’équateur, le Gabon s’ouvre sur l’Atlantique. Au nord, ses frontières le relient au Cameroun et à la Guinée équatoriale ; à l’est et au sud, à la République du Congo. Mais l’organisation de l’espace dépasse ces lignes politiques : le réseau hydrographique, les forêts et les savanes structurent les circulations, les activités économiques et les implantations humaines.",
@@ -56,7 +99,7 @@ export const DOSSIERS={
  ch("Luttes civiques et transformations contemporaines",[
  "La mobilisation collective s’inscrit dans une longue histoire d’associations, de militants, d’organisations religieuses et de recours judiciaires. [Rosa Parks](/figure/rosa-parks) constitue une figure de cette histoire : son parcours ne se limite pas à l’épisode du bus. Les archives de sa vie rendent visibles le travail militant avant et après Montgomery, notamment son engagement à Detroit.",
  "Il faut également distinguer les descendants de personnes réduites en esclavage aux États-Unis des migrations africaines et caribéennes plus récentes, même lorsque les histoires se croisent. L’expression diaspora africaine recouvre des expériences variées. Dans ce pays, les lieux de mémoire, les musées et les archives ouvrent de multiples itinéraires d’apprentissage."
- ],["parks","detroit"],{label:"Parcours mémoriel",items:["Montgomery","Detroit","Washington"],link:"/story/rosa-parks-montgomery-detroit"}),
+ ],["parks","parksBook","detroit"],{label:"Parcours mémoriel",items:["Montgomery","Detroit","Washington"],link:"/story/rosa-parks-montgomery-detroit"}),
  ch("Cultures vivantes : cuisine, musique et transmission",[
  "Les pratiques alimentaires permettent d’explorer le lien entre mémoire et adaptation. Les plats transmis dans les familles circulent avec elles, se recomposent au contact des marchés, des techniques et des goûts. Le [dossier culturel sur le soul food](/culture?topic=soul-food) permet de prolonger cette réflexion par les objets, les ingrédients et les restaurants.",
  "L’expression musicale afro-américaine offre un autre accès à ces transformations. Plutôt que de chercher une origine unique et immuable, le récit [Comment naît le jazz](/story/how-jazz-was-born) met en relation des traditions, des villes et des innovations. Ces approches sont complémentaires de la chronologie politique."
@@ -108,11 +151,11 @@ export const DOSSIERS={
  ch("Une histoire de militantisme",[
  "Rosa Parks est souvent présentée à travers une seule photographie et une seule date. Cette lecture efface des années d’engagement et le rôle de réseaux militants locaux. Ses papiers conservés à la Library of Congress permettent de l'étudier comme actrice politique, et non comme symbole isolé.",
  "L'action collective suppose des organisations, du temps, des ressources et des solidarités. Les archives personnelles permettent de regarder ce que les commémorations condensent : les conditions sociales de l'action, les alliances et les risques vécus par les personnes engagées."
- ],["parks"]),
+ ],["parks","parksBook"]),
  ch("Montgomery : du geste à l’action collective",[
  "En décembre 1955, le refus de Rosa Parks de céder sa place dans un bus de Montgomery devient un moment décisif de la mobilisation contre la ségrégation des transports. L’événement doit être relié au boycott, à son organisation quotidienne et aux combats juridiques. L'importance historique du geste tient aussi à la capacité de la communauté de le transformer en mouvement.",
  "La mémoire du bus constitue ainsi un point d'entrée vers l’histoire politique des [États-Unis](/country/united-states), mais ce n’est pas une biographie complète. Le [parcours cartographique](/story/rosa-parks-montgomery-detroit) relie Montgomery aux autres lieux de sa vie."
- ],["parks"]),
+ ],["parks","parksBook"]),
  ch("Detroit : une militante au-delà du Sud",[
  "La famille Parks s’installe à Detroit en 1957. Le changement de lieu met en évidence des formes de discrimination qui ne sont pas propres au Sud. Dans cette ville, Rosa Parks poursuit son action, et sa participation aux mobilisations nationales rappelle la continuité de son engagement.",
  "Ses années de travail auprès du représentant John Conyers et ses engagements ultérieurs permettent de revenir sur les liens entre citoyenneté, travail et liberté. Les archives de sa vie invitent à étudier le mouvement des droits civiques comme une histoire longue, traversant les régions et les générations."
@@ -122,7 +165,7 @@ export const DOSSIERS={
  ch("Une tradition faite de circulations",[
  "La cuisine afro-américaine du Sud s’est constituée dans des conditions historiques complexes, au croisement de ressources agricoles, de techniques culinaires, de travail imposé et de créativité. On ne peut pas attribuer chaque plat à un seul pays africain ni lire une recette actuelle comme une copie inchangée d’une recette ancienne.",
  "Les légumes verts, certaines préparations de céréales et les manières de partager le repas peuvent être étudiés à travers leurs transformations. Les objets de cuisine, les témoignages de cuisiniers et les menus constituent des sources culturelles au même titre que les textes politiques."
- ],["food"]),
+ ],["food","foodways"]),
  ch("Des recettes qui voyagent",[
  "Avec les migrations du Sud vers les villes, des pratiques alimentaires se diffusent et s’adaptent. Les restaurants et les cuisines domestiques deviennent des espaces de rencontre et de maintien de la mémoire. L’histoire d’un plat peut alors relier un territoire agricole, une famille et une métropole.",
  "Explorez la [Grande Migration](/story/great-migration-us-story) et la [diaspora afro-américaine](/diaspora/african-american) pour replacer cette transmission dans sa géographie sociale. La nourriture est un patrimoine vivant : ses usages, ses formes et ses significations continuent à changer."
@@ -174,7 +217,7 @@ export const DOSSIERS={
  ch("Montgomery : l’espace public au quotidien",[
  "Suivre une histoire à partir d’une ville permet de regarder l’espace public autrement. Le bus de Montgomery constitue le point de départ de ce parcours : les transports urbains rendent concrètes les règles de ségrégation et l'inégalité dans la vie quotidienne. Le boycott a transformé l'usage de cet espace en enjeu collectif.",
  "Le [portrait de Rosa Parks](/figure/rosa-parks) développe le parcours biographique distinct de ce récit géographique. Ici, l'attention porte sur les lieux et sur la manière dont un événement local devient un enjeu politique."
- ],["parks"]),
+ ],["parks","parksBook"]),
  ch("Detroit : mobilité et continuité",[
  "En suivant le déplacement de 1957 jusqu’à Detroit, la carte change d'échelle. Elle permet de rapprocher le parcours d'une famille de l’histoire des migrations afro-américaines. Il faut cependant éviter de supposer qu’elle empruntait un itinéraire précis : les deux villes sont des repères documentaires.",
  "Cette installation permet de lire la continuité de la mobilisation au-delà des frontières du Sud. Les discriminations changent de formes et de contextes, alors que le travail politique se poursuit."

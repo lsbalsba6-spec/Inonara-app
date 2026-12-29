@@ -324,7 +324,7 @@ function CountryDetailContent({ id }) {
         <p className="text-xs text-bone/55 mt-3">{lang === "fr" ? "Zoomez pour découvrir les localités et les détails géographiques." : "Zoom to explore local geography."}</p>
       </section>}
       {!getCountryMapMeta(countryIso) && <p className="text-bone/60 mb-6">{lang==="fr"?"Le contour de ce territoire n’est pas disponible dans les données cartographiques locales.":"This territory’s outline is unavailable in the local map dataset."}</p>}
-      {!originCountry && !genericDiasporaMatches.length && !["US","GA","BR"].includes(countryIso) && <p className="text-bone/60 mb-6">{lang==="fr"?"Fiche géographique ouverte ; corpus historique et diasporique à documenter.":"Geographic entry available; historical and diaspora corpus awaiting research."}</p>}
+      {!originCountry && !genericDiasporaMatches.length && !["US","GA","BR","IN","ZA"].includes(countryIso) && <p className="text-bone/60 mb-6">{lang==="fr"?"Fiche géographique ouverte ; corpus historique et diasporique à documenter.":"Geographic entry available; historical and diaspora corpus awaiting research."}</p>}
       <EditorialDossier dossierId={countryIso} />
       {originCountry && (
         <div className="space-y-6">
