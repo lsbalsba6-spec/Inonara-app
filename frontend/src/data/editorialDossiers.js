@@ -1,3 +1,4 @@
+import { MUSEUM_DOSSIERS } from "./museumDossiers";
 import { CENTRAL_AFRICA_DOSSIERS } from "./centralAfricaDossiers";
 // Original editorial synthesis. Each chapter lists its research references.
 // Institutional resource links are not claims of image reuse permission.
@@ -34,6 +35,7 @@ const S={
 const ch=(title,body,sources,visual)=>({title,body,sources:sources.map(k=>S[k]),visual});
 export const DOSSIERS={
  ...CENTRAL_AFRICA_DOSSIERS,
+ ...MUSEUM_DOSSIERS,
  IN:{title:"Inde : les héritages africains de l’océan Indien",en:"India: African legacies of the Indian Ocean",chapters:[
  ch("Des routes maritimes bien antérieures à l’Atlantique",[
  "L’océan Indien est un espace de contacts anciens entre l’Afrique orientale, la péninsule Arabique et le sous-continent indien. Les trajectoires africaines vers l’Inde se sont inscrites dans plusieurs systèmes de circulation : commerce, navigation, déplacements militaires, travail contraint et esclavage. Il ne faut pas plaquer sur cet espace un modèle exclusivement atlantique. Les trajectoires et les conditions de départ ne sont ni identiques ni uniformément documentées.",

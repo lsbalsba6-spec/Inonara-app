@@ -1,3 +1,4 @@
+import CountryFlag from "./CountryFlag";
 import { CountryOverview } from "./CountryOverview";
 import SouthAfricaDeepHistory from "./SouthAfricaDeepHistory";
 import SouthAfricaPre1652Routes from "./SouthAfricaPre1652Routes";
@@ -124,7 +125,7 @@ export default function CountryDossierView({ dossier }) {
   return (
     <div className="pt-[100px] pb-20 px-5 max-w-5xl mx-auto">
       <p className="overline text-gold mb-2">{copy.country} · {regionName}</p>
-      <h1 className="font-serif text-4xl md:text-5xl text-bone">{countryName}</h1>
+      <h1 className="font-serif text-4xl md:text-5xl text-bone flex gap-3 items-center"><CountryFlag iso2={dossier?.iso2} className="text-4xl"/>{countryName}</h1>
 
       <nav className="mt-8" aria-label={copy.navLabel}>
         <div className="flex gap-2 overflow-x-auto pb-3">

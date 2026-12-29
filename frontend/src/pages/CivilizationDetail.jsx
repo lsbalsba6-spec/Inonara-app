@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import ThematicMap from "../components/ThematicMap";
+import { EditorialTopicPage } from "../components/EditorialCollection";
+import { MUSEUM_DETAIL_MAPS, MUSEUM_PHOTOS } from "../data/museumVisuals";
+import { DOSSIERS } from "../data/editorialDossiers";
 import EditorialDossier from "../components/EditorialDossier";
 import { MALI_POINTS } from "../data/thematicPlaces";
 import { fetchCivilization, fetchCivilizationFigures } from "../lib/api";
@@ -117,9 +120,11 @@ const CivilizationDetail = () => {
   useEffect(() => { fetchCivilizationFigures(id).then(setCivFigures).catch(() => setCivFigures([])); }, [id]);
   const tSummary = useTranslated(c?.summary || "");
 
+  if (!c&&DOSSIERS[id]&&MUSEUM_DETAIL_MAPS[id]) return <EditorialTopicPage module="civilizations" id={id}/>;
   if (err) return <div className="pt-32 text-center text-bone/60">{copy.notFound}</div>;
   if (!c) return <div className="pt-32 text-center text-bone/40 overline">{t("common.loading")}</div>;
 
+  const photo=MUSEUM_PHOTOS[id==="egypt"?"egypt":id==="lunda-empire"?"lunda":""];
   const coords = Array.isArray(c.coords) && c.coords.length >= 2 ? c.coords : null;
   const displayName = localizedValue(c.name, lang, "");
   const displaySummary = tSummary || localizedValue(c.summary, lang, "");
@@ -128,7 +133,7 @@ const CivilizationDetail = () => {
   return (
     <div data-testid="civilization-detail">
       <div className="relative h-[70vh] min-h-[480px] overflow-hidden">
-        <LocalizedImage src={c.image_url} wikipediaTitle={c.wikipedia_title} alt={c.name} wrapperClassName="absolute inset-0" className="h-full w-full object-cover animate-slow-zoom" credit={c.image_credit} sourceUrl={c.image_source_url} />
+        <LocalizedImage src={photo?.src||c.image_url} wikipediaTitle={photo?undefined:c.wikipedia_title} alt={c.name} wrapperClassName="absolute inset-0" className="h-full w-full object-cover animate-slow-zoom" credit={photo?photo.credit+" · "+photo.license:c.image_credit} sourceUrl={photo?.page||c.image_source_url} />
         <div className="absolute inset-0 bg-gradient-to-t from-ebony via-ebony/60 to-ebony/30" />
         <div className="relative max-w-[1600px] mx-auto px-6 md:px-10 h-full flex flex-col justify-end pb-16">
           <Link to="/civilizations" className="text-bone/60 hover:text-gold text-xs uppercase tracking-[0.2em] flex items-center gap-2 mb-6" data-testid="back-to-civilizations">
@@ -144,7 +149,7 @@ const CivilizationDetail = () => {
       <div className="max-w-[1600px] mx-auto px-6 md:px-10 pb-24">
         <div className="grid lg:grid-cols-3 gap-8 mt-12">
           <div className="lg:col-span-2">
-            <ThematicMap title={lang==="fr"?"Territoires, échanges et lieux historiques":"Territories, exchange and historical places"} points={id==="mali"?MALI_POINTS:(coords?[{id:c.id,name:c.name,lat:coords[0],lon:coords[1],kind:"reference"}]:[])} temporal note={lang==="fr"?"Repères et dates documentaires, sur fond moderne. Les contours historiques précis restent à documenter ; aucun territoire n’est inventé.":"Reference points and documentary dates on a modern base. Exact historical boundaries require additional research."}/>
+            <ThematicMap title={lang==="fr"?"Territoires, échanges et lieux historiques":"Territories, exchange and historical places"} points={MUSEUM_DETAIL_MAPS[id]?.points||(id==="mali"?MALI_POINTS:(coords?[{id:c.id,name:c.name,lat:coords[0],lon:coords[1],kind:"reference"}]:[]))} temporal note={lang==="fr"?"Repères et dates documentaires, sur fond moderne. Les contours historiques précis restent à documenter ; aucun territoire n’est inventé.":"Reference points and documentary dates on a modern base. Exact historical boundaries require additional research."}/>
           </div>
           <div className="space-y-6">
             <div>

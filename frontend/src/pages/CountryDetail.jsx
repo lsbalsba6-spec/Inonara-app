@@ -1,3 +1,4 @@
+import CountryFlag from "../components/CountryFlag";
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import {
@@ -274,7 +275,7 @@ function CountryDetailContent({ id }) {
     return (
       <div className="pt-[100px] pb-20 px-6 max-w-3xl mx-auto">
         <p className="overline text-gold mb-2">{copy.countryCentralAfrica}</p>
-        <h1 className="font-serif text-4xl text-bone mb-8"><TranslatedInline text={bespoke.name} /></h1>
+        <h1 className="font-serif text-4xl text-bone mb-8 flex items-center gap-3"><CountryFlag iso2="GA" className="text-4xl"/><TranslatedInline text={bespoke.name} /></h1>
         {id === "gabon" ? <section className="mb-10">
           <p className="overline">{lang === "fr" ? "Territoire" : "Territory"}</p>
           <h2 className="font-serif text-3xl text-bone mt-3 mb-4">{lang === "fr" ? "Le Gabon, de l’Atlantique à l’intérieur" : "Gabon, from the Atlantic to the interior"}</h2>
@@ -319,7 +320,7 @@ function CountryDetailContent({ id }) {
   return (
     <div className="pt-[100px] pb-20 px-6 max-w-3xl mx-auto">
       <p className="overline text-gold mb-2">{(originCountry || AFRICAN_CODES.has(countryIso)) ? copy.africanOrigin : (lang==="fr"?"Pays · Diasporas dans le monde":"Country · World diasporas")}</p>
-      <h1 className="font-serif text-4xl text-bone mb-8"><TranslatedInline text={displayCountryName} /></h1>
+      <h1 className="font-serif text-4xl text-bone mb-8 flex items-center gap-3"><CountryFlag iso2={countryIso} className="text-4xl"/><TranslatedInline text={displayCountryName} /></h1>
 
       {countryIso && getCountryMapMeta(countryIso) && <section className="mb-10">
         <p className="overline mb-3">{lang === "fr" ? "Géographie contemporaine" : "Contemporary geography"}</p>

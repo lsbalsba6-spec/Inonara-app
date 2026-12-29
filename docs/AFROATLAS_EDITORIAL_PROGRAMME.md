@@ -55,3 +55,11 @@ Pour chaque fiche : état de recherche (à documenter / géographie seule / édi
 - Les dossiers éditoriaux sont accessibles dans les modules par le répertoire local même si le catalogue dynamique est indisponible. Les fiches anciennes, le catalogue mondial et ses contenus sont conservés.
 - Correction du statut de capitale en Guinée équatoriale conformément au décret-loi du 2 janvier 2026 ; Malabo est distinguée comme capitale historique. La liste indicative UNESCO n'est pas assimilée au classement mondial.
 - Le corpus géographique, les biographies individuelles et les traductions restent incomplets ; l'ajout de ces dossiers ne signifie pas que tous les articles consacrés aux pays ou peuples concernés sont terminés.
+
+## Lot salles immersives, récits et iconographie
+
+- Lecture guidée/continue, navigation des chapitres et galerie documentaire agrandissable avec crédits et licences. Huit portes d’entrée alimentées (origines existant, sept grands dossiers de synthèse ajoutés), sans grille vide lorsque l’API ne renvoie pas d’éléments.
+- 18 nouveaux dossiers, 56 chapitres ; trois nouveaux récits indépendants (Kilwa, Tombouctou, Valongo), récits existants des expansions bantoues, du Passage du milieu et du jazz approfondis. Entrées Égypte ancienne, Lunda, Ibn Firnas, Armstrong et capoeira accessibles y compris en mode dégradé.
+- Dix documents iconographiques distincts ajoutés, sources originales, auteur et licence explicites ; le document Great Migration est déclaré domaine public aux États-Unis, à vérifier avant commercialisation internationale. Toute iconographie héritée doit encore faire l’objet d’une revue des droits, des licences et de la provenance. Ne pas utiliser de photographies sans autorisation démontrée. Photographies d'objets et de monuments modernes légendées comme telles ; pas de portrait fictif d’Ibn Firnas.
+- Les drapeaux sont affichés avec les caractères Unicode d’indication régionale ISO2 : rendu dépendant du système du visiteur. Les cartes nouvelles contiennent des repères de lecture indicatifs et pas de frontières historiques prétendument exactes.
+- Les chapitres enrichis sont français, avec titres et navigation EN ; la traduction éditoriale complète reste à faire. Le corpus reste progressif : l’index mondial n’est pas une validation de toutes ses entrées.

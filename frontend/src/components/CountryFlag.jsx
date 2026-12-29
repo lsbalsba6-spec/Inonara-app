@@ -1,0 +1,1 @@
+export default function CountryFlag({iso2,className=""}){const code=String(iso2||"").toUpperCase();if(!/^[A-Z]{2}$/.test(code))return null;const flag=String.fromCodePoint(...[...code].map(c=>127397+c.charCodeAt(0)));return <span aria-hidden="true" className={"inline-block shrink-0 leading-none "+className}>{flag}</span>}

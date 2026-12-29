@@ -5,6 +5,8 @@ import { useI18n } from "../i18n";
 import { localizedValue } from "../lib/contentSort";
 import localStories from "../data/localStories.json";
 import EditorialDossier from "../components/EditorialDossier";
+import ArchiveFigure from "../components/ArchiveFigure";
+import { ERA_EXHIBITS, MUSEUM_PHOTOS } from "../data/museumVisuals";
 const MODULE_STORIES={origins:["out-of-africa"],dispersal:["bantu-expansion-story","out-of-africa"],diaspora:["middle-passage","great-migration-us-story"],civilizations:["mansa-musa-hajj","trans-saharan-trade-story"],culture:["how-jazz-was-born"],impact:["great-migration-us-story","how-jazz-was-born"]};
 const FALLBACK={origins:["Origines humaines","Human origins"],civilizations:["Civilisations","Civilizations"],dispersal:["Circulations anciennes","Ancient dispersal"],diaspora:["Diasporas","Diasporas"],impact:["Héritages et influences","Legacy and impact"],culture:["Cultures","Cultures"],knowledge:["Savoirs","Knowledge"],migration:["Migrations","Migration"]};
 
@@ -24,12 +26,14 @@ const ModulePage = () => {
   }, [id]);
 
   const current=mod?.id===id?mod:{title:FALLBACK[id]?.[lang==="fr"?0:1]||id,era:"",blurb:""};
+  const exhibit=ERA_EXHIBITS[id];
+  const fr=lang==="fr";
   const storyIds=MODULE_STORIES[id]||[];
   const moduleStories=[...new Map([...localStories,...stories].map(s=>[s.id,s])).values()].filter(s=>storyIds.includes(s.id)||s.module_id===id);
 
-  const showCivs = id === "civilizations";
+  const showCivs = id === "civilizations" && civs.length>0;
   const showStories = moduleStories.length>0;
-  const showCulture = ["culture", "impact"].includes(id);
+  const showCulture = ["culture", "impact"].includes(id)&&culture.length>0;
 
   return (
     <div className="pt-32 pb-24 max-w-[1600px] mx-auto px-6 md:px-10" data-testid={`module-page-${id}`}>
@@ -40,7 +44,16 @@ const ModulePage = () => {
         <p className="overline mt-8 text-gold/80">Note: {localizedValue(current.tone_note,lang)}</p>
       )}
 
-      {id==="origins"&&<EditorialDossier dossierId="out-of-africa"/>}
+      {exhibit&&<>
+       <div className="grid lg:grid-cols-[1.15fr_1fr] gap-6 items-start mt-8">
+         <ArchiveFigure photo={MUSEUM_PHOTOS[exhibit.photo]} key={id}/>
+         <div className="p-5 border border-bone/10 rounded-xl mt-6 bg-[#17130f]" style={{borderTopColor:exhibit.accent}}>
+           <h2 className="font-serif text-2xl text-bone">{fr?"À découvrir dans cette salle":"Explore this gallery"}</h2>
+           <div className="mt-4 grid gap-2">{exhibit.links.map(([href,f,e])=><Link key={href} to={href} className="block border-b border-bone/10 py-3 text-bone hover:text-gold" style={{borderLeft:"2px solid "+exhibit.accent,paddingLeft:12}}>{fr?f:e} <span className="text-gold"> →</span></Link>)}</div>
+         </div>
+       </div>
+       <EditorialDossier key={id} dossierId={exhibit.dossier} accent={exhibit.accent}/>
+      </>}
       {id==="diaspora"&&<nav className="flex flex-wrap gap-3 mt-8"><Link className="text-gold underline" to="/countries">Pays et territoires</Link><Link className="text-gold underline" to="/diaspora">Communautés diasporiques</Link><Link className="text-gold underline" to="/people">Peuples</Link></nav>}
       {showCivs && (
         <div className="mt-16">

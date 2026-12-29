@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { fetchModules } from "../lib/api";
 import { useI18n } from "../i18n";
 import { AFROATLAS_LOGO } from "../lib/brand";
+import {ERA_EXHIBITS,MUSEUM_PHOTOS} from "../data/museumVisuals";
 
 const HERO = "https://static.prod-images.emergentagent.com/jobs/a030947e-7248-4eb4-a138-0bdb852bc956/images/93ff5b383007073565083c3bc14f190f580e257465262a1065ab0ed83a32cb37.png";
 const ARTIFACT = "https://static.prod-images.emergentagent.com/jobs/a030947e-7248-4eb4-a138-0bdb852bc956/images/cd856dce9d4cf5c71b306fa79ba1420d7d918092d25fc78b85217b73ddb7e2bc.png";
@@ -186,6 +187,7 @@ const Landing = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-8 lg:grid-cols-12 gap-6 auto-rows-[220px]">
           {displayModules.map((m, idx) => {
+            const exhibit=ERA_EXHIBITS[m.id];const photo=exhibit&&MUSEUM_PHOTOS[exhibit.photo];
             const layouts = [
               "md:col-span-5 lg:col-span-7 row-span-2",
               "md:col-span-3 lg:col-span-5 row-span-1",
@@ -203,18 +205,19 @@ const Landing = () => {
                 data-testid={`module-card-${m.id}`}
                 className={`museum-card relative overflow-hidden group ${layouts[idx % layouts.length]}`}
               >
-                <img src={moduleImage[m.id] || ARTIFACT} alt={m.title} className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-70 group-hover:scale-105 transition-all duration-1000" />
+                <img src={photo?.src || moduleImage[m.id] || ARTIFACT} loading="lazy" alt={photo?.caption || m.title} className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-70 group-hover:scale-105 transition-all duration-1000" />
                 <div className="absolute inset-0 bg-gradient-to-t from-ebony via-ebony/60 to-transparent" />
                 <div className="relative h-full p-6 flex flex-col justify-end">
-                  <p className="overline text-[0.65rem]">{m.era}</p>
+                  <p className="overline text-[0.65rem]" style={exhibit?{color:exhibit.accent}:undefined}>{m.era}</p>
                   <h3 className="font-serif text-2xl md:text-3xl text-bone mt-2 leading-tight">{m.title}</h3>
-                  <p className="text-bone/70 text-sm font-light mt-2 max-w-md line-clamp-2">{m.subtitle}</p>
+                  <p className="text-bone/70 text-sm font-light mt-2 max-w-md line-clamp-2">{m.subtitle}</p>{photo&&<p className="mt-2 text-[10px] text-bone/70 line-clamp-2">{photo.credit} · {photo.license}</p>}
                 </div>
               </Link>
             );
           })}
         </div>
 
+        <details className="mt-5 text-xs text-bone/60"><summary className="cursor-pointer text-gold">{lang==="fr"?"Crédits et licences des images des salles":"Gallery image credits and licenses"}</summary><ul className="mt-3 space-y-2">{Object.values(ERA_EXHIBITS).map(e=>{const p=MUSEUM_PHOTOS[e.photo];return <li key={e.dossier}>{p.caption} · {p.credit} · <a href={p.page} target="_blank" rel="noreferrer" className="underline text-gold">{lang==="fr"?"Notice":"Record"}</a> · <a href={p.licenseUrl} target="_blank" rel="noreferrer" className="underline">{p.license}</a></li>})}</ul></details>
         {!modulesReady && (
           <p className="sr-only" aria-live="polite">{t("common.loading")}</p>
         )}
@@ -271,9 +274,9 @@ const Landing = () => {
               {t("landing.storyMode.cta")} <ArrowRight size={14} />
             </Link>
           </div>
-          <div className="relative aspect-[4/3] overflow-hidden">
-            <img src={MALI} alt={explore.maliAlt} className="w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-tr from-ebony/60 to-transparent" />
+          <div className="relative overflow-hidden">
+            <img src={MUSEUM_PHOTOS.kilwa.src} alt={MUSEUM_PHOTOS.kilwa.caption} loading="lazy" className="w-full aspect-[4/3] object-contain bg-[#15110e]" />
+            <p className="text-xs text-bone/60 mt-2">{MUSEUM_PHOTOS.kilwa.caption} · {MUSEUM_PHOTOS.kilwa.credit} · <a className="text-gold underline" href={MUSEUM_PHOTOS.kilwa.page} target="_blank" rel="noreferrer">{lang==="fr"?"Notice":"Record"}</a> · <a className="underline" href={MUSEUM_PHOTOS.kilwa.licenseUrl} target="_blank" rel="noreferrer">{MUSEUM_PHOTOS.kilwa.license}</a></p>
           </div>
         </div>
       </section>

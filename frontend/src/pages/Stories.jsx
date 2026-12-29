@@ -1,3 +1,6 @@
+import ArchiveFigure from "../components/ArchiveFigure";
+import {MUSEUM_STORIES, MUSEUM_PHOTOS, NEW_STORY_POINTS} from "../data/museumVisuals";
+import {DOSSIERS} from "../data/editorialDossiers";
 import ThematicMap from "../components/ThematicMap";
 import EditorialDossier from "../components/EditorialDossier";
 import { STORY_POINTS } from "../data/thematicPlaces";
@@ -14,6 +17,8 @@ import { Translated } from "../lib/useTranslated";
 
 // Explicit starting periods for the original seed corpus. Negative = BCE.
 // Period order is distinct from geographic grouping of the map-based stories.
+const NEW_STORY_ENTRIES=MUSEUM_STORIES.map(s=>({...s, title:{fr:s.title_fr,en:s.title}, summary:{fr:s.summary_fr,en:s.summary}, era:{fr:s.era_fr,en:s.era}, image_url:MUSEUM_PHOTOS[s.photo].src}));
+const mergeStories=(remote=[])=>[...new Map([...localStories,...remote,...NEW_STORY_ENTRIES].map(s=>[s.id,s])).values()];
 const SEED_START = {
   "out-of-africa": -70000, "peopling-of-the-americas-story": -20000,
   "austronesian-expansion-story": -3000, "bantu-expansion-story": -1500,
@@ -37,7 +42,7 @@ function storyStart(story) {
 
 export const StoriesList = () => {
   const { t, lang } = useI18n();
-  const [stories, setStories] = useState(localStories);
+  const [stories, setStories] = useState(()=>mergeStories());
   const [sourceState, setSourceState] = useState("loading");
   const [query, setQuery] = useState("");
   useEffect(() => {
@@ -45,7 +50,7 @@ export const StoriesList = () => {
     fetchStories().then(items => {
       if (!active) return;
       if (Array.isArray(items) && items.length) {
-        setStories(items);
+        setStories(mergeStories(items));
         setSourceState("remote");
       } else setSourceState("local");
     }).catch(() => { if (active) setSourceState("local"); });
@@ -97,7 +102,7 @@ export const StoriesList = () => {
       <div className="grid md:grid-cols-2 gap-6 mt-8">
         {visible.map((s) => (
           <Link key={s.id} to={`/story/${s.id}`} data-testid={`story-card-${s.id}`} className="museum-card overflow-hidden group block">
-            <SmartImage src={s.image_url} wikipediaTitle={s.wikipedia_title} alt={s.title} wrapperClassName="aspect-[16/9]" className="h-full w-full object-cover opacity-70 transition duration-700 group-hover:scale-105 group-hover:opacity-90" credit={localizedValue(s.image_credit, lang)} sourceUrl={s.image_source_url} />
+            <SmartImage src={s.image_url} wikipediaTitle={s.wikipedia_title} alt={localizedValue(s.title,lang)} wrapperClassName="aspect-[16/9]" className="h-full w-full object-cover opacity-70 transition duration-700 group-hover:scale-105 group-hover:opacity-90" credit={s.photo?MUSEUM_PHOTOS[s.photo].credit+" · "+MUSEUM_PHOTOS[s.photo].license:localizedValue(s.image_credit, lang)} sourceUrl={s.photo?MUSEUM_PHOTOS[s.photo].page:s.image_source_url} />
             <div className="p-8">
               <div className="flex items-center gap-2 text-gold"><BookOpen size={14} /><Translated as="span" className="overline text-[0.65rem]">{s.era || ""}</Translated></div>
               <Translated as="h3" className="font-serif text-3xl text-bone mt-4 group-hover:text-gold transition-colors">{s.title || ""}</Translated>
@@ -142,9 +147,20 @@ const StorySource = ({ source, lang }) => {
 
 export const StoryDetail = () => {
   const { id } = useParams();
-  return MEMORY_TRAILS[id] ? <MemoryTrail key={id} id={id} /> : <ExistingStoryDetail key={id} />;
+  const newStory=NEW_STORY_ENTRIES.find(e=>e.id===id);
+  return newStory?<MuseumStoryDetail key={id} story={newStory}/>:MEMORY_TRAILS[id] ? <MemoryTrail key={id} id={id} /> : <ExistingStoryDetail key={id} />;
 };
 
+const MuseumStoryDetail=({story})=>{
+ const {lang}=useI18n(),fr=lang==="fr";const photo=MUSEUM_PHOTOS[story.photo];
+ return <main className="pt-28 pb-20 max-w-4xl mx-auto px-6" data-testid={"museum-story-"+story.id}>
+ <Link to="/stories" className="inline-flex gap-2 items-center text-gold text-xs uppercase tracking-widest"><ArrowLeft size={16}/>{fr?"Tous les récits":"All stories"}</Link>
+ <p className="overline mt-6">{localizedValue(story.era,lang)}</p><h1 className="font-serif text-4xl md:text-5xl text-bone mt-3">{localizedValue(story.title,lang)}</h1>
+ <p className="mt-5 text-bone/75 leading-relaxed">{localizedValue(story.summary,lang)}</p>
+ <ArchiveFigure photo={photo}/>
+ <EditorialDossier dossierId={story.id} hideHeader accent="#7caeae" narrativePoints={NEW_STORY_POINTS[story.id]}/>
+ </main>
+};
 const ExistingStoryDetail = () => {
   const { t, lang } = useI18n();
   const { id } = useParams();
@@ -161,11 +177,14 @@ const ExistingStoryDetail = () => {
   if (!s) return <div className="pt-32 text-center text-bone/40 overline">{t("common.loading")}</div>;
   const chapters = Array.isArray(s.chapters) ? s.chapters : [];
   const imageCredit = localizedValue(s.image_credit, lang);
+  const extendedId=id==="mansa-musa-hajj"?"mansa-story":id==="great-migration-us-story"?"great-migration-story":id;
+  const extended=Boolean(DOSSIERS[extendedId]);
+  const photoKey={"out-of-africa":"origin","middle-passage":"valongo","how-jazz-was-born":"jazz","great-migration-us-story":"great"}[id];
 
   return (
     <div className="pt-32 pb-24 max-w-5xl mx-auto px-6" data-testid="story-detail">
       <Link to="/stories" className="text-bone/60 hover:text-gold text-xs uppercase tracking-[0.2em] flex items-center gap-2" data-testid="back-to-stories"><ArrowLeft size={14} /> {t("common.back.stories")}</Link>
-      <SmartImage src={s.image_url} wikipediaTitle={s.wikipedia_title} alt={s.title} wrapperClassName="mt-8 aspect-[16/9] rounded-2xl" className="h-full w-full object-cover" credit={imageCredit} sourceUrl={s.image_source_url} />
+      {photoKey?<ArchiveFigure photo={MUSEUM_PHOTOS[photoKey]}/>:<SmartImage src={s.image_url} wikipediaTitle={s.wikipedia_title} alt={s.title} wrapperClassName="mt-8 aspect-[16/9] rounded-2xl" className="h-full w-full object-cover" credit={imageCredit} sourceUrl={s.image_source_url} />}
       <Translated as="p" className="overline mt-8">{s.era || ""}</Translated>
       <Translated as="h1" className="font-serif text-5xl text-bone mt-3 leading-tight">{s.title || ""}</Translated>
       <Translated as="p" className="text-bone/70 mt-6 text-lg font-light leading-relaxed">{s.summary || ""}</Translated>
@@ -176,7 +195,8 @@ const ExistingStoryDetail = () => {
         <Link to="/civilizations" className="rounded-xl border border-bone/10 p-5 transition hover:border-gold/40"><p className="overline">{t("stories.detail.contexts.label")}</p><p className="mt-2 font-serif text-lg text-bone">{t("stories.detail.contexts.title")}</p></Link>
       </section>
 
-      <div className={STORY_POINTS[id]?"lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-8 lg:items-start":""}>
+      {extended&&<EditorialDossier dossierId={extendedId} narrativePoints={NEW_STORY_POINTS[id]||STORY_POINTS[id]||[]} accent="#7caeae"/>}
+      {extended?<details className="mt-12 border border-bone/10 rounded-xl p-5"><summary className="cursor-pointer text-gold">{lang==="fr"?"Version courte d’origine et ses chapitres":"Original short version and chapters"}</summary><div className="mt-6 space-y-6">{chapters.map((ch,i)=><article key={i}><Translated as="h3" className="font-serif text-2xl text-bone">{ch.heading||""}</Translated><Translated as="p" className="text-bone/75 leading-relaxed mt-3">{ch.body||""}</Translated></article>)}</div></details>:<div className={STORY_POINTS[id]?"lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-8 lg:items-start":""}>
       {STORY_POINTS[id]&&<div className="lg:sticky lg:top-16 bg-ebony rounded-xl mt-10 py-2"><div className="flex flex-wrap gap-2">{STORY_POINTS[id].map((p,i)=><button key={p.id} onClick={()=>{setChapter(i);document.querySelector('[data-narrative-index="'+i+'"]')?.scrollIntoView({block:"center"});}} className={"text-xs px-3 py-2 border rounded "+(chapter===i?"border-gold text-gold":"border-bone/20 text-bone/60")}>{p.name}</button>)}</div><ThematicMap title={lang==="fr"?"Carte narrative":"Narrative map"} points={STORY_POINTS[id]} focus={STORY_POINTS[id][chapter]} note={lang==="fr"?"Repères associés aux chapitres, pas un trajet exact. La carte suit le chapitre lu.":"Chapter reference locations, not exact itineraries. The map follows the chapter being read."}/></div>}
       <div className="mt-16 space-y-14">
         {chapters.map((ch, i) => (
@@ -189,8 +209,7 @@ const ExistingStoryDetail = () => {
         ))}
       </div>
 
-      </div>
-      <EditorialDossier dossierId={id==="mansa-musa-hajj"?"mansa-story":id==="great-migration-us-story"?"great-migration-story":id}/>
+      </div>}
       {(imageCredit || s.image_source_url) && (
         <section className="mt-16 border-t border-[#2A2421] pt-10">
           <p className="overline text-gold">{t("stories.visualDocs")}</p>

@@ -1,3 +1,7 @@
+import { useState, useEffect } from "react";
+import ArchiveFigure from "./ArchiveFigure";
+import { MUSEUM_PHOTOS } from "../data/museumVisuals";
+import ThematicMap from "./ThematicMap";
 import { Link } from "react-router-dom";
 import { useI18n } from "../i18n";
 import { DOSSIERS } from "../data/editorialDossiers";
@@ -17,6 +21,7 @@ const archiveImages={
 archiveImages["lope-story"]=archiveImages.GA;
 archiveImages["parks-story"]=archiveImages["rosa-parks"];
 archiveImages["mansa-story"]=archiveImages.mali;
+const CHAPTER_PHOTOS={BR:{0:"valongo",2:"capoeira"},US:{2:"great",4:"jazz"},"african-american":{1:"great",2:"jazz"},"great-migration-story":{1:"great"}};
 function RichText({text}){
  return text.split(/(\[[^\]]+\]\(\/[^)]+\)|\*\*[^*]+\*\*)/g).map((part,i)=>{
   const m=part.match(/^\[([^\]]+)\]\((\/[^)]+)\)$/);
@@ -29,20 +34,40 @@ function ReferenceList({refs}){
   {meta?<><p className="text-xs uppercase tracking-wider text-gold/80">{meta[0]}</p><a href={url} target="_blank" rel="noreferrer" className="block text-bone/90 font-medium underline underline-offset-4 hover:text-gold">{meta[2]}</a><p className="text-xs leading-relaxed text-bone/65 mt-1">{meta[1]} · {meta[3]}{meta[4]?" · "+meta[4]:""}</p></>:<a href={url} target="_blank" rel="noreferrer" className="underline underline-offset-4">{label}</a>}
  </li>)}</ol>
 }
-export default function EditorialDossier({dossierId,hideHeader=false}){
- const {lang}=useI18n();const d=DOSSIERS[dossierId];if(!d)return null;const bibliography=[...new Map(d.chapters.flatMap(c=>c.sources).map(s=>[s[1],s])).values()];
+export default function EditorialDossier({dossierId,hideHeader=false,accent="#d4af37",narrativePoints=[]}){
+ const {lang}=useI18n(),fr=lang==="fr";const d=DOSSIERS[dossierId];const [mode,setMode]=useState("continuous");const [chapter,setChapter]=useState(0);
+ useEffect(()=>{setChapter(0);setMode("continuous");},[dossierId]);
+ const count=d?.chapters.length||0;
+ useEffect(()=>{if(mode!=="continuous"||!narrativePoints.length||typeof IntersectionObserver==="undefined")return;const observer=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)setChapter(Number(e.target.dataset.exhibitIndex));},{rootMargin:"-25% 0px -50% 0px"});document.querySelectorAll('[data-exhibit-dossier="'+dossierId+'"]').forEach(el=>observer.observe(el));return()=>observer.disconnect();},[dossierId,mode,narrativePoints,count]);
+ useEffect(()=>{if(mode==="guided")document.getElementById("dossier-"+dossierId+"-"+chapter)?.scrollIntoView({block:"start",behavior:"auto"});},[dossierId,chapter,mode]);
+ if(!d)return null;
+ const active=Math.max(0,Math.min(count-1,chapter));
+ const introPhoto=archiveImages[dossierId]||((dossierId==="out-of-africa")?MUSEUM_PHOTOS.origin:null);
+ const move=(index)=>{setChapter(index);if(mode==="continuous")document.getElementById("dossier-"+dossierId+"-"+index)?.scrollIntoView({block:"start",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});};
+ const photoFor=(c,i)=>MUSEUM_PHOTOS[c.photo||CHAPTER_PHOTOS[dossierId]?.[i]];
+ const bibliography=[...new Map(d.chapters.flatMap(c=>c.sources).map(s=>[s[1],s])).values()];
  return <section className="mt-14 border-t border-gold/20 pt-10" data-testid={"editorial-"+dossierId}>
   {!hideHeader&&<><p className="overline text-gold">{lang==="fr"?"Dossier documentaire":"Research dossier"}</p>
   <h2 className="font-serif text-4xl text-bone mt-3">{lang==="fr"?d.title:d.en}</h2></>}
   {lang!=="fr"&&<p className="text-sm text-bone/55 mt-3">This extended chapter is currently available in French; English editorial translation is pending.</p>}
-  {archiveImages[dossierId]&&<figure className="mt-6 rounded-xl border border-bone/10 p-3"><img loading="lazy" decoding="async" src={archiveImages[dossierId].src} alt={archiveImages[dossierId].caption} className="w-full max-h-[440px] object-contain"/><figcaption className="text-xs text-bone/60 mt-3">{archiveImages[dossierId].caption} · <a className="text-gold underline" href={archiveImages[dossierId].page} target="_blank" rel="noreferrer">Notice</a> · <a className="underline" href={archiveImages[dossierId].licenseUrl} target="_blank" rel="noreferrer">{archiveImages[dossierId].license}</a></figcaption></figure>}
-  <nav className="mt-6 flex flex-wrap gap-2" aria-label="Chapitres">{d.chapters.map((c,i)=><a key={i} href={"#dossier-"+dossierId+"-"+i} className="rounded-full border border-bone/15 px-3 py-2 text-xs text-gold/90">{c.title}</a>)}</nav>
-  <div className="space-y-12 mt-10" lang="fr">{d.chapters.map((c,i)=><article key={i} id={"dossier-"+dossierId+"-"+i} className="scroll-mt-24">
-   <h3 className="font-serif text-2xl md:text-3xl text-gold">{c.title}</h3>
+  {introPhoto&&<ArchiveFigure key={dossierId+"-intro"} photo={introPhoto}/>}
+  <div className="mt-7 border border-bone/10 rounded-xl p-4 bg-[#14110e]" style={{borderTopColor:accent}}>
+   <div className="flex flex-wrap justify-between items-center gap-3"><span className="text-sm text-bone/80">{count} {fr?"chapitres":"chapters"}{mode==="guided"?" · "+(active+1)+"/"+count:""}</span><div className="flex flex-wrap gap-2">
+   <button type="button" aria-pressed={mode==="continuous"} onClick={()=>setMode("continuous")} className={"rounded-full px-4 py-2 text-xs border "+(mode==="continuous"?"border-gold text-gold":"border-bone/20 text-bone/70")}>{fr?"Lecture continue":"Continuous reading"}</button>
+   <button type="button" aria-pressed={mode==="guided"} onClick={()=>{setMode("guided");setChapter(0);}} className={"rounded-full px-4 py-2 text-xs border "+(mode==="guided"?"border-gold text-gold":"border-bone/20 text-bone/70")}>{fr?"Visite guidée":"Guided visit"}</button></div></div>
+   {mode==="guided"&&<div className="w-full rounded-full bg-bone/10 h-1.5 mt-4" role="progressbar" aria-label={fr?"Progression du parcours":"Visit progress"} aria-valuenow={active+1} aria-valuemin={1} aria-valuemax={count}><div className="h-full rounded-full transition-[width] motion-reduce:transition-none" style={{background:accent,width:((active+1)/count*100)+"%"}}/></div>}
+  </div>
+  {narrativePoints.length>0&&<ThematicMap title={fr?"Carte du récit":"Story map"} points={narrativePoints} focus={narrativePoints[Math.min(active,narrativePoints.length-1)]} note={fr?"Repères des étapes de lecture sur un fond actuel ; aucun itinéraire exact n’est affirmé.":"Chapter reference locations on a current map, not an exact itinerary."}/>}
+
+  <nav className="mt-6 flex flex-wrap gap-2" aria-label="Chapitres">{d.chapters.map((c,i)=><button type="button" key={i} onClick={()=>move(i)} aria-current={mode==="guided"&&active===i?"step":undefined} className={"text-left rounded-full border px-3 py-2 text-xs "+(mode==="guided"&&active===i?"border-gold text-gold":"border-bone/15 text-gold/90")}>{c.title}</button>)}</nav>
+  <div className="space-y-12 mt-10" lang="fr">{d.chapters.map((c,i)=>(mode==="continuous"||i===active)&&<article key={i} id={"dossier-"+dossierId+"-"+i} data-exhibit-dossier={dossierId} data-exhibit-index={i} className="scroll-mt-24">
+   <h3 className="font-serif text-2xl md:text-3xl" style={{color:accent}}>{c.title}</h3>
    {c.body.map((p,j)=><p key={j} className="text-bone/80 leading-8 mt-4"><RichText text={p}/></p>)}
+   {photoFor(c,i)&&<ArchiveFigure key={dossierId+"-"+i} photo={photoFor(c,i)}/>}
    {c.visual&&<aside className="rounded-xl border border-gold/20 bg-gold/5 p-5 mt-5"><p className="overline text-gold">{c.visual.label}</p><div className="flex flex-wrap gap-3 mt-4">{c.visual.items.map((item,k)=><span key={k} className="rounded border border-gold/20 px-3 py-2 text-sm text-bone/80">{item}</span>)}</div>{c.visual.link&&<Link to={c.visual.link} className="inline-block text-gold mt-4 text-sm">Explorer le dossier associé →</Link>}{c.visual.external&&<a href={c.visual.external} target="_blank" rel="noreferrer" className="inline-block text-gold mt-4 text-sm">Consulter la source originale →</a>}</aside>}
    <details className="text-sm text-bone/60 mt-5"><summary className="cursor-pointer text-gold/90">Sources du chapitre</summary><ReferenceList refs={c.sources}/></details>
   </article>)}</div>
+  {mode==="guided"&&<div className="mt-8 flex items-center justify-between gap-3"><button type="button" disabled={active===0} className="border border-gold/30 px-4 py-3 text-gold disabled:opacity-40" onClick={()=>move(active-1)}>{fr?"← Précédent":"← Previous"}</button><button type="button" disabled={active===count-1} className="bg-gold text-ebony px-4 py-3 disabled:opacity-40" onClick={()=>move(active+1)}>{fr?"Suivant →":"Next →"}</button></div>}
   <section className="mt-12 border-t border-gold/20 pt-8" lang="fr" aria-label="Bibliographie">
     <h3 className="font-serif text-2xl text-gold">Bibliographie et ressources documentaires</h3>
     <p className="text-sm text-bone/65 mt-3">Les titres d’origine et liens vers les publications permettent de vérifier le récit. Les dates d’inscription patrimoniale et dates d’objets ne sont pas des dates de publication.</p>

@@ -1,4 +1,6 @@
 import { EditorialCollection, EditorialTopicPage, hasEditorialTopic } from "../components/EditorialCollection";
+import {MUSEUM_DETAIL_MAPS,MUSEUM_PHOTOS} from "../data/museumVisuals";
+import {DOSSIERS} from "../data/editorialDossiers";
 import EditorialDossier from "../components/EditorialDossier";
 import { useEffect, useState, useMemo } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
@@ -160,6 +162,7 @@ export const FigureDetail = () => {
   const tEra = useTranslated(f?.era || "");
   const tRegion = useTranslated(f?.region || "");
   const tCredit = useTranslated(f?.image_credit || "");
+  if(!f&&DOSSIERS[id]&&MUSEUM_DETAIL_MAPS[id])return <EditorialTopicPage module="figures" id={id}/>;
   if (!f) return <div className="pt-32 text-center text-bone/40 overline">{t("common.loading")}</div>;
 
   const name = displayValue(f.name, tName, lang);
@@ -173,7 +176,7 @@ export const FigureDetail = () => {
   return (
     <div data-testid="figure-detail">
       <div className="relative h-[60vh] min-h-[440px] overflow-hidden">
-        <SmartImage src={f.image_url} wikipediaTitle={f.wikipedia_title} alt={name} wrapperClassName="absolute inset-0" className="h-full w-full object-cover animate-slow-zoom" credit={credit} sourceUrl={f.image_source_url} />
+        {id!=="abbas-ibn-firnas"&&<SmartImage src={id==="louis-armstrong"?MUSEUM_PHOTOS.jazz.src:f.image_url} wikipediaTitle={id==="louis-armstrong"?undefined:f.wikipedia_title} alt={name} wrapperClassName="absolute inset-0" className="h-full w-full object-cover animate-slow-zoom" credit={id==="louis-armstrong"?MUSEUM_PHOTOS.jazz.credit+" · "+MUSEUM_PHOTOS.jazz.license:credit} sourceUrl={id==="louis-armstrong"?MUSEUM_PHOTOS.jazz.page:f.image_source_url} />}
         <div className="absolute inset-0 bg-gradient-to-t from-ebony via-ebony/60 to-ebony/30" />
         <div className="relative max-w-[1400px] mx-auto px-6 md:px-10 h-full flex flex-col justify-end pb-14">
           <Link to="/figures" className="text-bone/60 hover:text-gold text-xs uppercase tracking-[0.2em] flex items-center gap-2 mb-6" data-testid="back-to-figures">

@@ -1,3 +1,4 @@
+import {MUSEUM_PHOTOS,MUSEUM_DETAIL_MAPS} from "../data/museumVisuals";
 import { Link } from "react-router-dom";
 import { useI18n } from "../i18n";
 import { DOSSIERS } from "../data/editorialDossiers";
@@ -7,12 +8,13 @@ import ThematicMap from "./ThematicMap";
 
 const MODULES={
  people:{title:["Peuples","Peoples"],topics:["fang","vili"]},
- civilizations:{title:["Civilisations","Civilizations"],topics:["kingdom-kongo","mali"]},
- figures:{title:["Personnalités","Figures"],topics:["njinga-mbandi","rosa-parks"]},
- culture:{title:["Culture","Culture"],topics:["congolese-rumba","soul-food"]},
+ civilizations:{title:["Civilisations","Civilizations"],topics:["kingdom-kongo","mali","egypt","lunda-empire"]},
+ figures:{title:["Personnalités","Figures"],topics:["njinga-mbandi","rosa-parks","louis-armstrong","abbas-ibn-firnas"]},
+ culture:{title:["Culture","Culture"],topics:["congolese-rumba","soul-food","capoeira"]},
  diaspora:{title:["Diasporas","Diasporas"],topics:["african-american","fernandinos"]},
 };
 const KEYWORDS={
+ egypt:"Égypte ancienne Ancient Egypt Nile Nil Giza Gizeh", "lunda-empire":"Lunda empire Angola RDC Congo Zambie", "louis-armstrong":"Louis Armstrong jazz trompette", "abbas-ibn-firnas":"Abbas ibn Firnas Cordoue Cordoba al Andalus aviation", capoeira:"Capoeira Brésil Brazil Bahia Salvador roda",
  "vili":"Congo Brazzaville Loango Kouilou Kongo Gabon",
  "fang":"Gabon Cameroun Guinée équatoriale Afrique centrale",
  "kingdom-kongo":"Kongo Congo Brazzaville Kinshasa Angola Mbanza Kongo royaume kingdom",
@@ -34,11 +36,11 @@ export function EditorialCollection({module,query=""}){
  if(!topics.length)return null;
  return <section className="mt-9" aria-label={fr?"Dossiers documentaires":"Research dossiers"}>
   <h2 className="font-serif text-2xl text-bone mb-4">{fr?"Dossiers documentaires":"Research dossiers"}</h2>
-  <div className="grid gap-4 sm:grid-cols-2">{topics.map(id=><Link key={id} to={"/"+module+"?topic="+id} className="museum-card block p-5 group hover:border-gold/50 transition-colors"><h3 className="font-serif text-2xl text-bone group-hover:text-gold">{fr?DOSSIERS[id].title:DOSSIERS[id].en}</h3><p className="mt-2 text-xs text-bone/60">{DOSSIERS[id].chapters.length} {fr?"chapitres · Sources bibliographiques":"chapters · Bibliography"}</p><span className="inline-block mt-4 text-xs text-gold">{fr?"Explorer le dossier":"Explore dossier"} →</span></Link>)}</div>
+  <div className="grid gap-4 sm:grid-cols-2">{topics.map(id=><Link key={id} to={"/"+module+"?topic="+id} className="museum-card block p-5 group hover:border-gold/50 transition-colors">{DOSSIERS[id].chapters.find(ch=>ch.photo)?.photo&&<img src={MUSEUM_PHOTOS[DOSSIERS[id].chapters.find(ch=>ch.photo).photo]?.src} alt={MUSEUM_PHOTOS[DOSSIERS[id].chapters.find(ch=>ch.photo).photo]?.caption||""} loading="lazy" className="w-full aspect-[16/9] object-contain bg-[#14110e] mb-3 rounded"/>}<h3 className="font-serif text-2xl text-bone group-hover:text-gold">{fr?DOSSIERS[id].title:DOSSIERS[id].en}</h3><p className="mt-2 text-xs text-bone/60">{DOSSIERS[id].chapters.length} {fr?"chapitres · Sources bibliographiques":"chapters · Bibliography"}</p><span className="inline-block mt-4 text-xs text-gold">{fr?"Explorer le dossier":"Explore dossier"} →</span></Link>)}</div>
  </section>
 }
 export function EditorialTopicPage({module,id}){
- const {lang}=useI18n();const fr=lang==="fr",d=DOSSIERS[id],m=MODULES[module],map=EDITORIAL_MAPS[id];
+ const {lang}=useI18n();const fr=lang==="fr",d=DOSSIERS[id],m=MODULES[module],map=EDITORIAL_MAPS[id]||MUSEUM_DETAIL_MAPS[id];
  if(!d||!m)return null;
  const notes={
   vili:fr?"Repères régionaux sur la côte de Loango et du Chiloango. Les points ne définissent pas un territoire vili exclusif, ni des villages précisément inventoriés.":"Regional reference points; no exclusive ethnic boundaries or comprehensive village inventory.",
