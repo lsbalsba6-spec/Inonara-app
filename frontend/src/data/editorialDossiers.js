@@ -247,3 +247,62 @@ export const DOSSIERS=enrichCentral({
  ],["food","great"])
  ]}
 });
+
+const englishChapters = {
+  "IN": [
+    [
+      "Sea routes before the Atlantic crossings",
+      "East Africa, Arabia and the Indian subcontinent have long been in contact across the Indian Ocean. Merchants, sailors and soldiers travelled these waters, as did people subjected to forced labour and enslavement. An Atlantic model alone cannot account for their different circumstances or the uneven records of their departures.",
+      "Court records and paintings from the Deccan reveal people of African origin in widely different positions. The terms Habshi and Sidi changed meaning across places, periods and sources. Neither denotes a single origin or an unchanging community. See [Africans at the courts of the Deccan](/diaspora?topic=deccan)."
+    ],
+    [
+      "Malik Ambar at the Deccan courts",
+      "Born in what is now Ethiopia, Malik Ambar (1548–1626) was enslaved before rising to political and military authority in the Ahmadnagar sultanate. His career shows the possibilities of social mobility in some court circles, alongside the violence of slavery.",
+      "His portrait and those of figures such as Ikhlas Khan raise questions about power, representation and identity. The Metropolitan Museum catalogue places these lives among intersecting artistic traditions through Deccan paintings, textiles, architecture and objects."
+    ],
+    [
+      "Siddi communities today",
+      "Siddi and Habshi communities live in Gujarat, Karnataka, Maharashtra and Telangana, among other places. Families developed traditions, social networks and memories in dialogue with local environments. An account limited to ancestry would erase their citizenship, contemporary experiences and place in Indian history.",
+      "Oral histories are crucial. Anisha Padma studies community memories in Hyderabad. A 2011 genetic study examines ancestry in specific samples. It cannot define cultural identity or serve as a census. The cities on the map indicate documented places, without drawing ethnic boundaries."
+    ]
+  ],
+  "fernandinos": [
+    [
+      "A community shaped by regional connections",
+      "The name Fernandinos is associated with Creole communities on Bioko, formerly Fernando Po. People, goods and practices circulated between Freetown and the island in an Atlantic world shaped by the slave trade and the emergence of communities of freed people and merchants.",
+      "Families with different histories settled in port and trading communities. The Bubi and other islanders have their own distinct, interconnected histories."
+    ],
+    [
+      "Pichi and the memory of multilingualism",
+      "Kofi Yakpo examines how language contact reshaped Pichi on Bioko. Its historical relationships with Sierra Leone Krio, neighbouring languages and Spanish show how speakers continually shape Creole languages.",
+      "The map marks Freetown and Malabo, once called Clarence and later Santa Isabel. Maritime connections alone cannot establish a family itinerary or ancestry. Family testimony, language and belonging each offer different evidence."
+    ],
+    [
+      "Colonial rule and memory on Bioko today",
+      "Changes in the island economy and colonial administration reshaped social and linguistic relations. Regional history and linguistics help explain these changes, but cannot decide who identifies as Fernandino today.",
+      "The [Equatorial Guinea dossier](/country/equatorial-guinea) places these memories in a wider island and mainland context. Family accounts and local archives are essential for tracing individual lives today."
+    ]
+  ],
+  "african-american": [
+    [
+      "Many origins, difficult records",
+      "African American histories are diverse and deeply rooted in the history of the United States. Shipping data, named records and family traditions can be read together. A port of embarkation, a name recorded by a merchant and a first language each tell us different things.",
+      "African Origins traces Atlantic crossings, while Oceans of Kinfolk documents forced movement within the United States. Maps must distinguish these movements. Sharing records and tracing family histories can restore names to people once left anonymous."
+    ],
+    [
+      "The Great Migration through family histories",
+      "Cities in the North and West brought together families from different regions. Newspapers, employers, religious communities and relatives who had already moved sometimes helped people leave. Work, housing and social networks changed while cultural and family ties with the South endured.",
+      "The [Great Migration](/story/great-migration-us-story) reshaped the geography of African American culture. Neighbourhoods, arts scenes and political institutions grew alongside new forms of segregation. Comparisons between cities must consider opportunities and constraints together."
+    ],
+    [
+      "Passing on traditions, creating and organising",
+      "Recipes, music and community organisations transmit traditions that have changed over time. [Soul food](/culture?topic=soul-food) tells a story of available ingredients, kitchen labour, cultural reclamation and family memory.",
+      "[Rosa Parks](/figures?topic=rosa-parks) and many other activists connect individual memories to institutional change. The [United States dossier](/country/united-states) offers further political and geographical context."
+    ]
+  ]
+};
+Object.entries(englishChapters).forEach(([id,rows])=>rows.forEach(([titleEn,...bodyEn],i)=>{
+ Object.assign(DOSSIERS[id].chapters[i],{titleEn,bodyEn});
+}));
+DOSSIERS.IN.chapters[1].visualEn={...DOSSIERS.IN.chapters[1].visual,label:"Explore the archive",items:["Ahmadnagar","Bijapur","Malik Ambar","Court painting"]};
+DOSSIERS.IN.chapters[0].body.push("Voir aussi [Les Africains à la cour du Deccan](/diaspora?topic=deccan).");

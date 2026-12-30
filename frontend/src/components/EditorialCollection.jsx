@@ -1,4 +1,5 @@
 import {MUSEUM_PHOTOS,MUSEUM_DETAIL_MAPS} from "../data/museumVisuals";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useI18n } from "../i18n";
 import { DOSSIERS } from "../data/editorialDossiers";
@@ -39,6 +40,7 @@ export function EditorialCollection({module,query=""}){
  const topics=m.topics.filter(id=>DOSSIERS[id]&&(!q||normalize([DOSSIERS[id].title,DOSSIERS[id].en,KEYWORDS[id]].join(" ")).includes(q)))
   .sort((a,b)=>(fr?DOSSIERS[a].title:DOSSIERS[a].en).localeCompare(fr?DOSSIERS[b].title:DOSSIERS[b].en,fr?"fr":"en"));
  if(!topics.length)return null;
+ if(module==="diaspora")return <Constellation topics={[...new Set(topics)]} fr={fr}/>;
  return <section className="mt-9" aria-label={fr?"Dossiers documentaires":"Research dossiers"}>
   <h2 className="font-serif text-2xl text-bone mb-4">{fr?"Dossiers documentaires":"Research dossiers"}</h2>
   <div className="grid gap-4 sm:grid-cols-2">{topics.map(id=><Link key={id} to={"/"+module+"?topic="+id} className="museum-card block p-5 group hover:border-gold/50 transition-colors">{DOSSIERS[id].chapters.find(ch=>ch.photo)?.photo&&<img src={MUSEUM_PHOTOS[DOSSIERS[id].chapters.find(ch=>ch.photo).photo]?.src} alt={MUSEUM_PHOTOS[DOSSIERS[id].chapters.find(ch=>ch.photo).photo]?.caption||""} loading="lazy" className="w-full aspect-[16/9] object-contain bg-[#14110e] mb-3 rounded"/>}<h3 className="font-serif text-2xl text-bone group-hover:text-gold">{fr?DOSSIERS[id].title:DOSSIERS[id].en}</h3><p className="mt-2 text-xs text-bone/60">{DOSSIERS[id].chapters.length} {fr?"chapitres · Sources bibliographiques":"chapters · Bibliography"}</p><span className="inline-block mt-4 text-xs text-gold">{fr?"Explorer le dossier":"Explore dossier"} →</span></Link>)}</div>
@@ -61,4 +63,33 @@ export function EditorialTopicPage({module,id}){
    {map&&<ThematicMap key={id} title={fr?"Carte des repères documentés":"Documented reference map"} points={map.points} routes={map.routes||[]} note={notes[id]} />}
    <EditorialDossier dossierId={id} hideHeader/>
  </main>
+}
+
+const labels={aguda:"Ouidah",fernandinos:"Bioko","trelawny-freetown":"Freetown",windrush:"Tilbury",melbourne:"Melbourne",deccan:"Deccan",ernestina:"Ernestina","african-american":"USA"};
+const positions=[[19,12],[75,12],[18,37],[82,37],[18,63],[82,63],[25,88],[74,88]];
+function Constellation({topics,fr}){
+ const [chosen,setChosen]=useState("trelawny-freetown");
+ const [plain,setPlain]=useState(false);
+ const current=topics.includes(chosen)?chosen:topics[0];
+ const d=DOSSIERS[current];
+ const title=id=>fr?DOSSIERS[id].title:DOSSIERS[id].en;
+ return <section className="mt-5 text-bone">
+ <div className="flex justify-between items-center gap-2"><h2 className="font-serif text-2xl">{fr?"Dossiers":"Research dossiers"} · {topics.length}</h2>
+ <button className="text-gold text-sm py-3" onClick={()=>setPlain(!plain)}>{plain?(fr?"Réseau":"Network"):(fr?"Liste":"List")}</button></div>
+ {plain?topics.map(id=><Link key={id} className="block border-b border-bone/15 py-4 hover:text-gold" to={"/diaspora?topic="+id}>{title(id)} ↗</Link>):
+ <div className="grid md:grid-cols-2 bg-[#0b1017] border border-bone/15 rounded-2xl overflow-hidden">
+ <div className="relative h-64 md:h-80" style={{background:"radial-gradient(ellipse,#344c61 0%,#111e2c 24%,#080c12 74%)"}}>
+ <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 w-full h-full" aria-hidden="true">
+ {Array.from({length:94},(_,i)=><circle key={i} cx={(i*37.41)%100} cy={(i*i*3.77)%100} r={i%3===0?.34:.17} fill="#b9ddff" opacity=".55"/>)}
+ {topics.map((id,i)=>{const [x,y]=positions[i];return <g key={id} stroke={id===current?"#ffe09b":"#abd8ff"} fill="none">{[-6,0,6].map(a=><path key={a} d={"M50 50 Q"+(x+a)+" 50 "+x+" "+y} strokeWidth={id===current?.35:.18} opacity={a?.42:1}/>)}</g>})}
+ <circle cx="50" cy="50" r="7" stroke="#e6c482" strokeWidth=".3" fill="#121821"/><circle cx="50" cy="50" r="2" fill="#ffe2aa"/>
+ </svg>
+ {topics.map((id,i)=><button key={id} aria-label={title(id)} aria-pressed={id===current} onClick={()=>setChosen(id)} style={{left:positions[i][0]+"%",top:positions[i][1]+"%",transform:"translate(-50%,-50%)"}} className="absolute py-3 text-xs"><span className={"px-2 py-1 rounded-full border transition-colors "+(id===current?"bg-[#f6dc9a] text-black border-gold":"border-white/30 bg-[#101b28] text-white")}>{labels[id]}</span></button>)}
+ </div>
+ <div className="p-5 self-center" aria-live="polite">
+ <p className="text-xs text-bone/70">{fr?"Choisis un point pour ouvrir son dossier.":"Select a node to preview a dossier."}</p>
+ <h3 className="font-serif text-2xl mt-3">{title(current)}</h3>
+ <p className="text-bone/75 text-sm mt-3">{d.chapters.map(c=>fr?c.title:c.titleEn).filter(Boolean).join(" · ")}</p>
+ <Link to={"/diaspora?topic="+current} className="inline-block text-gold pt-4">{fr?"Lire le dossier":"Read dossier"} →</Link></div></div>}
+ </section>
 }

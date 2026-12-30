@@ -1,50 +1,47 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useI18n } from "../i18n";
 import { fetchFiguresTimeline } from "../lib/api";
-import { searchableText } from "../lib/contentSort";
-import { useTranslated } from "../lib/useTranslated";
+import { searchableText, localizedValue } from "../lib/contentSort";
 
-const CURRENT_YEAR = new Date().getFullYear();
 
-const CATEGORY_COLOR = {
-  queens: "#D4AF37",
-  kings: "#C18C42",
-  military: "#7B2D26",
-  scientists: "#5BA8B5",
-  inventors: "#7AA67A",
-  civil_rights: "#A0522D",
-  intellectuals: "#B58FB5",
-  artists: "#E0935A",
-  athletes: "#9B5DE5",
-  events: "#D4AF37",
-};
+import { MUSEUM_PHOTOS } from "../data/museumVisuals";
+
+const stops = [
+ [-196,"civilizations?topic=egypt","rosetta","Égypte · Le décret de la pierre de Rosette","Egypt · The Rosetta Stone decree","Pourquoi le même décret figure-t-il dans trois écritures ?","Why does one decree appear in three scripts?"],
+ [1324,"civilizations?topic=mali",null,"Mansa Musa au Caire","Mansa Musa in Cairo","Le pèlerinage du souverain du Mali révèle les liens entre le Sahel et la vallée du Nil.","The pilgrimage of Mali’s ruler reveals connections between the Sahel and the Nile Valley."],
+ [1581,"figures?topic=njinga-mbandi",null,"Naissance de Njinga Mbandi","Birth of Njinga Mbandi","Suivre la trajectoire politique de la future reine du Ndongo et du Matamba.","Follow the political career of the future queen of Ndongo and Matamba.","queens"],
+ [1679,"country/south-africa",null,"Le Cap · Construction du Slave Lodge","Cape Town · Building the Slave Lodge","Qui la Compagnie néerlandaise des Indes orientales enfermait-elle ici ?","Who did the Dutch East India Company confine here?"],
+ [1796,"diaspora?topic=trelawny-freetown",null,"Jamaïque · La déportation des Marrons de Trelawny Town","Jamaica · Deportation of the Trelawny Town Maroons","Des pétitions éclairent les conditions de leur exil en Nouvelle-Écosse.","Petitions shed light on the conditions of exile in Nova Scotia."],
+ [1803,"diaspora?topic=trelawny-freetown","freetown","Sierra Leone · Une vue de Freetown","Sierra Leone · A view of Freetown","Ce que la gravure montre de la ville et ce que les familles racontent dans leurs pétitions.","Compare the town in the print with families’ accounts in their petitions."],
+ [1840,"diaspora?topic=aguda",null,"De Bahia à Ouidah","From Bahia to Ouidah","Olufade et son fils Bernardino arrivent à Ouidah. Comment leurs expériences diffèrent-elles ?","Olufade and her son Bernardino arrive in Ouidah. How do their experiences differ?"],
+ [1901,"figures?topic=louis-armstrong",null,"Naissance de Louis Armstrong","Birth of Louis Armstrong","Découvrir les mondes musicaux de La Nouvelle-Orléans.","Explore the musical worlds of New Orleans.","artists"],
+ [1948,"diaspora?topic=windrush",null,"Tilbury · L’Empire Windrush","Tilbury · The Empire Windrush","La liste indique le 21 juin. Pourquoi commémorer le 22 ?","The list says 21 June. Why is the arrival commemorated on the 22nd?"],
+ [1949,"diaspora?topic=ernestina","ship","L’Ernestina immatriculée au Cap-Vert","Ernestina’s Cape Verde registration","Henrique Mendes immatricule la goélette au Cap-Vert. La photographie date de 2013.","Henrique Mendes registers the schooner in Cape Verde. The photograph dates from 2013."],
+ [1955,"figures?topic=rosa-parks",null,"Rosa Parks à Montgomery","Rosa Parks in Montgomery","Au-delà du refus de céder sa place, découvrir les réseaux militants qui portent le boycott.","Beyond her refusal to give up her seat, explore the networks behind the bus boycott.","civil_rights"],
+ [1959,"figures?topic=louis-armstrong","jazz","Louis Armstrong à Amsterdam","Louis Armstrong in Amsterdam","Un concert photographié le 7 février témoigne des circulations internationales du jazz.","A concert photographed on 7 February traces the international reach of jazz.","artists"],
+ [1986,"diaspora?topic=melbourne",null,"Nyabana Riek quitte le sud du Soudan","Nyabana Riek leaves southern Sudan","Elle a neuf ans. Que nous apprennent les objets conservés à Melbourne sur son parcours ?","She is nine. What can objects preserved in Melbourne tell us about her journey?"],
+ [2014,"culture?topic=capoeira","capoeira","Brésil · La roda de capoeira","Brazil · The capoeira circle","L’UNESCO inscrit la roda sur la Liste représentative du patrimoine culturel immatériel.","UNESCO adds the circle to its Representative List of Intangible Cultural Heritage."],
+ [2021,"culture?topic=congolese-rumba",null,"La rumba congolaise à l’UNESCO","Congolese rumba at UNESCO","Une inscription commune relie les scènes musicales de Kinshasa et de Brazzaville.","A shared inscription connects the music scenes of Kinshasa and Brazzaville."]
+].map(([year,path,photo,fr,en,a,b,category="events"])=>({year,id:"edition-"+year,link:"/"+path,photo,name:{fr,en},summary:{fr:a,en:b},category}));
 
 const fmtYear = (y, t) => (y < 0 ? `${Math.abs(y)} ${t("date.bce")}` : `${y} ${t("date.ce")}`);
-
-const TranslatedInline = ({ value }) => {
-  const translated = useTranslated(value || "");
-  return translated || (typeof value === "string" ? value : "") || null;
-};
 
 const Timeline = () => {
   const { t, lang } = useI18n();
   const [searchParams, setSearchParams] = useSearchParams();
-  const [figures, setFigures] = useState([]);
-  const [hovered, setHovered] = useState(null);
-  const [activeCats, setActiveCats] = useState({});
+  const fr=lang==="fr";
+  const [extra,setExtra]=useState([]);
+  const [selected,select]=useState("");
+  const [category,setCategory]=useState("all");
+  const [simple,setSimple]=useState(false);
+  const touch=useRef(null);
+  useEffect(()=>{fetchFiguresTimeline().then(data=>{
+    const rows=Array.isArray(data)?data:data?.figures||data?.items;
+    if(Array.isArray(rows))setExtra(rows.filter(f=>f?.id&&f.name&&f.year!=null&&Number.isFinite(+f.year)).map(f=>({...f,year:+f.year,category:f.category||"events"})));
+  }).catch(()=>setExtra([]))},[]);
   const [query, setQuery] = useState(() => searchParams.get("q") || "");
   const [era, setEra] = useState("all");
-  const scrollerRef = useRef(null);
-
-  useEffect(() => {
-    fetchFiguresTimeline().then((data) => {
-      setFigures(data);
-      const cats = Array.from(new Set(data.map((f) => f.category)));
-      setActiveCats(Object.fromEntries(cats.map((c) => [c, true])));
-    }).catch(() => {});
-  }, []);
-
   useEffect(() => {
     const urlQuery = searchParams.get("q") || "";
     setQuery((current) => (current === urlQuery ? current : urlQuery));
@@ -58,26 +55,6 @@ const Timeline = () => {
     else next.delete("q");
     setSearchParams(next, { replace: true });
   };
-
-  const { minY, maxY } = useMemo(() => {
-    if (figures.length === 0) return { minY: -3000, maxY: CURRENT_YEAR };
-    const earliestYear = Math.min(...figures.map((figure) => figure.year));
-    const latestYear = Math.max(...figures.map((figure) => figure.year));
-    return {
-      minY: Math.min(-3000, earliestYear - 100),
-      maxY: Math.max(CURRENT_YEAR, latestYear),
-    };
-  }, [figures]);
-
-  const PX_PER_YEAR = 1.5;
-  const totalSpan = maxY - minY;
-  const totalWidth = totalSpan * PX_PER_YEAR + 200;
-  const LANES = ["events", "queens", "kings", "military", "scientists", "inventors", "civil_rights", "intellectuals", "artists", "athletes"];
-  const LANE_HEIGHT = 60;
-  const TOP_PAD = 80;
-
-  const ticks = [];
-  for (let y = Math.ceil(minY / 500) * 500; y <= maxY; y += 500) ticks.push(y);
 
   const eraOptions = [
     ["all", t("timeline.era.all")],
@@ -97,131 +74,41 @@ const Timeline = () => {
     return true;
   };
 
-  const needle = query.trim().toLocaleLowerCase(lang === "fr" ? "fr" : "en");
-  const visibleFigures = figures.filter((f) => {
-    const matchesSearch = !needle || searchableText(f.name, f.summary, f.region, f.category, f.era).includes(needle);
-    return activeCats[f.category] && matchesEra(f.year) && matchesSearch;
-  });
 
-  return (
-    <div className="pt-32 pb-12 max-w-[1600px] mx-auto px-6 md:px-10" data-testid="timeline-page">
-      <p className="overline">{t("page.timeline.overline")}</p>
-      <h1 className="font-serif text-5xl md:text-6xl text-bone mt-3 tracking-tight" data-testid="timeline-title">{t("page.timeline.title")}</h1>
-      <p className="text-bone/70 max-w-2xl mt-6 font-light leading-relaxed">
-        {t("page.timeline.lead")}
-      </p>
-
-      <section className="mt-10 grid gap-4 md:grid-cols-3">
-        <div className="rounded-xl border border-gold/20 bg-gold/[0.05] p-5">
-          <p className="overline text-gold">{t("timeline.corpus.label")}</p>
-          <p className="mt-2 font-serif text-3xl text-bone">{figures.length}</p>
-          <p className="mt-1 text-xs text-bone/50">{t("timeline.corpus.copy")}</p>
-        </div>
-        <div className="rounded-xl border border-bone/10 bg-bone/[0.025] p-5">
-          <p className="overline">{t("timeline.span.label")}</p>
-          <p className="mt-2 font-serif text-xl text-bone">{fmtYear(minY, t)} → {fmtYear(maxY, t)}</p>
-          <p className="mt-1 text-xs text-bone/50">{t("timeline.span.copy")}</p>
-        </div>
-        <Link to="/atlas" className="rounded-xl border border-bone/10 bg-bone/[0.025] p-5 transition hover:border-gold/40">
-          <p className="overline">{t("timeline.space.label")}</p>
-          <p className="mt-2 font-serif text-xl text-bone">{t("timeline.space.title")}</p>
-          <p className="mt-1 text-xs text-bone/50">{t("timeline.space.copy")}</p>
-        </Link>
-      </section>
-
-      <section className="mt-8 rounded-2xl border border-bone/10 bg-bone/[0.02] p-5">
-        <input value={query} onChange={handleQueryChange} aria-label={t("timeline.search.placeholder")} placeholder={t("timeline.search.placeholder")} className="w-full rounded-xl border border-bone/15 bg-ebony px-4 py-3 text-sm text-bone outline-none placeholder:text-bone/35 focus:border-gold/50" />
-        <div className="mt-4 flex gap-2 overflow-x-auto">
-          {eraOptions.map(([id, label]) => (
-            <button key={id} type="button" onClick={() => setEra(id)} aria-pressed={era === id} className={`whitespace-nowrap rounded-full border px-3 py-2 text-xs ${era === id ? "border-gold bg-gold/10 text-gold" : "border-bone/15 text-bone/60"}`}>
-              {label}
-            </button>
-          ))}
-        </div>
-        <p className="mt-4 text-xs text-bone/45">{visibleFigures.length} {visibleFigures.length > 1 ? t("timeline.visible.many") : t("timeline.visible.one")}</p>
-      </section>
-
-      <div className="flex flex-wrap gap-3 mt-6" data-testid="timeline-legend">
-        {LANES.map((cat) => (
-          <button
-            key={cat}
-            onClick={() => setActiveCats((s) => ({ ...s, [cat]: !s[cat] }))}
-            aria-pressed={Boolean(activeCats[cat])}
-            className={`flex items-center gap-2 px-3 py-1.5 text-[0.65rem] uppercase tracking-[0.18em] border transition-colors ${
-              activeCats[cat] ? "border-gold/60 text-bone" : "border-[#2A2421] text-bone/40"
-            }`}
-            data-testid={`timeline-cat-${cat}`}
-          >
-            <span className="w-2 h-2 rounded-full" style={{ background: CATEGORY_COLOR[cat] }} />
-            {cat === "events" ? t("timeline.events") : t(`figures.${cat}`)}
-          </button>
-        ))}
+  const norm=(...v)=>searchableText(...v).normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+  const figures=[...new Map([...extra,...stops].map(f=>[f.id,f])).values()].sort((a,b)=>a.year-b.year);
+  const label=c=>c==="events"?t("timeline.events"):t("figures."+c);
+  const list=figures.filter(f=>matchesEra(f.year)&&(category==="all"||category===f.category)&&norm(f.name,f.year,f.region,f.summary,f.era,label(f.category)).includes(norm(query)));
+  const idx=Math.max(0,list.findIndex(f=>f.id===selected));
+  const active=list[idx],photo=MUSEUM_PHOTOS[active?.photo];
+  const move=i=>select(list[(i+list.length)%list.length]?.id);
+  const field="rounded-xl border border-bone/20 bg-[#14110e] px-3 py-3 text-sm text-bone min-w-0 w-full";
+  return <div className="pt-24 pb-16 max-w-5xl mx-auto px-5 text-bone" data-testid="timeline-page">
+    <p className="overline text-gold">INONARA · {fr?"Chronologie":"Timeline"}</p>
+    <h1 className="font-serif text-4xl md:text-6xl my-4" data-testid="timeline-title">{t("page.timeline.title")}</h1>
+    <div className="grid gap-2 grid-cols-2 md:grid-cols-4">
+     <input type="search" className={field+" col-span-2"} value={query} onChange={handleQueryChange} aria-label={t("timeline.search.placeholder")} placeholder={t("timeline.search.placeholder")}/>
+     <select className={field} aria-label={fr?"Période":"Period"} value={era} onChange={e=>setEra(e.target.value)}>{eraOptions.map(([k,l])=><option key={k} value={k}>{l}</option>)}</select>
+     <select className={field} aria-label={fr?"Catégorie":"Category"} value={category} onChange={e=>setCategory(e.target.value)}><option value="all">{fr?"Tous les thèmes":"All themes"}</option>{[...new Set(figures.map(f=>f.category))].map(c=><option key={c} value={c}>{label(c)}</option>)}</select>
+    </div>
+    <div className="flex items-center justify-between text-sm py-3"><span>{list.length} {fr?"repères":"entries"}</span><button className="text-gold py-2" onClick={()=>setSimple(!simple)}>{simple?(fr?"Vue immersive":"Immersive view"):(fr?"Liste légère":"Text view")}</button></div>
+    {!active?<div role="status">{fr?"Aucun résultat.":"No results."} <button className="text-gold p-3" onClick={()=>{setCategory("all");setEra("all");handleQueryChange({target:{value:""}})}}>{fr?"Tout afficher":"Show all"}</button></div>:!simple&&<>
+    <article style={{background:"radial-gradient(ellipse at 50% 25%,#644629,#191410 60%,#0e0b09)",touchAction:"pan-y pinch-zoom"}} className="relative overflow-hidden rounded-2xl border border-gold/30 text-center px-4 py-6"
+     onTouchStart={e=>{touch.current=e.touches[0]}} onTouchEnd={e=>{const a=touch.current,b=e.changedTouches[0];if(a&&Math.abs(a.clientX-b.clientX)>55&&Math.abs(a.clientY-b.clientY)<40)move(idx+(a.clientX>b.clientX?1:-1));touch.current=null}}>
+      {photo&&<img key={photo.src} src={photo.src} alt="" className="absolute inset-0 w-full h-full object-cover opacity-25" onError={e=>e.currentTarget.hidden=true}/>}
+      <div className="relative">
+      <div className="flex items-center justify-center gap-5">
+       {[-1,0,1].map(n=>n?<button key={n} disabled={list.length===1} className="w-12 h-12 border rounded-full border-gold/60 bg-black/50 text-2xl" aria-label={n<0?(fr?"Précédent":"Previous"):(fr?"Suivant":"Next")} onClick={()=>move(idx+n)}>{n<0?"←":"→"}</button>:<span key={n} className="grid place-items-center rounded-full w-32 h-32 bg-black/70 text-gold border border-gold ring-1 ring-offset-4 ring-offset-transparent ring-gold/40 font-serif text-2xl">{fmtYear(active.year,t)}</span>)}
       </div>
-
-      <div ref={scrollerRef} className="mt-10 overflow-x-auto overflow-y-hidden border border-[#2A2421] bg-[#0c0a09] relative">
-        <div className="relative" style={{ width: totalWidth, height: TOP_PAD + LANES.length * LANE_HEIGHT + 40 }}>
-          {ticks.map((y) => (
-            <div key={y} className="absolute top-0 bottom-0 border-l border-[#1A1614]" style={{ left: (y - minY) * PX_PER_YEAR + 40 }}>
-              <span className="absolute -top-1 left-2 text-[10px] uppercase tracking-[0.18em] text-bone/40">{fmtYear(y, t)}</span>
-            </div>
-          ))}
-          <div className="absolute top-0 bottom-0 border-l border-gold/60" style={{ left: (CURRENT_YEAR - minY) * PX_PER_YEAR + 40 }}>
-            <span className="absolute top-2 left-2 overline text-gold">{t("timeline.today")}</span>
-          </div>
-
-          {LANES.map((cat, i) => (
-            <div
-              key={cat}
-              className="absolute left-0 text-[0.6rem] uppercase tracking-[0.2em] text-bone/30 pl-2"
-              style={{ top: TOP_PAD + i * LANE_HEIGHT + LANE_HEIGHT / 2 - 6 }}
-            >
-              {cat === "events" ? t("timeline.events") : t(`figures.${cat}`)}
-            </div>
-          ))}
-
-          {visibleFigures.map((f) => {
-            const laneIndex = LANES.indexOf(f.category);
-            const x = (f.year - minY) * PX_PER_YEAR + 40;
-            const y = TOP_PAD + laneIndex * LANE_HEIGHT + LANE_HEIGHT / 2;
-            const color = CATEGORY_COLOR[f.category];
-            return (
-              <Link
-                key={f.id}
-                to={f.link || `/figure/${f.id}`}
-                onMouseEnter={() => setHovered(f)}
-                onMouseLeave={() => setHovered((h) => (h?.id === f.id ? null : h))}
-                className="absolute group"
-                style={{ left: x - 6, top: y - 6 }}
-                data-testid={`timeline-dot-${f.id}`}
-              >
-                <span
-                  className="block w-3 h-3 rounded-full border-2 border-ebony hover:scale-150 transition-transform"
-                  style={{ background: color, boxShadow: `0 0 0 1px ${color}` }}
-                />
-              </Link>
-            );
-          })}
-
-          {hovered && (
-            <div
-              className="absolute glass p-4 w-[260px] pointer-events-none z-10"
-              style={{
-                left: Math.min((hovered.year - minY) * PX_PER_YEAR + 50, totalWidth - 280),
-                top: TOP_PAD + LANES.indexOf(hovered.category) * LANE_HEIGHT - 50,
-              }}
-            >
-              <p className="overline text-[0.6rem]" style={{ color: CATEGORY_COLOR[hovered.category] }}>
-                {hovered.category === "events" ? t("timeline.events") : t(`figures.${hovered.category}`)} · {fmtYear(hovered.year, t)}
-              </p>
-              <p className="font-serif text-lg text-bone mt-1"><TranslatedInline value={hovered.name} /></p>
-              <p className="text-bone/60 text-[0.65rem] mt-1">{t(`region.${hovered.region}`)}</p>
-              <p className="text-bone/70 text-xs mt-2 line-clamp-3 font-light"><TranslatedInline value={hovered.summary} /></p>
-            </div>
-          )}
-        </div>
+      <div aria-live="polite" className="max-w-xl mx-auto"><h2 className="font-serif text-3xl mt-6">{localizedValue(active.name,lang)}</h2>
+      <p className="mt-3 text-sm leading-relaxed">{localizedValue(active.summary,lang)}</p></div>
+      <Link to={active.link||"/figure/"+active.id} className="inline-block py-4 text-gold">{fr?"Découvrir":"Explore"} →</Link>
+      {photo&&<p className="text-xs"><a className="underline" href={photo.page}>{photo.credit}</a> · <a href={photo.licenseUrl}>{photo.license}</a></p>}
       </div>
-
-      <p className="text-bone/40 text-xs mt-4">{t("timeline.hoverHint")}</p>
+    </article>
+    <div className="flex gap-4 my-4 items-center"><input type="range" min="0" max={list.length-1} value={idx} onChange={e=>move(+e.target.value)} aria-label={fr?"Parcourir les repères":"Browse entries"} aria-valuetext={fmtYear(active.year,t)} className="w-full h-10 accent-[#d4af37]"/><span className="text-sm whitespace-nowrap">{idx+1} / {list.length}</span></div></>}
+    <div className="max-h-96 overflow-auto">{list.map(f=><Link className="grid grid-cols-[6rem_1fr] border-t border-bone/15 py-4 hover:text-gold" key={f.id} to={f.link||"/figure/"+f.id}><span className="text-gold">{fmtYear(f.year,t)}</span>{localizedValue(f.name,lang)}</Link>)}</div>
+    <Link className="inline-block text-gold mt-6" to="/atlas">{t("timeline.space.title")} →</Link>
       <div className="mt-8 grid gap-4 md:grid-cols-3">
         <Link to="/civilizations" className="rounded-xl border border-bone/10 p-5 hover:border-gold/40 transition">
           <p className="overline">{t("timeline.link.civilizations.label")}</p><p className="mt-2 font-serif text-lg text-bone">{t("timeline.link.civilizations.title")}</p>
@@ -233,8 +120,8 @@ const Timeline = () => {
           <p className="overline">{t("timeline.link.diaspora.label")}</p><p className="mt-2 font-serif text-lg text-bone">{t("timeline.link.diaspora.title")}</p>
         </Link>
       </div>
-    </div>
-  );
+    </div>;
+
 };
 
 export default Timeline;

@@ -24,14 +24,6 @@ const TranslatedText = ({ value, className }) => {
   return <span className={className}>{display}</span>;
 };
 
-const TranslatedParagraph = ({ value, className }) => {
-  const { lang } = useI18n();
-  const translated = useTranslated(value || "");
-  const display = translated || displayValue(value, lang);
-  if (!display) return null;
-  return <p className={className}>{display}</p>;
-};
-
 const translatedRegion = (t, region, lang) => {
   if (!region) return "";
   if (typeof region === "string") {
@@ -51,7 +43,11 @@ export const DiasporaList = () => {
 
   useEffect(() => { fetchDiaspora().then(rows => {
     const all=Array.isArray(rows)?rows:[];
-    setItems(all.filter(d=>!isAncestryResearch(d)));
+    const seen=new Set();
+    setItems(all.filter(d=>{
+      if(!d?.id||isAncestryResearch(d)||seen.has(d.id))return false;
+      seen.add(d.id);return true;
+    }));
     setResearch(all.find(isAncestryResearch)||null);
   }).catch(() => {}); }, []);
   useEffect(() => {
@@ -91,35 +87,14 @@ export const DiasporaList = () => {
 
   if(hasEditorialTopic("diaspora",searchParams.get("topic")))return <EditorialTopicPage module="diaspora" id={searchParams.get("topic")}/>;
   return (
-    <div className="pt-32 pb-24 max-w-[1600px] mx-auto px-6 md:px-10" data-testid="diaspora-page">
+    <div className="pt-24 pb-24 max-w-[1600px] mx-auto px-6 md:px-10" data-testid="diaspora-page">
       <p className="overline">{t("page.diaspora.overline")} · {t("nav.diaspora")}</p>
-      <h1 className="font-serif text-5xl md:text-6xl text-bone mt-3 tracking-tight" data-testid="diaspora-title">{t("page.diaspora.title")}</h1>
-      <p className="text-bone/70 max-w-2xl mt-6 font-light leading-relaxed">{t("page.diaspora.lead")}</p>
-      <EditorialCollection module="diaspora" query={query}/>
-
-
-      {items.length>0&&<section className="mt-10 grid gap-4 md:grid-cols-3">
-        <div className="rounded-xl border border-gold/20 bg-gold/[0.05] p-5">
-          <p className="overline text-gold">{t("diaspora.corpus.label")}</p>
-          <p className="mt-2 font-serif text-3xl text-bone">{items.length}</p>
-          <p className="mt-1 text-xs text-bone/50">{t("diaspora.corpus.copy")}</p>
-        </div>
-        <div className="rounded-xl border border-bone/10 bg-bone/[0.025] p-5">
-          <p className="overline">{t("diaspora.regions.label")}</p>
-          <p className="mt-2 font-serif text-3xl text-bone">{regions.length}</p>
-          <p className="mt-1 text-xs text-bone/50">{t("diaspora.regions.copy")}</p>
-        </div>
-        <Link to="/atlas" className="rounded-xl border border-bone/10 bg-bone/[0.025] p-5 transition hover:border-gold/40">
-          <p className="overline">{t("diaspora.routes.label")}</p>
-          <p className="mt-2 font-serif text-xl text-bone">{t("diaspora.routes.title")}</p>
-          <p className="mt-1 text-xs text-bone/50">{t("diaspora.routes.copy")}</p>
-        </Link>
-      </section>}
-
-      <section className="mt-10 rounded-2xl border border-bone/10 bg-bone/[0.02] p-5">
+      <h1 className="font-serif text-4xl md:text-6xl text-bone mt-3 tracking-tight" data-testid="diaspora-title">{t("page.diaspora.title")}</h1>
+      <p className="text-bone/70 max-w-2xl mt-3 text-sm leading-relaxed">{t("page.diaspora.lead")}</p>
+      <section className="mt-5">
         <div className="grid gap-4 lg:grid-cols-[1fr_auto]">
           <input value={query} onChange={handleQueryChange} aria-label={t("diaspora.search.placeholder")} placeholder={t("diaspora.search.placeholder")} className="w-full rounded-xl border border-bone/15 bg-ebony px-4 py-3 text-sm text-bone outline-none placeholder:text-bone/35 focus:border-gold/50" />
-          <div className="flex gap-2 overflow-x-auto">
+          <div className="flex gap-2 overflow-x-auto min-w-0 max-w-full lg:max-w-md">
             <button type="button" onClick={() => setRegion("all")} aria-pressed={region === "all"} className={`whitespace-nowrap rounded-full border px-3 py-2 text-xs ${region === "all" ? "border-gold bg-gold/10 text-gold" : "border-bone/15 text-bone/60"}`}>{t("diaspora.filter.allRegions")}</button>
             {regions.map((item, index) => {
               const key = stableKey(item, lang, `region-${index}`);
@@ -128,28 +103,19 @@ export const DiasporaList = () => {
             })}
           </div>
         </div>
-        <p className="mt-4 text-xs text-bone/45">{visible.length} {visible.length > 1 ? t("diaspora.results.many") : t("diaspora.results.one")}</p>
+        <p className="mt-4 text-xs text-bone/75"><Link className="text-gold mr-4" to="/atlas">Atlas ↗</Link>{visible.length} {visible.length > 1 ? t("diaspora.results.many") : t("diaspora.results.one")}</p>
       </section>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
-        {visible.map((d, index) => {
-          const name = displayValue(d.name, lang);
-          const cardKey = d.id || stableKey(d.name, lang, `diaspora-${index}`);
-          return (
-            <Link key={cardKey} to={`/diaspora/${d.id}`} className="museum-card relative group overflow-hidden aspect-[4/5]" data-testid={`diaspora-card-${d.id}`}>
-              <SmartImage src={d.image_url} wikipediaTitle={displayValue(d.wikipedia_title, lang)} alt={name} wrapperClassName="absolute inset-0" className="h-full w-full object-cover opacity-55 transition-all duration-1000 group-hover:scale-105 group-hover:opacity-75" credit={displayValue(d.image_credit, lang)} sourceUrl={d.image_source_url} />
-              <div className="absolute inset-0 bg-gradient-to-t from-ebony via-ebony/70 to-ebony/10" />
-              <div className="relative h-full p-7 flex flex-col justify-end">
-                <p className="overline text-[0.65rem]">{translatedRegion(t, d.region, lang)}</p>
-                <h3 className="font-serif text-3xl text-bone mt-3 leading-tight">{name}</h3>
-                <p className="text-gold text-xs uppercase tracking-[0.2em] mt-2"><TranslatedText value={d.country} /></p>
-                <TranslatedParagraph value={d.summary} className="text-bone/70 text-sm font-light mt-4 line-clamp-3" />
-              </div>
-            </Link>
-          );
-        })}
+      {region==="all"&&<EditorialCollection module="diaspora" query={query}/>}
+      <h2 className="font-serif text-2xl text-bone mt-8">{lang==="fr"?"Répertoire des communautés":"Community directory"} · {visible.length}</h2>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 mt-4">
+        {visible.map(d=><Link key={d.id} to={"/diaspora/"+d.id} className="group border-t border-bone/15 py-5 flex items-center justify-between gap-4" data-testid={"diaspora-card-"+d.id}>
+            <div className="min-w-0"><p className="text-gold text-xs">{translatedRegion(t,d.region,lang)} · <TranslatedText value={d.country}/></p>
+            <h3 className="font-serif text-xl text-bone mt-1 group-hover:text-gold">{displayValue(d.name,lang)}</h3></div>
+            <span className="text-gold" aria-hidden="true">↗</span>
+        </Link>)}
       </div>
-      {!visible.length && <div className="mt-8 rounded-xl border border-bone/10 p-6 text-bone/60">{t("diaspora.empty")}</div>}
+      {!visible.length&&items.length>0&&<p className="mt-4 text-bone/70">{t("diaspora.empty")}</p>}
       {research&&<section className="mt-16 pt-8 border-t border-gold/20">
         <h2 className="font-serif text-3xl text-gold">{lang==="fr"?"Recherche connexe : origines et génétique":"Related research: origins and genetics"}</h2>
         <p className="text-sm text-bone/65 mt-3">{lang==="fr"?"Ces études concernent l’histoire biologique ancienne des populations humaines, et non le répertoire des communautés diasporiques.":"These studies concern ancient human population history, not the directory of diaspora communities."}</p>
