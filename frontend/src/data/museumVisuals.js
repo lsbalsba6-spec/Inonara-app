@@ -1,5 +1,7 @@
+import { southernPhotos, southernPoints } from "./southernEditions";
 // Rights registry: asset URL, original notice, attribution and license. Photos are displayed as documents, not reconstructions.
 export const MUSEUM_PHOTOS = {
+  ...southernPhotos,
 
   "takienta": {
     "caption": "Maison-tour, nord du Togo / Tower house, northern Togo · 2021",
@@ -996,6 +998,7 @@ export const MUSEUM_DETAIL_MAPS = {
 };
 
 export const RESEARCH_POINTS = {
+  ...southernPoints,
 
   "BJ": [
     {

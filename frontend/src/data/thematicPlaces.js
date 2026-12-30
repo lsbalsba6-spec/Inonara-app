@@ -1,7 +1,11 @@
+import { southernPoints } from "./southernEditions";
 // Reference points, not statements of exclusive ethnic territory or exact itineraries.
 // Geographic coordinates are approximate place centres; current borders are context.
 const p=(id,name,lat,lon,kind,href,year)=>({id,name,lat,lon,kind,href,year});
+const localPlaces = code => southernPoints[code].map(({id,name,lat,lon,kind})=>p(id,name.fr,lat,lon,kind));
 export const COUNTRY_PLACES={
+ BW:localPlaces("BW"),
+ ZW:localPlaces("ZW"),
  CM:[p("yaounde","Yaoundé",3.87,11.52,"capital"),p("douala","Douala",4.05,9.77,"city"),p("garoua","Garoua",9.30,13.39,"city"),p("foumban","Foumban · palais Bamum",5.73,10.90,"heritage"),p("bafut","Bafut · chefferie",6.08,10.11,"heritage"),p("shum-laka","Shum Laka · environs de Bamenda, repère approximatif",5.85,10.08,"heritage"),p("dja","Réserve du Dja",3.125,12.995,"natural-heritage"),p("mount-cameroon","Mont Cameroun",4.21,9.17,"mountain"),p("kribi","Kribi",2.94,9.91,"coast")],
  CG:[p("brazzaville","Brazzaville",-4.27,15.28,"capital","/culture?topic=congolese-rumba"),p("pointe-noire","Pointe-Noire",-4.78,11.86,"city"),p("loango","Loango · ancien port, repère local",-4.656,11.810,"heritage","/people?topic=vili"),p("dolisie","Dolisie",-4.20,12.67,"city"),p("ouesso","Ouesso",1.61,16.05,"city"),p("sangha","Sangha · Ouesso",1.61,16.06,"river"),p("nouabale-ndoki","Nouabalé-Ndoki · repère régional",2.2,16.5,"natural-heritage"),p("congo-river","Fleuve Congo · Brazzaville",-4.29,15.30,"river")],
  CD:[p("kinshasa","Kinshasa",-4.32,15.31,"capital","/culture?topic=congolese-rumba"),p("matadi","Matadi",-5.84,13.46,"city"),p("boma","Boma",-5.85,13.05,"city"),p("kisangani","Kisangani",0.52,25.20,"city"),p("lubumbashi","Lubumbashi",-11.66,27.48,"city"),p("kananga","Kananga",-5.90,22.45,"city"),p("goma","Goma",-1.68,29.23,"city"),p("kahuzi","Kahuzi-Biega · repère du parc",-2.31,28.70,"natural-heritage"),p("kivu","Lac Kivu",-1.96,29.13,"river"),p("congo-kisangani","Fleuve Congo · Kisangani",0.51,25.21,"river")],

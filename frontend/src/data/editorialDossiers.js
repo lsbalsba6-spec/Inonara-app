@@ -1,3 +1,4 @@
+import { southernDossiers } from "./southernEditions";
 import { GULF_DOSSIERS } from "./gulfEditions";
 import { ATLANTIC_DOSSIERS } from "./atlanticEditions";
 import {NEW_CENTRAL,enrichCentral} from "./centralEditions";
@@ -6,6 +7,8 @@ import { CENTRAL_AFRICA_DOSSIERS } from "./centralAfricaDossiers";
 // Original editorial synthesis. Each chapter lists its research references.
 // Institutional resource links are not claims of image reuse permission.
 const S={
+ upGold:["University of Pretoria · National Treasures, Sian L. Tiley-Nel","https://www.up.ac.za/media/shared/215/up-museum-publications-sale-listing-2018.zp148560.pdf#page=1"],
+ izikoGallery:["Iziko Museums · Remembering Slavery","https://www.iziko.org.za/exhibitions/remembering-slavery/"],
  lope:["UNESCO — Lopé-Okanda","https://whc.unesco.org/en/list/1147/",["Notice patrimoniale","Centre du patrimoine mondial de l’UNESCO","Ecosystem and Relict Cultural Landscape of Lopé-Okanda","Inscription : 2007","Bien n° 1147"]],
  gabon:["UK Permanent Committee on Geographical Names — Gabon","https://assets.publishing.service.gov.uk/media/64f5a3d4a78c5f000dc6f49b/Gabon_Toponymic_Factfile.pdf",["Rapport toponymique","Permanent Committee on Geographical Names (PCGN)","Toponymic Factfile: Gabon","2023"]],
  fang:["Metropolitan Museum — Nlo Bieri","https://www.metmuseum.org/art/collection/search/312334",["Notice d’objet","The Metropolitan Museum of Art","Male Reliquary Figure (Nlo Bieri)","Objet : XIXe–XXe siècle","1979.206.119"]],
@@ -56,25 +59,7 @@ export const DOSSIERS=enrichCentral({
  "L’histoire orale constitue une voie essentielle : Anisha Padma étudie notamment les mémoires des communautés de Hyderabad. Une étude génétique de 2011 traite aussi de l’ascendance de certains échantillons, mais elle ne peut définir les identités culturelles ou tenir lieu de recensement. Pour la carte, les villes constituent des repères documentaires, pas des limites ethniques."
  ],["siddi","siddiGen","deccan"])
  ]},
- ZA:{title:"Afrique du Sud : mémoires africaines et carrefour de l’océan Indien",en:"South Africa: African memories and the Indian Ocean crossroads",chapters:[
- ch("Avant la colonisation : une histoire de sociétés et d’échanges",[
- "L’Afrique du Sud actuelle ne peut être comprise en commençant uniquement avec l’installation européenne au Cap. Dans le nord du pays, les vestiges de Mapungubwe permettent d’étudier l’organisation politique, les activités économiques et les liens commerciaux d’une société entre les Xe et XIIIe siècles environ. Le paysage archéologique près du Limpopo et du Shashe témoigne de transformations successives de l’habitat et de la concentration du pouvoir.",
- "Ce site du patrimoine mondial invite à relier l’histoire de l’Afrique australe aux échanges à longue distance, tout en distinguant les sociétés anciennes des frontières contemporaines. Une carte doit situer Mapungubwe dans un espace aux confins de l’actuel Botswana et du Zimbabwe, plutôt que réduire ce passé à un récit national fermé."
- ],["mapungubwe"],{label:"Lieu de mémoire",items:["Limpopo","Shashe","Mapungubwe","Patrimoine mondial"],external:"https://whc.unesco.org/en/list/1099/"}),
- ch("Le Cap : esclavage, circulations et mémoires",[
- "Le port du Cap s’inscrit dans l’histoire maritime des empires européens et de l’océan Indien. Le Slave Lodge, construit en 1679 et utilisé par la Compagnie néerlandaise des Indes orientales, matérialise l’histoire de personnes mises en esclavage. Il constitue aujourd’hui un lieu de médiation muséale. Les origines et les biographies individuelles restent souvent difficiles à reconstituer à partir des seules archives coloniales.",
- "Cette histoire explique pourquoi les héritages culturels du pays ne peuvent être séparés des routes de l’océan Indien. Il faut néanmoins distinguer les communautés africaines présentes depuis longtemps dans la région, les personnes déplacées par contrainte et les circulations plus récentes. Les catégories administratives imposées par les autorités ne résument pas les appartenances vécues."
- ],["slaveLodge"]),
- ch("Le Natal : une diaspora indienne et des histoires entremêlées",[
- "Entre 1860 et 1911, des travailleurs sous contrat originaires d’Inde arrivent au Natal, notamment pour l’économie sucrière. Ces déplacements relèvent d’un système de recrutement colonial marqué par des conditions de travail et des restrictions importantes. La fin de l’engagement ne signifiait pas pour tous un retour : de nombreuses familles ont construit une vie en Afrique australe.",
- "Les Indo-Sud-Africains forment une diaspora d’origine indienne, et ne doivent pas être automatiquement qualifiés d’Afro-descendants. Leur histoire appartient au récit des circulations en Afrique et peut être étudiée en relation avec celle des [communautés africaines d’Inde](/country/india), sans confondre les deux directions de migration. Durban et les territoires de l’ancien Natal sont des repères pour explorer ces mémoires."
- ],["natal","siddi"]),
- ch("L’apartheid et les lieux de mémoire",[
- "Robben Island, au large du Cap, porte les traces de plusieurs usages de détention et d’exclusion. L’ancienne prison de l’époque de l’apartheid permet de comprendre la répression politique et l’importance des luttes collectives. Ce lieu est à lire avec les témoignages des personnes qui y ont été détenues et les archives de la résistance, pas seulement à travers les grandes figures.",
- "Une visite de mémoire doit relier les sites aux institutions, aux communautés et aux débats sur l’héritage de l’apartheid. La reconnaissance patrimoniale n’efface ni les inégalités contemporaines ni la pluralité des expériences sud-africaines."
- ],["robben"],{label:"Parcours mémoriel",items:["Le Cap","Robben Island","Héritages de l’apartheid"],external:"https://whc.unesco.org/en/list/916/"})
- ]},
-
+ ...southernDossiers(S),
  GA:{title:"Gabon : un territoire, une pluralité de mémoires",en:"Gabon: territory and historical memory",chapters:[
  ch("Un pays façonné par les eaux",[
  "À cheval sur l’équateur, le Gabon s’ouvre sur l’Atlantique. Au nord, ses frontières le relient au Cameroun et à la Guinée équatoriale ; à l’est et au sud, à la République du Congo. Mais l’organisation de l’espace dépasse ces lignes politiques : le réseau hydrographique, les forêts et les savanes structurent les circulations, les activités économiques et les implantations humaines.",
