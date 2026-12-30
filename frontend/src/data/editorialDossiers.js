@@ -1,3 +1,4 @@
+import { placePairs } from "./placePairs";
 import { attachCountryEnglish } from "./countryEnglish";
 import { southernDossiers } from "./southernEditions";
 import { GULF_DOSSIERS } from "./gulfEditions";
@@ -41,6 +42,7 @@ const S={
 };
 const ch=(title,body,sources,visual)=>({title,body,sources:sources.map(k=>S[k]),visual});
 export const DOSSIERS=enrichCentral({
+ ...placePairs,
  ...GULF_DOSSIERS,
  ...ATLANTIC_DOSSIERS,
  ...NEW_CENTRAL,

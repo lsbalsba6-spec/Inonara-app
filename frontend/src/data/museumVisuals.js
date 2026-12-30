@@ -1,3 +1,4 @@
+import { pairPoints } from "./placePairs";
 import { southernPhotos, southernPoints } from "./southernEditions";
 // Rights registry: asset URL, original notice, attribution and license. Photos are displayed as documents, not reconstructions.
 export const MUSEUM_PHOTOS = {
@@ -998,6 +999,7 @@ export const MUSEUM_DETAIL_MAPS = {
 };
 
 export const RESEARCH_POINTS = {
+ ...pairPoints,
   ...southernPoints,
 
   "BJ": [

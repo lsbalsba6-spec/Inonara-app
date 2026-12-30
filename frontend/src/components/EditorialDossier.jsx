@@ -51,9 +51,10 @@ export default function EditorialDossier({dossierId,narrativeCover=false,hideHea
  const translated=original?.chapters.every(c=>c.titleEn&&c.bodyEn?.length);
  const d=!fr&&translated?{...original,chapters:original.chapters.map(c=>({...c,title:c.titleEn,body:c.bodyEn,visual:c.visualEn||c.visual}))}:original;
  const locations=RESEARCH_POINTS[dossierId];
+ const [attempt,setAttempt]=useState(null);
  const [selectedPlace,setSelectedPlace]=useState(null);
  const [overview,setOverview]=useState(true);const [mode,setMode]=useState("continuous");const [chapter,setChapter]=useState(0);
- useEffect(()=>{setSelectedPlace(null);setOverview(true);setChapter(0);setMode("continuous");},[dossierId]);
+ useEffect(()=>{setAttempt(null);setSelectedPlace(null);setOverview(true);setChapter(0);setMode("continuous");},[dossierId]);
  const count=d?.chapters.length||0;
  useEffect(()=>{if(mode!=="continuous"||(!narrativePoints.length&&!locations)||typeof IntersectionObserver==="undefined")return;const observer=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)setChapter(Number(e.target.dataset.exhibitIndex));},{rootMargin:"-25% 0px -50% 0px"});document.querySelectorAll('[data-exhibit-dossier="'+dossierId+'"]').forEach(el=>observer.observe(el));return()=>observer.disconnect();},[dossierId,mode,narrativePoints.length,locations,count]);
  useEffect(()=>{if(mode==="guided")document.getElementById("dossier-"+dossierId+"-"+chapter)?.scrollIntoView({block:"start",behavior:"auto"});},[dossierId,chapter,mode]);
@@ -68,7 +69,7 @@ export default function EditorialDossier({dossierId,narrativeCover=false,hideHea
  };
  const bibliography=[...new Map(d.chapters.flatMap(c=>c.sources).map(s=>[s[1],s])).values()];
  return <section className="mt-14 border-t border-gold/20 pt-10" data-testid={"editorial-"+dossierId}>
-  {!hideHeader&&<><p className="overline text-gold">{lang==="fr"?"Dossier documentaire":"Research dossier"}</p>
+  {!hideHeader&&<><p className="overline text-gold">{d.points?(fr?"Parcours en deux lieux":"Two places to explore"):(fr?"Dossier documentaire":"Research dossier")}</p>
   <h2 className="font-serif text-4xl text-bone mt-3">{lang==="fr"?d.title:d.en}</h2></>}
   {!fr&&!translated&&<p className="text-sm text-bone/55 mt-3">This extended chapter is currently available in French; English editorial translation is pending.</p>}
   {introPhoto&&<ArchiveFigure key={dossierId+"-intro"} photo={introPhoto}/>}
@@ -79,8 +80,20 @@ export default function EditorialDossier({dossierId,narrativeCover=false,hideHea
    {mode==="guided"&&<div className="w-full rounded-full bg-bone/10 h-1.5 mt-4" role="progressbar" aria-label={fr?"Progression du parcours":"Visit progress"} aria-valuenow={active+1} aria-valuemin={1} aria-valuemax={count}><div className="h-full rounded-full transition-[width] motion-reduce:transition-none" style={{background:accent,width:((active+1)/count*100)+"%"}}/></div>}
   </div>
   {locations&&<section className="mt-8">
+   {d.clue&&<details className="mb-5 rounded-xl border border-gold/30 bg-gold/5 px-4 py-3 text-bone">
+     <summary className="cursor-pointer text-gold py-2">{fr?"Jeu d’observation · Retrouve le lieu":"Observation game · Find the place"}</summary>
+     <p className="font-serif text-xl my-3">{fr?d.clue.fr:d.clue.en}</p>
+     <div className="flex flex-wrap gap-3">{locations.map((point,index)=>
+       <button type="button" className="border border-gold/50 rounded-full px-4 py-3 text-sm hover:bg-gold/10" key={point.id} aria-pressed={attempt===index} onClick={()=>{setAttempt(index);setSelectedPlace(point.id)}}>{fr?point.name.fr:point.name.en}</button>
+     )}</div>
+     <div aria-live="polite">{attempt!==null&&<div className="mt-4">
+       <strong className="text-gold">{attempt===d.clue.target?(fr?"Bien vu !":"Correct!"):(fr?"Essaie l’autre lieu.":"Try the other place.")}</strong>
+       <p className="text-sm mt-2">{d.chapters[attempt].title}</p>
+       <button type="button" className="py-3 text-gold" onClick={()=>move(attempt)}>{fr?"Lire l’explication":"Read the explanation"} →</button>
+     </div>}</div>
+   </details>}
    <ThematicMap key={dossierId+String(overview)} title={fr?"Lieux cités dans les archives":"Places in the records"} points={locations} temporal={dossierId==="trelawny-freetown"&&overview} focus={locations.find(p=>p.id===selectedPlace)||(overview?null:locations[Math.min(active,locations.length-1)])} note={dossierId==="oreniga"?(fr?"La carte situe la région du nkomi. Le lieu exact de la narration et le trajet du héros ne sont pas établis.":"The map locates the Nkomi language area. The exact storytelling venue and the hero’s route are unknown."):fr?"Repères approximatifs sur un fond actuel. Les dates renvoient aux événements du dossier. Les sources sont indiquées sous chaque chapitre. Aucun tracé maritime ni limite communautaire ne sont déduits de ces points.":"Approximate locations on a present-day map. Dates refer to events in this dossier. See each chapter for evidence. No sea routes or community boundaries are inferred from these points."}/>
-   {locations.length>=count&&!["myene","punu","ST","GM","SN","CV","senegambia-stones","ernestina","BJ","GH","TG","batammariba","aguda"].includes(dossierId)&&<button type="button" className="text-gold text-sm border border-gold/40 rounded-full px-4 py-2" onClick={()=>setOverview(v=>!v)}>{overview?(fr?"Centrer sur le chapitre":"Focus on chapter"):(fr?"Voir tous les lieux":"Show all places")}</button>}
+   {locations.length>=count&&!["myene","punu","ST","GM","SN","CV","senegambia-stones","ernestina","BJ","GH","TG","batammariba","aguda"].includes(dossierId)&&<button type="button" className="text-gold text-sm border border-gold/40 rounded-full px-4 py-2" onClick={()=>{setSelectedPlace(null);setOverview(v=>!v)}}>{overview?(fr?"Centrer sur le chapitre":"Focus on chapter"):(fr?"Voir tous les lieux":"Show all places")}</button>}
    <ul className="flex flex-wrap gap-3 text-sm text-bone/75 mt-3">{selectedPlace&&<li><button type="button" className="text-gold py-2" onClick={()=>setSelectedPlace(null)}>{fr?"Vue d’ensemble":"Overview"}</button></li>}{locations.map(p=><li key={p.id}>{p.span?<button type="button" aria-pressed={selectedPlace===p.id} onClick={()=>setSelectedPlace(v=>v===p.id?null:p.id)} className={"rounded-full border px-3 py-2 "+(selectedPlace===p.id?"border-gold text-gold bg-gold/10":"border-bone/20 hover:border-gold")}>{p.name[fr?"fr":"en"]}</button>:p.name[fr?"fr":"en"]}{p.year?" · "+p.year:""}</li>)}</ul>
   </section>}
   {narrativePoints.length>0&&<ThematicMap title={fr?"Carte du récit":"Story map"} points={narrativePoints} focus={narrativePoints[Math.min(active,narrativePoints.length-1)]} note={fr?"Repères des étapes de lecture sur un fond actuel ; aucun itinéraire exact n’est affirmé.":"Chapter reference locations on a current map, not an exact itinerary."}/>}

@@ -1,9 +1,11 @@
+import { pairPlaces } from "./placePairs";
 import { southernPoints } from "./southernEditions";
 // Reference points, not statements of exclusive ethnic territory or exact itineraries.
 // Geographic coordinates are approximate place centres; current borders are context.
 const p=(id,name,lat,lon,kind,href,year)=>({id,name,lat,lon,kind,href,year});
 const localPlaces = code => southernPoints[code].map(({id,name,lat,lon,kind})=>p(id,name.fr,lat,lon,kind));
 export const COUNTRY_PLACES={
+ ...pairPlaces,
  BW:localPlaces("BW"),
  ZW:localPlaces("ZW"),
  CM:[p("yaounde","Yaoundé",3.87,11.52,"capital"),p("douala","Douala",4.05,9.77,"city"),p("garoua","Garoua",9.30,13.39,"city"),p("foumban","Foumban · palais Bamum",5.73,10.90,"heritage"),p("bafut","Bafut · chefferie",6.08,10.11,"heritage"),p("shum-laka","Shum Laka · environs de Bamenda, repère approximatif",5.85,10.08,"heritage"),p("dja","Réserve du Dja",3.125,12.995,"natural-heritage"),p("mount-cameroon","Mont Cameroun",4.21,9.17,"mountain"),p("kribi","Kribi",2.94,9.91,"coast")],

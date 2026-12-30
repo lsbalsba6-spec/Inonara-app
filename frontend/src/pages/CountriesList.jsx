@@ -75,7 +75,7 @@ export default function CountriesList() {
 
   const dossierByIso = useMemo(() => new Map(validDossiers.map(c => [c.iso2,c])), [validDossiers]);
   const filtered = validCountries.filter(c => {
-    const hay = [displayCountryName(c,lang,dossierByIso.get(c.iso2)),localizedValue(c.name,"en"),c.iso2].join(" ").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+    const hay = [displayCountryName(c,lang,dossierByIso.get(c.iso2)),localizedValue(c.name,"en"),c.iso2,...(DOSSIERS[c.iso2]?.points||[]).flatMap(p=>[p.name.fr,p.name.en])].join(" ").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
     return hay.includes(query.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase());
   }).sort((a,b)=>collator.compare(displayCountryName(a,lang,dossierByIso.get(a.iso2)),displayCountryName(b,lang,dossierByIso.get(b.iso2))));
   const separate=new Set(["EH","SH","YT","RE"]);
@@ -98,13 +98,13 @@ export default function CountriesList() {
         </div>
       )}
 
-      <input value={query} onChange={e=>setQuery(e.target.value)} aria-label={lang==="fr"?"Rechercher un pays":"Find a country"} placeholder={lang==="fr"?"Rechercher un pays ou territoire…":"Find a country or territory…"} className="w-full max-w-xl mb-8 rounded border border-gold/30 bg-bone/5 px-4 py-3 text-bone"/>
+      <input value={query} onChange={e=>setQuery(e.target.value)} aria-label={lang==="fr"?"Rechercher un pays":"Find a country"} placeholder={lang==="fr"?"Pays, territoire ou lieu du parcours…":"Country, territory or featured place…"} className="w-full max-w-xl mb-8 rounded border border-gold/30 bg-bone/5 px-4 py-3 text-bone"/>
       <p className="text-xs text-bone/55 mb-6">{lang==="fr"?"Répertoire géographique mondial. La présence d'un territoire dans l'index ne signifie pas que sa diaspora est déjà documentée.":"Worldwide geographic index. Inclusion does not imply a documented diaspora."} {loading && (lang==="fr"?"Chargement des dossiers existants…":"Loading existing dossiers…")}</p>
       <div className="space-y-12">{groups.filter(group=>group.entries.length).map(group=><section key={group.id} aria-labelledby={group.id}>
         <h2 id={group.id} className="font-serif text-3xl text-gold mb-4">{group.title} <span className="text-bone/50 text-sm">({group.entries.length})</span></h2>
         <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-2">{group.entries.map(country=>{
           const dossier=dossierByIso.get(country.iso2);
-          return <Link key={country.iso2} to={"/country/"+buildCountrySlug(country,dossierByIso)} className="flex items-center justify-between gap-3 border border-bone/10 rounded px-3 py-3 text-bone/75 hover:border-gold/40 hover:text-gold"><span className="flex items-center gap-3"><CountryFlag iso2={country.iso2} className="text-2xl"/>{displayCountryName(country,lang,dossier)}</span>{(dossier||Boolean(DOSSIERS[country.iso2]))&&<span className="text-[10px] uppercase text-gold">{t("countries.dossier")}</span>}</Link>
+          return <Link key={country.iso2} to={"/country/"+buildCountrySlug(country,dossierByIso)} className="flex items-center justify-between gap-3 border border-bone/10 rounded px-3 py-3 text-bone/75 hover:border-gold/40 hover:text-gold"><span className="flex items-center gap-3"><CountryFlag iso2={country.iso2} className="text-2xl"/>{displayCountryName(country,lang,dossier)}</span>{(dossier||Boolean(DOSSIERS[country.iso2]))&&<span className="text-[10px] uppercase text-gold">{DOSSIERS[country.iso2]?.points?(lang==="fr"?"2 lieux":"2 places"):t("countries.dossier")}</span>}</Link>
         })}</div>
       </section>)}</div>
 
