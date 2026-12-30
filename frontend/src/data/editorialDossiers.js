@@ -299,6 +299,62 @@ const englishChapters = {
       "Recipes, music and community organisations transmit traditions that have changed over time. [Soul food](/culture?topic=soul-food) tells a story of available ingredients, kitchen labour, cultural reclamation and family memory.",
       "[Rosa Parks](/figures?topic=rosa-parks) and many other activists connect individual memories to institutional change. The [United States dossier](/country/united-states) offers further political and geographical context."
     ]
+  ],
+  "egypt": [
+    [
+      "Along the Nile",
+      "The Nile Valley and delta shaped settlement, farming and river travel. Political centres shifted across dynasties. Royal funerary complexes dominate much of the Old Kingdom record. Later, buildings at Thebes reveal different arrangements of political and religious authority in the New Kingdom.",
+      "Period boundaries are scholarly conventions, and dates vary slightly between publications. The Nile also carried travellers towards Nubia, beyond Egypt’s modern borders."
+    ],
+    [
+      "The people behind the monuments",
+      "Court officials, administrators and religious institutions sustained pharaonic power. Building monuments required coordinated skills and supplies. Royal inscriptions tell us how rulers presented their authority. Everyday life is harder to see in those texts.",
+      "New Kingdom temples managed goods and land alongside ritual practices. Excavated houses and everyday objects broaden a record long dominated by royal tombs and monuments."
+    ],
+    [
+      "Three scripts on a stone",
+      "Egyptian writing survives on monuments, administrative records, papyri and objects. Writers chose a medium and register to suit each purpose. A royal inscription worked differently from a list of provisions or a letter.",
+      "On the Rosetta Stone, a decree appears in hieroglyphic, Demotic and Greek scripts. The stone belongs to the later Ptolemaic period, long after the Old Kingdom. The photograph shows the stele now held by the British Museum."
+    ],
+    [
+      "What survives",
+      "Religious practices and ideas of the afterlife varied across places and periods. Stone outlasts many organic materials, leaving monuments disproportionately visible beside the remains of everyday life.",
+      "Egyptian culture developed through contact with African and Mediterranean neighbours. Begin with a monument’s date, location, function and catalogue source before applying modern categories of identity to ancient people."
+    ]
+  ],
+  "mali": [
+    [
+      "A connected Sahel",
+      "Across the medieval Sahel, trade routes linked producing regions, market towns and Mediterranean Africa across the Sahara. Routes shifted with political alliances and trading conditions.",
+      "Control of gold resources and trade helped sustain rulers’ power. Administration varied. A map should distinguish political centres, tributary towns and wider spheres of influence."
+    ],
+    [
+      "Mansa Musa and the image of power",
+      "Mansa Musa’s pilgrimage to Mecca via Cairo in 1324–1325 reveals the reach of diplomatic and commercial ties. His image in the Catalan Atlas of 1375 records how Mediterranean mapmakers imagined West Africa. It offers little evidence of his physical appearance.",
+      "Stories of wealth can eclipse the political relationships, religious practices and human networks behind the gold trade. The [pilgrimage narrative](/story/mansa-musa-hajj) distinguishes documented stops from reconstructed routes."
+    ],
+    [
+      "Cities and legacies",
+      "Timbuktu, Gao and Djenné offer different perspectives on trade, scholarship and material heritage. Their relationships to Mali changed over time. Songhai has a distinct political history.",
+      "Regional networks stretched well beyond the borders of present-day Mali. Compare the contemporary geography in [Countries](/countries) with the historical relationships explored here."
+    ]
+  ],
+  "rosa-parks": [
+    [
+      "A life of organising",
+      "One photograph and one date often stand in for years of work by Rosa Parks and local activists. Her papers at the Library of Congress document her choices as a political organiser.",
+      "Collective action takes time, organisations, resources and solidarity. Personal papers reveal alliances, social conditions and risks that commemorations often compress."
+    ],
+    [
+      "Montgomery and the boycott",
+      "In December 1955, Rosa Parks refused to give up her seat on a Montgomery bus. The community turned that decision into a movement against segregation in transport through daily organising, a boycott and legal challenges.",
+      "The bus is one way into the political history of the [United States](/country/united-states). The [mapped journey](/story/rosa-parks-montgomery-detroit) connects Montgomery to other places in her life."
+    ],
+    [
+      "Detroit and activism beyond the South",
+      "The Parks family moved to Detroit in 1957. Discrimination extended beyond the South. Parks continued organising in Detroit and took part in national campaigns.",
+      "Her years working for Representative John Conyers and her later commitments connect citizenship, work and freedom. Her papers trace a civil rights struggle spanning regions and generations."
+    ]
   ]
 };
 Object.entries(englishChapters).forEach(([id,rows])=>rows.forEach(([titleEn,...bodyEn],i)=>{
@@ -306,3 +362,4 @@ Object.entries(englishChapters).forEach(([id,rows])=>rows.forEach(([titleEn,...b
 }));
 DOSSIERS.IN.chapters[1].visualEn={...DOSSIERS.IN.chapters[1].visual,label:"Explore the archive",items:["Ahmadnagar","Bijapur","Malik Ambar","Court painting"]};
 DOSSIERS.IN.chapters[0].body.push("Voir aussi [Les Africains à la cour du Deccan](/diaspora?topic=deccan).");
+DOSSIERS.mali.chapters[1].visualEn={...DOSSIERS.mali.chapters[1].visual,label:"Reading map",items:["Manden","Cairo · 1324","Mecca","Catalan Atlas · 1375"]};
