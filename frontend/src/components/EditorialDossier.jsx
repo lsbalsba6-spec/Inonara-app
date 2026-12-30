@@ -21,10 +21,22 @@ const archiveImages={
 archiveImages["lope-story"]=archiveImages.GA;
 archiveImages["parks-story"]=archiveImages["rosa-parks"];
 archiveImages["mansa-story"]=archiveImages.mali;
+const englishCaptions={
+  "CM": "Sultan’s palace in Foumban, Cameroon — photograph by Njiderma, Wikimedia Commons",
+  "CG": "Loango memorial, Republic of the Congo — Detsed1 (2024)",
+  "CD": "Luba memory board (lukasa) — photograph by Zythème, Wikimedia Commons",
+  "AO": "Njinga’s baptism in Luanda, illustrated in a work published by Giovanni Antonio Cavazzi in 1687. An artist’s interpretation of the event.",
+  "GQ": "Santa Isabel Cathedral, Malabo, Bioko — Denis Barthel, 24 December 2013",
+  "valongo": "Remains of Valongo Wharf, Rio de Janeiro",
+  "capoeira": "Capoeira circle in Salvador, Bahia, 20 November 2019",
+  "jazz": "Louis Armstrong in concert in Amsterdam, 7 February 1959",
+  "great": "The Arthur family in Chicago, 30 August 1920"
+};
 const CHAPTER_PHOTOS={BR:{0:"valongo",2:"capoeira"},US:{2:"great",4:"jazz"},"african-american":{1:"great",2:"jazz"},"great-migration-story":{1:"great"}};
 function RichText({text}){
- return text.split(/(\[[^\]]+\]\(\/[^)]+\)|\*\*[^*]+\*\*)/g).map((part,i)=>{
-  const m=part.match(/^\[([^\]]+)\]\((\/[^)]+)\)$/);
+ return text.split(/(\[[^\]]+\]\((?:https:\/\/|\/)[^)]+\)|\*\*[^*]+\*\*)/g).map((part,i)=>{
+  const m=part.match(/^\[([^\]]+)\]\(((?:https:\/\/|\/)[^)]+)\)$/);
+  if(m&&m[2].startsWith("https://"))return <a key={i} href={m[2]} target="_blank" rel="noreferrer" className="font-semibold text-gold underline underline-offset-4">{m[1]}</a>;
   if(part.startsWith("**")&&part.endsWith("**"))return <strong key={i} className="font-semibold text-gold">{part.slice(2,-2)}</strong>;
   return m?<Link key={i} to={m[2]} className="font-semibold text-gold underline underline-offset-4 hover:text-bone">{m[1]}</Link>:part;
  });
@@ -47,9 +59,13 @@ export default function EditorialDossier({dossierId,narrativeCover=false,hideHea
  useEffect(()=>{if(mode==="guided")document.getElementById("dossier-"+dossierId+"-"+chapter)?.scrollIntoView({block:"start",behavior:"auto"});},[dossierId,chapter,mode]);
  if(!d)return null;
  const active=Math.max(0,Math.min(count-1,chapter));
- const introPhoto=archiveImages[dossierId]||((dossierId==="out-of-africa")?MUSEUM_PHOTOS.origin:null);
+ const localPhoto=(id,photo)=>!fr&&photo&&englishCaptions[id]?{...photo,caption:englishCaptions[id]}:photo;
+ const introPhoto=localPhoto(dossierId,archiveImages[dossierId])||((dossierId==="out-of-africa")?MUSEUM_PHOTOS.origin:null);
  const move=(index)=>{setChapter(index);if(mode==="continuous")document.getElementById("dossier-"+dossierId+"-"+index)?.scrollIntoView({block:"start",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});};
- const photoFor=(c,i)=>narrativeCover&&c.photo===narrativeCover?null:MUSEUM_PHOTOS[c.photo||CHAPTER_PHOTOS[dossierId]?.[i]];
+ const photoFor=(c,i)=>{
+   const id=c.photo||CHAPTER_PHOTOS[dossierId]?.[i];
+   return narrativeCover&&c.photo===narrativeCover?null:localPhoto(id,MUSEUM_PHOTOS[id]);
+ };
  const bibliography=[...new Map(d.chapters.flatMap(c=>c.sources).map(s=>[s[1],s])).values()];
  return <section className="mt-14 border-t border-gold/20 pt-10" data-testid={"editorial-"+dossierId}>
   {!hideHeader&&<><p className="overline text-gold">{lang==="fr"?"Dossier documentaire":"Research dossier"}</p>

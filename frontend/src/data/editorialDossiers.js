@@ -1,3 +1,4 @@
+import { attachCountryEnglish } from "./countryEnglish";
 import { southernDossiers } from "./southernEditions";
 import { GULF_DOSSIERS } from "./gulfEditions";
 import { ATLANTIC_DOSSIERS } from "./atlanticEditions";
@@ -81,7 +82,7 @@ export const DOSSIERS=enrichCentral({
  US:{title:"États-Unis : cinq siècles d’histoires afro-descendantes",en:"United States: African-descended histories",chapters:[
  ch("Avant les États-Unis : les origines africaines",[
  "Une histoire afro-américaine ne commence pas avec la fondation des États-Unis, ni uniquement avec l’esclavage. Les sociétés africaines dont sont issus les ancêtres des populations afro-descendantes possédaient des institutions, des savoirs, des arts et des réseaux commerciaux. Le contexte des royaumes et des civilisations africaines permet de comprendre cette antériorité. Les êtres humains déportés avaient des langues, des mémoires et des liens sociaux qui ne disparaissent pas dans les catégories imposées par les archives.",
- "Les sources de [SlaveVoyages](/diaspora) permettent notamment d’explorer les ports de départ et d’arrivée. La traversée atlantique ne fut pas un simple mouvement entre deux États-nations contemporains. Les zones de capture, les réseaux commerciaux, les ports et les lieux d’installation constituent des niveaux différents de l’histoire. La carte doit présenter cette distinction, et éviter d’attribuer une origine unique à une communauté."
+ "Les sources de [SlaveVoyages](https://www.slavevoyages.org/) permettent notamment d’explorer les ports de départ et d’arrivée. La traversée atlantique ne fut pas un simple mouvement entre deux États-nations contemporains. Les zones de capture, les réseaux commerciaux, les ports et les lieux d’installation constituent des niveaux différents de l’histoire. La carte doit présenter cette distinction, et éviter d’attribuer une origine unique à une communauté."
  ],["slave","kin"]),
  ch("L’esclavage, l’émancipation et les luttes de l’après-guerre",[
  "Le travail forcé, la dépossession et la transmission du statut d’esclave ont structuré les colonies puis une partie de l’économie des États-Unis. Les populations asservies ont développé des formes d’entraide, de résistance et de création, malgré la violence institutionnelle. L’abolition juridique au XIXe siècle n’a pas effacé les inégalités : le passage à l’émancipation a ouvert un nouveau combat pour la citoyenneté, l’éducation et l’accès à la propriété.",
@@ -363,3 +364,5 @@ Object.entries(englishChapters).forEach(([id,rows])=>rows.forEach(([titleEn,...b
 DOSSIERS.IN.chapters[1].visualEn={...DOSSIERS.IN.chapters[1].visual,label:"Explore the archive",items:["Ahmadnagar","Bijapur","Malik Ambar","Court painting"]};
 DOSSIERS.IN.chapters[0].body.push("Voir aussi [Les Africains à la cour du Deccan](/diaspora?topic=deccan).");
 DOSSIERS.mali.chapters[1].visualEn={...DOSSIERS.mali.chapters[1].visual,label:"Reading map",items:["Manden","Cairo · 1324","Mecca","Catalan Atlas · 1375"]};
+
+attachCountryEnglish(DOSSIERS);
