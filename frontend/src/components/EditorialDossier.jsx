@@ -66,7 +66,9 @@ const dialogues = [
  ["TN1","UG0","Quels espaces découvre-t-on en partant de la mosquée de Tunis ou du tombeau royal de Kasubi ?","Which spaces come into view when you start at the mosque in Tunis or the royal tombs at Kasubi?"]
 ];
 
-function PairedReading({id,fr}){
+function PairedReading({id,fr,launch=false}){
+ const [Journey,setJourney]=useState(null);
+ const [status,setStatus]=useState("");
  const row=dialogues.find(([a,b])=>a.slice(0,2)===id||b.slice(0,2)===id);
  if(!row)return null;
  const [a,b,question,questionEn]=row;
@@ -79,9 +81,22 @@ function PairedReading({id,fr}){
    const place=dossier?.points?.[index]?.name?.[lang];
    const chapter=dossier?.chapters?.[index];
    if(!place||!chapter)return null;
-   return {iso,place,chapter,country:names?.of(iso)||iso};
+   return {iso,dossier,place,chapter,country:names?.of(iso)||iso};
  });
  if(cards.some(c=>!c))return null;
+ if(launch)return <div className="mt-5">
+  <button type="button" disabled={status==="loading"} className="w-full text-left px-5 py-4 rounded-xl border border-gold/50 text-gold hover:border-gold" style={{background:"radial-gradient(ellipse at 90% 130%,#285854,#111d1d 68%)"}} onClick={async()=>{
+   setStatus("loading");
+   try{const module=await import("./Journey");setJourney(()=>module.default);setStatus("");}
+   catch{setStatus("error");}
+  }}>
+   <span className="block text-xs tracking-widest uppercase">{fr?"Globe interactif · 4 lieux":"Interactive globe · 4 places"}</span>
+   <span className="block font-serif text-2xl mt-1 text-bone">{cards.map(c=>c.country).join(" × ")}</span>
+   <span className="block text-sm mt-2">{status==="loading"?(fr?"Chargement…":"Loading…"):(fr?"Commencer le voyage →":"Start exploring →")}</span>
+  </button>
+  {status==="error"&&<p role="alert">{fr?"Globe indisponible. Réessaie ou poursuis la lecture ci-dessous.":"Globe unavailable. Retry or read on below."}</p>}
+  {Journey&&<Journey cards={cards} fr={fr} question={fr?question:questionEn} close={()=>setJourney(null)} RichText={RichText} ReferenceList={ReferenceList}/>}
+ </div>;
  return <details className="mt-10 rounded-xl border border-gold/30 bg-gold/5 p-5 md:p-7" lang={lang}>
    <summary className="cursor-pointer text-gold">
      <span className="text-xs uppercase tracking-widest">{fr?"Regards croisés":"Side by side"}</span>
@@ -125,6 +140,7 @@ export default function EditorialDossier({dossierId,narrativeCover=false,hideHea
   {!hideHeader&&<><p className="overline text-gold">{d.points?(fr?"Parcours en deux lieux":"Two places to explore"):(fr?"Dossier documentaire":"Research dossier")}</p>
   <h2 className="font-serif text-4xl text-bone mt-3">{lang==="fr"?d.title:d.en}</h2></>}
   {!fr&&!translated&&<p className="text-sm text-bone/55 mt-3">This extended chapter is currently available in French; English editorial translation is pending.</p>}
+  <PairedReading key={"tour-"+dossierId} id={dossierId} fr={fr} launch/>
   {introPhoto&&<ArchiveFigure key={dossierId+"-intro"} photo={introPhoto}/>}
   <div className="mt-7 border border-bone/10 rounded-xl p-4 bg-[#14110e]" style={{borderTopColor:accent}}>
    <div className="flex flex-wrap justify-between items-center gap-3"><span className="text-sm text-bone/80">{count} {fr?"chapitres":"chapters"}{mode==="guided"?" · "+(active+1)+"/"+count:""}</span><div className="flex flex-wrap gap-2">
