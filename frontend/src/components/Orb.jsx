@@ -9,7 +9,7 @@ const tau=Math.PI*2;
 const wrap=a=>((a+540)%360+360)%360-180;
 
 // Project the geographic sphere at the camera angle. Only the near hemisphere is visible.
-export default function Orb({lon,lat,paused,decorative=false,fr}){
+export default function Orb({lon,lat,paused,decorative=false,fr,points,choose}){
  const ref=useRef(null),view=useRef({lon,lat,paused,revision:0});
  useEffect(()=>{view.current={lon,lat,paused,revision:view.current.revision+1}},[lon,lat,paused]);
  useEffect(()=>{
@@ -19,6 +19,7 @@ export default function Orb({lon,lat,paused,decorative=false,fr}){
   const path=geoPath(projection,ctx);
   let x=view.current.lon,y=view.current.lat,dx=0,dy=0,drag=null,phase=0,frame=0,last=0,revision=-1;
   const circle=(a,b,r)=>{ctx.beginPath();ctx.arc(a,b,r,0,tau)};
+  let pins=[],tap=null;
   function draw(){
    ctx.clearRect(0,0,600,600);
    projection.rotate([-x,-y]);
@@ -45,6 +46,17 @@ export default function Orb({lon,lat,paused,decorative=false,fr}){
     ctx.shadowColor="#ffd273";ctx.shadowBlur=14;circle(297*Math.cos(a),82*Math.sin(a),4);ctx.fillStyle="#ffedc5";ctx.fill();
    }
    ctx.restore();
+   if(points){
+    pins=[];
+    points.forEach((city,i)=>{
+     if(geoDistance([x,y],[city[3],city[2]])>1.5)return;
+     const [a,b]=projection([city[3],city[2]]);
+     pins.push([a,b,i]);
+     circle(a,b,city[4]?3.1:2.1);
+     ctx.fillStyle=city[4]?"#fff1c8":"#ffc56a";ctx.fill();
+     ctx.strokeStyle="#402708";ctx.lineWidth=1;ctx.stroke();
+    });
+   }
    const target=[view.current.lon,view.current.lat];
    if(!decorative&&geoDistance([x,y],target)<1.55){
     const [u,v]=projection(target);
@@ -70,8 +82,9 @@ export default function Orb({lon,lat,paused,decorative=false,fr}){
   function wake(){if(!frame)frame=requestAnimationFrame(tick)}
   const resize=()=>{canvas.width=canvas.height=Math.max(300,Math.min(1200,Math.round(canvas.clientWidth*window.devicePixelRatio)));ctx.setTransform(canvas.width/600,0,0,canvas.width/600,0,0);draw()};
   const observer=new ResizeObserver(resize);observer.observe(canvas);
-  const down=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);wake()};
+  const down=e=>{tap=drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);wake()};
   const move=e=>{if(!drag)return;dx=wrap(dx+(drag[0]-e.clientX)*180/canvas.clientWidth);dy=Math.min(110,Math.max(-110,dy+(e.clientY-drag[1])*150/canvas.clientWidth));drag=[e.clientX,e.clientY]};
+  canvas.onpointerup=e=>{if(!tap||!choose||Math.hypot(tap[0]-e.clientX,tap[1]-e.clientY)>6)return;const rect=canvas.getBoundingClientRect();let best=15,hit=-1;for(const [a,b,i] of pins){const d=Math.hypot(e.clientX-rect.left-a*rect.width/600,e.clientY-rect.top-b*rect.height/600);if(d<best){best=d;hit=i}}if(hit>=0)choose(hit)};
   const end=()=>{drag=null;last=-100;wake()};
   const key=e=>{if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Home"].includes(e.key))return;e.preventDefault();
    if(e.key==="Home")dx=dy=0;
@@ -82,8 +95,8 @@ export default function Orb({lon,lat,paused,decorative=false,fr}){
   if(!decorative){canvas.onpointerdown=down;canvas.onpointermove=move;canvas.onlostpointercapture=end;canvas.onkeydown=key}
   canvas.onviewchange=refresh;
   document.addEventListener("visibilitychange",refresh);resize();wake();
-  return ()=>{cancelAnimationFrame(frame);observer.disconnect();document.removeEventListener("visibilitychange",refresh);canvas.onpointerdown=canvas.onpointermove=canvas.onlostpointercapture=canvas.onkeydown=canvas.onviewchange=null};
- },[decorative]);
+  return ()=>{cancelAnimationFrame(frame);observer.disconnect();document.removeEventListener("visibilitychange",refresh);canvas.onpointerup=canvas.onpointerdown=canvas.onpointermove=canvas.onlostpointercapture=canvas.onkeydown=canvas.onviewchange=null};
+ },[decorative,points,choose]);
  useEffect(()=>{ref.current.onviewchange?.()},[lon,lat,paused]);
  return <canvas className="ino-orb" width="600" height="600" ref={ref} tabIndex={decorative?-1:0} aria-hidden={decorative} role="img"
   aria-label={fr?"Globe terrestre. Glisse ou utilise les flèches. Début pour recentrer.":"Earth. Drag or use arrow keys. Home to recenter."}/>;

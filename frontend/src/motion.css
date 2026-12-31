@@ -137,3 +137,87 @@ html[data-motion=off] :is(main,header,dialog) *,html[data-motion=off] .inonara-c
  html:not([data-motion=off]) .ino-brand h1 img{animation:inoBreathe 8s ease-in-out infinite alternate}
 }
 @keyframes inoBreathe{from{scale:1}to{scale:1.04}}
+
+.ino-earth .ino-orb{width:min(100%,57svh)}
+.ino-earth .ino-picker{max-width:100%;margin-bottom:6px}
+.ino-earth .ino-picker>div{max-width:calc(100% - 112px)}
+.ino-earth .ino-picker a{min-width:0;width:clamp(195px,25vw,365px);max-width:100%}
+.ino-earth .ino-picker button{flex:none}
+.ino-earth .ino-picker em{display:block;color:#ecd1a3;font:italic 21px/1.3 "Cormorant Garamond",serif}
+.ino-earth .ino-picker span{letter-spacing:.1em}
+.cities-open,.trail-filters button,.room-controls button,.room-links a{min-height:44px;border:1px solid #d5a86266;border-radius:32px;padding:8px 17px;color:#edce9d;transition:background .3s,color .3s}
+.cities-open{font-size:14px}
+.city-directory{width:min(850px,95vw);max-height:88svh;margin:auto;background:#150f0b;color:#f5e7cc;padding:0 20px 20px;text-align:left;overscroll-behavior:contain;border:1px solid #ce9c5e70;border-radius:17px}
+.city-directory::backdrop{background:#070502e8}
+.city-head{background:#150f0b;position:sticky;top:0;padding:16px 0 12px;border-bottom:1px solid #d3a45560;z-index:1}
+.city-head input[type=search],.ino-deck select{display:block;width:100%;background:#241a11;border:1px solid #d8ab6d80;border-radius:10px;padding:12px;color:#faecd5;font-size:16px;margin:12px auto}
+.city-head input[type=checkbox]{accent-color:#c89652}
+.city-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:7px;margin:10px 0}
+.city-results button{text-align:left;padding:13px;border-radius:8px;background:#21170f;scroll-margin-top:185px}
+.city-results strong,.city-results em{display:block}
+.city-results small{color:#e8bc79}
+.city-results strong{font:600 26px "Cormorant Garamond",serif}
+.city-results em{font-size:14px}
+.city-results button:is(:hover,:focus-visible){background:#432e1a}
+.ino-deck{padding:52px 0 72px}
+.ino-deck select{max-width:min(90%,560px);margin-bottom:28px}
+.trail-filters,.room-links,.room-controls{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
+.trail-filters{margin:24px auto 16px;max-width:1030px}
+.trail-filters button,.room-links a{font-size:14px}
+.trail-filters button[aria-pressed=true],.cities-open:hover,.room-links a:hover,.room-controls button:hover{background:#e2bf7b;color:#160e06}
+.voyage-map,.ino-stack img{position:absolute;inset:0;width:100%;height:100%;background:radial-gradient(ellipse at 50% 40%,#51361d,#100c08)}
+.ino-stack img{object-fit:cover}
+.trail-reading{max-width:710px;margin:24px auto 0;padding:22px 24px;text-align:left;line-height:1.75;color:#f9eacf;overflow-wrap:anywhere;border-block:1px solid #dfa45355}
+.trail-reading details{font-size:14px;padding:14px 0 0}
+.trail-reading summary{padding:8px 0}
+.room-stage{display:grid;grid-template-columns:minmax(230px,26%) 1fr;gap:18px;perspective:1200px}
+.room-tabs{display:grid;align-content:stretch;perspective:980px}
+.room-tabs button{text-align:left;min-height:56px;padding:12px;font:500 clamp(20px,2vw,29px)/1.1 'Cormorant Garamond',serif;color:#f0dfc7;border-bottom:1px solid #bb884c55;transition:background .4s,transform .4s}
+.room-tabs small{font:12px Outfit,sans-serif;color:#dbae66;margin-right:14px}
+.room-tabs button[aria-pressed=true]{color:#ffe3a3;background:linear-gradient(100deg,#69452080,#24181222);box-shadow:inset 2px 0 #f1c57b}
+.room-scene{isolation:isolate;position:relative;min-width:0;border:1px solid #d7a86060;border-radius:16px;overflow:hidden;touch-action:pan-y;background:radial-gradient(ellipse at 70% 18%,#634321,#170f08 67%)}
+.room-frame{position:relative;display:flex;align-items:flex-end;min-height:530px;height:100%;padding:clamp(24px,4vw,70px);isolation:isolate}
+.room-frame>img,.room-frame:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
+.room-frame:after{content:"";z-index:-2;background:linear-gradient(90deg,#0b0704e8,transparent 95%),linear-gradient(transparent,#0b0805ec)}
+.room-controls{position:absolute;right:18px;top:16px;z-index:2;background:#100b07de;color:#f9dfae;border-radius:36px;font-size:15px}
+.room-controls button{font-size:21px;padding:5px 13px}
+.room-copy{max-width:570px;padding-top:100px;line-height:1.65}
+.room-copy h3{font:500 clamp(44px,6vw,90px)/1.03 "Cormorant Garamond",serif;overflow-wrap:anywhere}
+.room-hook{font:italic 26px/1.15 "Cormorant Garamond",serif;color:#ffdca6;margin:16px 0}
+.room-entry{display:inline-block;background:#e6c083;color:#150f08;padding:13px 22px;margin-top:22px;border-radius:40px}
+.room-copy small{display:block;font-size:12px;margin-top:16px}
+.room-links{grid-column:1/-1}
+.room-rings{position:absolute;right:-12%;top:-12%;width:62%;aspect-ratio:1;border:1px dotted #edbf75aa;border-radius:50%;pointer-events:none;z-index:-1}
+.room-rings i{position:absolute;border-radius:50%;inset:10%;border:1px solid #fed89470}
+.room-rings i:nth-child(2){inset:21%;border-style:dashed}
+.room-rings i:nth-child(3){inset:32%}
+.room-rings i:before{content:"";position:absolute;left:50%;top:-4px;width:8px;height:8px;border-radius:50%;background:#ffdf99;box-shadow:0 0 14px #fabe59}
+@keyframes openRoom{from{opacity:.3;transform:perspective(1000px) rotateY(-12deg) translateZ(-75px)}to{opacity:1;transform:none}}
+@keyframes roomFocus{from{scale:1.17}to{scale:1}}
+@keyframes roomTurn{to{rotate:1turn}}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-motion=off]) :is(.room-copy,.room-links,.trail-reading,.room-arrival){animation:openRoom .65s ease-out both}
+ html:not([data-motion=off]) .room-frame>img{animation:roomFocus 9s ease-out both}
+ html:not([data-motion=off]) .room-rings i{animation:roomTurn 34s linear infinite}
+ html:not([data-motion=off]) .room-rings i:nth-child(2){animation-direction:reverse;animation-duration:20s}
+ html:not([data-motion=off]) .room-rings i:nth-child(3){animation-duration:13s}
+ html:not([data-motion=off]) .room-tabs button:is(:hover,:focus-visible,[aria-pressed=true]){transform:rotateY(7deg) translateZ(12px)}
+ html:not([data-motion=off]) .room-directions a{transition:translate .4s}
+ html:not([data-motion=off]) .room-directions a:is(:hover,:focus-visible){translate:10px}
+}
+@media(max-width:800px){
+ .ino-earth .ino-orb{width:min(88vw,36svh)}
+ .ino-earth .ino-picker strong{font-size:24px}
+ .ino-earth .ino-picker em{font-size:18px}
+ .ino-earth .ino-picker span{font-size:10px}
+ .room-stage{grid-template-columns:minmax(0,1fr)}
+ .room-tabs{grid-template-columns:1fr 1fr;gap:4px}
+ .room-tabs button{font-size:19px;padding:9px 5px;min-height:46px;overflow-wrap:anywhere}
+ .room-tabs small{margin-right:5px;font-size:10px}
+ .room-frame{min-height:420px;padding:18px}
+ .room-copy h3{font-size:38px}
+ .room-hook{font-size:22px}
+ .trail-filters button{padding:7px 10px}
+ .ino-stack strong{font-size:24px}
+ .ino-stack{height:275px}
+}

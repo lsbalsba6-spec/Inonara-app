@@ -1,4 +1,3 @@
-import TrailDeck from "../components/TrailDeck";
 import {Pause} from "../components/Motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, Lock } from "lucide-react";
@@ -68,7 +67,7 @@ const Worlds = () => {
         </p>
       </section>
 
-      <TrailDeck/>
+
       {/* World grid */}
       <section className="relative z-10 max-w-[1500px] mx-auto px-5 sm:px-8 md:px-12 pb-24" data-testid="worlds-grid">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">

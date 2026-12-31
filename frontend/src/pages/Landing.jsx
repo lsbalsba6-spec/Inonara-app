@@ -1,3 +1,4 @@
+import RoomStage from "../components/RoomStage";
 import TrailDeck from "../components/TrailDeck";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
@@ -105,8 +106,9 @@ const Landing = () => {
   }, []);
 
   const displayModules = useMemo(() => {
-    if (modules.length) return modules;
-    return fallbackModules[lang] || fallbackModules.en;
+    const base=fallbackModules[lang]||fallbackModules.en;
+    const ids=new Set(base.map(item=>item.id));
+    return [...base.map(item=>({...modules.find(m=>m.id===item.id),...item})),...modules.filter(m=>!ids.has(m.id))];
   }, [modules, lang]);
 
   return (
@@ -175,7 +177,7 @@ const Landing = () => {
       </section>
 
       {/* MODULES BENTO */}
-      <TrailDeck/>
+
       <section className="max-w-[1600px] mx-auto px-6 md:px-10 py-24" data-testid="modules-section">
         <div className="flex items-end justify-between mb-12 gap-6 flex-wrap">
           <div>
@@ -187,44 +189,14 @@ const Landing = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-8 lg:grid-cols-12 gap-6 auto-rows-[220px]">
-          {displayModules.map((m, idx) => {
-            const exhibit=ERA_EXHIBITS[m.id];const photo=exhibit&&MUSEUM_PHOTOS[exhibit.photo];
-            const layouts = [
-              "md:col-span-5 lg:col-span-7 row-span-2",
-              "md:col-span-3 lg:col-span-5 row-span-1",
-              "md:col-span-4 lg:col-span-5 row-span-1",
-              "md:col-span-4 lg:col-span-7 row-span-2",
-              "md:col-span-4 lg:col-span-4 row-span-1",
-              "md:col-span-4 lg:col-span-4 row-span-1",
-              "md:col-span-4 lg:col-span-8 row-span-2",
-              "md:col-span-4 lg:col-span-4 row-span-2",
-            ];
-            return (
-              <Link
-                to={`/module/${m.id}`}
-                key={m.id}
-                data-testid={`module-card-${m.id}`}
-                className={`museum-card relative overflow-hidden group ${layouts[idx % layouts.length]}`}
-              >
-                <img src={photo?.src || moduleImage[m.id] || ARTIFACT} loading="lazy" alt={photo?.caption || m.title} className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-70 group-hover:scale-105 transition-all duration-1000" />
-                <div className="absolute inset-0 bg-gradient-to-t from-ebony via-ebony/60 to-transparent" />
-                <div className="relative h-full p-6 flex flex-col justify-end">
-                  <p className="overline text-[0.65rem]" style={exhibit?{color:exhibit.accent}:undefined}>{m.era}</p>
-                  <h3 className="font-serif text-2xl md:text-3xl text-bone mt-2 leading-tight">{m.title}</h3>
-                  <p className="text-bone/70 text-sm font-light mt-2 max-w-md line-clamp-2">{m.subtitle}</p>{photo&&<p className="mt-2 text-[10px] text-bone/70 line-clamp-2">{photo.credit} · {photo.license}</p>}
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-
+        <RoomStage items={displayModules} images={moduleImage}/>
         <details className="mt-5 text-xs text-bone/60"><summary className="cursor-pointer text-gold">{lang==="fr"?"Crédits et licences des images des salles":"Gallery image credits and licenses"}</summary><ul className="mt-3 space-y-2">{Object.values(ERA_EXHIBITS).map(e=>{const p=MUSEUM_PHOTOS[e.photo];return <li key={e.dossier}>{p.caption} · {p.credit} · <a href={p.page} target="_blank" rel="noreferrer" className="underline text-gold">{lang==="fr"?"Notice":"Record"}</a> · <a href={p.licenseUrl} target="_blank" rel="noreferrer" className="underline">{p.license}</a></li>})}</ul></details>
         {!modulesReady && (
           <p className="sr-only" aria-live="polite">{t("common.loading")}</p>
         )}
       </section>
 
+      <TrailDeck/>
       {/* CROSS-MODULE EXPLORATION */}
       <section className="border-y border-[#2A2421] bg-[#100e0c]" data-testid="exploration-routes">
         <div className="max-w-[1600px] mx-auto px-6 md:px-10 py-20 md:py-24">

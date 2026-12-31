@@ -45,11 +45,11 @@ const ModulePage = () => {
       )}
 
       {exhibit&&<>
-       <div className="grid lg:grid-cols-[1.15fr_1fr] gap-6 items-start mt-8">
+       <div key={id} className="room-arrival grid lg:grid-cols-[1.15fr_1fr] gap-6 items-start mt-8">
          <ArchiveFigure photo={MUSEUM_PHOTOS[exhibit.photo]} key={id}/>
          <div className="p-5 border border-bone/10 rounded-xl mt-6 bg-[#17130f]" style={{borderTopColor:exhibit.accent}}>
            <h2 className="font-serif text-2xl text-bone">{fr?"À découvrir dans cette salle":"Explore this gallery"}</h2>
-           <div className="mt-4 grid gap-2">{exhibit.links.map(([href,f,e])=><Link key={href} to={href} className="block border-b border-bone/10 py-3 text-bone hover:text-gold" style={{borderLeft:"2px solid "+exhibit.accent,paddingLeft:12}}>{fr?f:e} <span className="text-gold"> →</span></Link>)}</div>
+           <div className="room-directions mt-4 grid gap-2">{exhibit.links.map(([href,f,e])=><Link key={href} to={href} className="block border-b border-bone/10 py-3 text-bone hover:text-gold" style={{borderLeft:"2px solid "+exhibit.accent,paddingLeft:12}}>{fr?f:e} <span className="text-gold"> →</span></Link>)}</div>
          </div>
        </div>
        <EditorialDossier key={id} dossierId={exhibit.dossier} accent={exhibit.accent}/>
