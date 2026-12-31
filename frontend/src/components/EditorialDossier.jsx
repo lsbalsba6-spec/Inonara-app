@@ -46,6 +46,59 @@ function ReferenceList({refs}){
   {meta?<><p className="text-xs uppercase tracking-wider text-gold/80">{meta[0]}</p><a href={url} target="_blank" rel="noreferrer" className="block text-bone/90 font-medium underline underline-offset-4 hover:text-gold">{meta[2]}</a><p className="text-xs leading-relaxed text-bone/65 mt-1">{meta[1]} · {meta[3]}{meta[4]?" · "+meta[4]:""}</p></>:<a href={url} target="_blank" rel="noreferrer" className="underline underline-offset-4">{label}</a>}
  </li>)}</ol>
 }
+// Each stop combines an ISO country code with a zero-based chapter index.
+const dialogues = [
+ ["DZ0","SO0","Quels indices permettent de distinguer la faune d’un paysage des animaux que les artistes ont choisi de représenter ?","How can we distinguish the animals that lived in a landscape from those artists chose to depict?"],
+ ["BF0","SZ0","Quelles traces permettent de distinguer la production de métal de la collecte de pigments ?","What evidence distinguishes metal production from pigment gathering?"],
+ ["BI0","RW0","Comment raconter une cour royale à travers le son d’un tambour ou la reconstitution d’un palais ?","How can a drum’s sound or a reconstructed palace tell the story of a royal court?"],
+ ["KM1","CI0","Que révèle un plan de ville sur les familles qui y vivent ? Quelles relations restent invisibles ?","What can a city plan tell us about the families living there? Which relationships remain invisible?"],
+ ["DJ0","NA1","Où va l’eau quand elle quitte le lac ? Comment arrive-t-elle sur les dunes ?","Where does water go when it leaves the lake? How does it reach the dunes?"],
+ ["EG1","SD0","Quels repères du paysage aident à situer les temples et les sépultures ?","Which landmarks help locate temples and burial sites?"],
+ ["ER1","LY0","Du quai à l’intérieur des terres, quelles étapes du transport peut-on documenter ?","From the waterfront to the hinterland, which stages of transport can we document?"],
+ ["ET0","ZM1","Pourquoi un assemblage en bois peut-il traverser les millénaires ? Compare ses conditions de conservation à celles des stèles.","How can joined timbers survive for millennia? Compare their preservation with that of stone stelae."],
+ ["GN0","LR1","Que change le fait d’observer une montagne de bas en haut, puis une forêt du sol à la canopée ?","How does the scale change when we look up a mountain and then from forest floor to canopy?"],
+ ["GW1","MU1","Comment un mémorial et un lieu de refuge transmettent-ils la mémoire de l’esclavage ?","How do a memorial and a place of refuge preserve memories of slavery?"],
+ ["LS0","MG0","Comment la hauteur d’un site sert-elle la défense ou la mémoire du pouvoir royal ?","How can high ground support defence or preserve memories of royal power?"],
+ ["MW0","NG1","Que perd-on si l’on regarde une peinture ou une sculpture sans voir le lieu où elle se trouve ?","What do we miss when we see a painting or sculpture without its surroundings?"],
+ ["ML0","NE0","Comment les crues et les échanges caravaniers ont-ils influencé le choix des lieux où bâtir ?","How did floods and caravan trade influence where people built their homes?"],
+ ["MR1","MA1","Du quartier à la route caravanière, à quelle échelle peut-on comprendre un ksar ?","From a neighbourhood to a caravan route, at what scale can we understand a ksar?"],
+ ["SC0","SS1","Où tracer la limite entre terre et eau autour d’une lagune et dans une plaine inondable ?","Where would you draw the line between land and water around a lagoon and on a floodplain?"],
+ ["TN1","UG0","Quels espaces découvre-t-on en partant de la mosquée de Tunis ou du tombeau royal de Kasubi ?","Which spaces come into view when you start at the mosque in Tunis or the royal tombs at Kasubi?"]
+];
+
+function PairedReading({id,fr}){
+ const row=dialogues.find(([a,b])=>a.slice(0,2)===id||b.slice(0,2)===id);
+ if(!row)return null;
+ const [a,b,question,questionEn]=row;
+ const stops=a.startsWith(id)?[a,b]:[b,a];
+ const lang=fr?"fr":"en";
+ const names=typeof Intl.DisplayNames==="function"?new Intl.DisplayNames([lang],{type:"region"}):null;
+ const cards=stops.map(stop=>{
+   const iso=stop.slice(0,2), index=Number(stop[2]);
+   const dossier=DOSSIERS[iso];
+   const place=dossier?.points?.[index]?.name?.[lang];
+   const chapter=dossier?.chapters?.[index];
+   if(!place||!chapter)return null;
+   return {iso,place,chapter,country:names?.of(iso)||iso};
+ });
+ if(cards.some(c=>!c))return null;
+ return <details className="mt-10 rounded-xl border border-gold/30 bg-gold/5 p-5 md:p-7" lang={lang}>
+   <summary className="cursor-pointer text-gold">
+     <span className="text-xs uppercase tracking-widest">{fr?"Regards croisés":"Side by side"}</span>
+     <span className="block font-serif text-2xl mt-2">{cards.map(c=>c.country).join(" × ")}</span>
+     <span className="block text-sm mt-1 text-bone/80">{cards.map(c=>c.place).join(" · ")}</span>
+   </summary>
+   <p className="font-serif text-xl my-6">{fr?question:questionEn}</p>
+   <div className="grid gap-6 md:grid-cols-2">
+    {cards.map(({iso,place,chapter,country})=><section key={iso} className="min-w-0 border-t border-gold/25 pt-4" style={{overflowWrap:"anywhere"}}>
+     <p className="text-sm text-gold">{country} · {place}</p>
+     <h4 className="font-serif text-xl mt-2">{fr?chapter.title:chapter.titleEn}</h4>
+     {(fr?chapter.body:chapter.bodyEn).map((p,i)=><p key={i} className="mt-3 leading-7 text-bone/80"><RichText text={p}/></p>)}
+     <div className="text-sm text-bone/70"><ReferenceList refs={chapter.sources}/></div>
+    </section>)}
+   </div>
+ </details>
+}
 export default function EditorialDossier({dossierId,narrativeCover=false,hideHeader=false,accent="#d4af37",narrativePoints=[]}){
  const {lang}=useI18n(),fr=lang==="fr";const original=DOSSIERS[dossierId];
  const translated=original?.chapters.every(c=>c.titleEn&&c.bodyEn?.length);
@@ -107,6 +160,7 @@ export default function EditorialDossier({dossierId,narrativeCover=false,hideHea
    <details className="text-sm text-bone/60 mt-5"><summary className="cursor-pointer text-gold/90">{fr?"Sources du chapitre":"Chapter sources"}</summary><ReferenceList refs={c.sources}/></details>
   </article>)}</div>
   {mode==="guided"&&<div className="mt-8 flex items-center justify-between gap-3"><button type="button" disabled={active===0} className="border border-gold/30 px-4 py-3 text-gold disabled:opacity-40" onClick={()=>move(active-1)}>{fr?"← Précédent":"← Previous"}</button><button type="button" disabled={active===count-1} className="bg-gold text-ebony px-4 py-3 disabled:opacity-40" onClick={()=>move(active+1)}>{fr?"Suivant →":"Next →"}</button></div>}
+  <PairedReading key={dossierId} id={dossierId} fr={fr}/>
   <section className="mt-12 border-t border-gold/20 pt-8" lang={fr?"fr":"en"} aria-label={fr?"Bibliographie":"Bibliography"}>
     <h3 className="font-serif text-2xl text-gold">{fr?"Bibliographie et ressources documentaires":"Bibliography and further reading"}</h3>
     <p className="text-sm text-bone/65 mt-3">{fr?"Les titres d’origine et liens vers les publications permettent de vérifier le récit. Les dates d’inscription patrimoniale et dates d’objets ne sont pas des dates de publication.":"Original titles link to the publications. Heritage listing and object dates differ from publication dates."}</p>
