@@ -1,3 +1,4 @@
+import TrailDeck from "../components/TrailDeck";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -174,6 +175,7 @@ const Landing = () => {
       </section>
 
       {/* MODULES BENTO */}
+      <TrailDeck/>
       <section className="max-w-[1600px] mx-auto px-6 md:px-10 py-24" data-testid="modules-section">
         <div className="flex items-end justify-between mb-12 gap-6 flex-wrap">
           <div>

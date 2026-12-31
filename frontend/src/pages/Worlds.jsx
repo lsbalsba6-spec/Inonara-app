@@ -1,3 +1,5 @@
+import TrailDeck from "../components/TrailDeck";
+import {Pause} from "../components/Motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, Lock } from "lucide-react";
 import { INONARA_LOGO, AFROATLAS_LOGO } from "../lib/brand";
@@ -44,10 +46,11 @@ const Worlds = () => {
       </div>
 
       {/* Top bar */}
-      <header className="relative z-10 max-w-[1500px] mx-auto px-5 sm:px-8 md:px-12 pt-7 pb-4 flex items-center justify-between gap-3">
+      <header className="relative z-10 max-w-[1500px] mx-auto px-5 sm:px-8 md:px-12 pt-7 pb-4 flex flex-wrap items-center justify-between gap-3">
         <Link to="/" className="flex items-center gap-3 group" data-testid="worlds-brand-link" aria-label={`INONARA — ${t("nav.home")}`}>
           <img src={INONARA_LOGO} alt="INONARA" className="h-10 sm:h-12 md:h-14 w-auto object-contain" />
         </Link>
+        <Pause/>
         <div className="flex items-center gap-1 border border-[#3a2a1c] bg-black/30 backdrop-blur px-1.5 py-1" data-testid="worlds-lang">
           <button onClick={() => setLang("en")} className={`px-2 py-0.5 text-[10px] uppercase tracking-[0.18em] ${lang === "en" ? "bg-[#c89b54] text-[#1a120b]" : "text-bone/70 hover:text-[#e0c870]"}`} data-testid="worlds-lang-en">EN</button>
           <button onClick={() => setLang("fr")} className={`px-2 py-0.5 text-[10px] uppercase tracking-[0.18em] ${lang === "fr" ? "bg-[#c89b54] text-[#1a120b]" : "text-bone/70 hover:text-[#e0c870]"}`} data-testid="worlds-lang-fr">FR</button>
@@ -65,6 +68,7 @@ const Worlds = () => {
         </p>
       </section>
 
+      <TrailDeck/>
       {/* World grid */}
       <section className="relative z-10 max-w-[1500px] mx-auto px-5 sm:px-8 md:px-12 pb-24" data-testid="worlds-grid">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">

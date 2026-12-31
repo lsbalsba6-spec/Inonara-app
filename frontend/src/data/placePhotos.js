@@ -1,5 +1,66 @@
 // Local display copies, original records and reuse terms on Wikimedia Commons.
 const records={
+  "dz-0": {
+    "src": "/archives/places/dz-0.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Tassilli_Elephas.png",
+    "credit": "José-Manuel Benito Álvarez",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "x": 77,
+    "y": 25,
+    "fr": "Tassili n’Ajjer · Dessin d’après une gravure d’éléphant, 2006",
+    "en": "Tassili n’Ajjer · Drawing after an elephant engraving, 2006",
+    "guide": {
+      "fr": "Suis la courbe de la trompe. Que montre le dessin et que manque-t-il pour comprendre la surface de la roche ?",
+      "en": "Trace the curve of the trunk. What can this drawing tell us and what is missing about the rock surface?"
+    }
+  },
+  "dz-1": {
+    "src": "/archives/places/dz-1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Algiers_-_Street_in_the_Casbah.jpg",
+    "credit": "Lévy Fils et Cie",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "x": 50,
+    "y": 43,
+    "fr": "Alger · Rue de la Casbah, carte postale vers 1910",
+    "en": "Algiers · Casbah street, postcard, c. 1910",
+    "guide": {
+      "fr": "Observe les passants près des portes. Comment leurs silhouettes aident-elles à estimer la hauteur des maisons ?",
+      "en": "Look at the people near the doors. How do their silhouettes help you gauge the height of the houses?"
+    }
+  },
+  "so-0": {
+    "src": "/archives/places/so-0.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Laas_Geel_cow_herd.jpg",
+    "credit": "najeeb",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "x": 58,
+    "y": 58,
+    "fr": "Laas Geel · Bovins peints sur la roche, photographie de 2005",
+    "en": "Laas Geel · Cattle painted on rock, photograph from 2005",
+    "guide": {
+      "fr": "Observe les cornes du petit bovin au centre. Peux-tu retrouver le même contour sur le grand animal à gauche ?",
+      "en": "Look at the horns of the small animal in the centre. Can you find the same outline on the larger one to the left?"
+    }
+  },
+  "so-1": {
+    "src": "/archives/places/so-1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ruins_of_Zeila.jpg",
+    "credit": "Zeila Adal",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "x": 38,
+    "y": 47,
+    "fr": "Zeila · Arcades en ruine, 2025",
+    "en": "Zeila · Ruined arches, 2025",
+    "guide": {
+      "fr": "Suis les pierres qui dessinent les arcs. Où s’arrête le mur et où commence le ciel ?",
+      "en": "Follow the stones around the arches. Where does the wall end and the sky begin?"
+    }
+  }
+,
   "ml-0": {
     "src": "/archives/places/ml-0.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Djenne_great_mud_mosque.jpg",

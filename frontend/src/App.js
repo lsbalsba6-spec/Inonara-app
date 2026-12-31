@@ -1,3 +1,5 @@
+import Motion from "./components/Motion";
+import "./motion.css";
 import "@/App.css";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { useEffect } from "react";
@@ -101,7 +103,7 @@ function App() {
     <I18nProvider>
     <div className="App grain">
       <BrowserRouter>
-        <ScrollToTop />
+        <ScrollToTop /><Motion />
         <Shell />
       </BrowserRouter>
     </div>

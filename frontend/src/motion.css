@@ -1,0 +1,123 @@
+.ino-gate{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;display:grid;align-content:center;color:#fff4db}
+.ino-gate .inonara-map{pointer-events:none;z-index:-1}
+.ino-bar,.ino-menu-top,.ino-head,.ino-tools,.ino-toggle,.ino-picker,.ino-actions,.ino-shortcuts,.ino-head nav{display:flex;align-items:center}
+.ino-bar{position:absolute;inset:14px 4vw auto;justify-content:space-between;z-index:2}
+.ino-bar button,.ino-pause{font-size:11px;letter-spacing:.14em;color:#e3c18d;min-height:42px;padding:0 12px}
+.ino-bar button[aria-pressed=true]:not(.ino-pause){background:#e2bf7b;color:#16110b}
+.ino-stage{margin:auto;position:relative;width:min(1440px,96vw);display:grid;grid-template-columns:48% 52%;grid-template-rows:1fr 1fr;padding:70px 0 42px;align-items:center;text-align:center}
+.ino-brand{align-self:end}
+.ino-brand h1{font:clamp(2rem,6vw,7rem) 'Cormorant Garamond',serif;letter-spacing:.09em}
+.ino-brand img{margin:auto;width:100%;height:min(32vh,24vw);object-fit:contain;filter:drop-shadow(0 0 40px #dca35b30)}
+.ino-brand p,.ino-picker span,.ino-earth small,.ino-shortcuts a,.ino-head nav a{font-size:11px;letter-spacing:.19em;text-transform:uppercase;color:#e1c08e}
+.ino-brand p{margin:18px auto 0;max-width:90%;line-height:1.9}
+.ino-actions{align-self:start;flex-direction:column;gap:15px;margin-top:30px;font-size:14px;color:#eed7ad}
+.ino-actions a{padding:10px 16px}
+.ino-actions .ino-enter,.ino-toggle{justify-content:center;gap:10px;border:1px solid #c7a46699;border-radius:99px;background:linear-gradient(115deg,#eacb8b,#bf8e4c);color:#160e06}
+.ino-actions .ino-enter{padding:16px 27px;letter-spacing:.07em;font-size:16px;box-shadow:0 6px 42px #bd863521}
+.ino-enter span{display:inline-block;margin-left:20px;transition:translate .4s}
+.ino-enter:hover span{translate:6px}
+.ino-earth{grid-area:1/2/3/3;min-width:0}
+.ino-orb{display:block;width:min(100%,66vh);aspect-ratio:1;margin:auto;touch-action:pan-y;cursor:grab;background:radial-gradient(circle,#9e74353b 48%,transparent 71%)}
+.ino-orb:active{cursor:grabbing}
+.ino-picker{gap:12px;justify-content:center;margin:5px auto 10px}
+.ino-picker button{width:46px;height:46px;border-radius:50%;border:1px solid #dcb06a77;font-size:22px}
+.ino-picker button:hover,.ino-toggle:hover{background:#ffe0a2;color:#151008}
+.ino-picker a{display:block;min-width:190px}
+.ino-picker strong{display:block;font:500 32px/1.2 'Cormorant Garamond',serif}
+.ino-earth small{font-size:10px;letter-spacing:.12em;color:#c5b69d}
+.ino-head{padding:10px 4vw;justify-content:space-between;gap:16px;max-width:1800px;margin:auto}
+.ino-head [data-testid=brand-logo]{width:auto;max-width:145px;height:54px;object-fit:contain}
+.ino-tools{gap:16px}
+.ino-head nav{gap:clamp(14px,2vw,40px);perspective:650px}
+.ino-head nav a{display:block;letter-spacing:.14em;color:#eee0cb;padding:12px 0}
+.ino-head nav a[aria-current],.ino-head nav a:hover{color:#f3be62}
+.ino-toggle{min-height:44px;padding:0 17px;font-size:14px}
+.ino-menu{margin:0;width:100%;height:100%;max-width:none;max-height:none;overflow:auto;overscroll-behavior:contain;background:radial-gradient(ellipse at 20% 60%,#382714,#0e0b08 65%);color:#fff3df;padding:0 5vw 30px}
+.ino-menu-top{position:sticky;top:0;gap:18px;min-height:72px;background:#100c09f5;border-bottom:1px solid #dbb87644;z-index:3}
+.ino-menu-top>a{font:600 24px 'Cormorant Garamond',serif;letter-spacing:.15em;margin-right:auto}
+.ino-hall{display:grid;grid-template-columns:36% 1fr;gap:6vw;align-items:center;min-height:68svh;max-width:1500px;margin:auto}
+.ino-compass{text-align:center;font:italic 38px 'Cormorant Garamond',serif;color:#eeca8b}
+.ino-compass canvas{pointer-events:none}
+.ino-hall nav{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;perspective:950px}
+.ino-hall nav a{display:flex;gap:12px;align-items:center;font:500 clamp(20px,2.1vw,36px)/1.15 'Cormorant Garamond',serif;min-height:clamp(56px,9vh,95px);border-bottom:1px solid #cda45c42}
+.ino-hall small,.ino-hall nav a span{color:#daa957;font:12px Outfit,sans-serif}
+.ino-hall nav a span{margin-left:auto;font-size:16px}
+.ino-hall nav a:is(:hover,:focus-visible,[aria-current]),.ino-shortcuts a:hover{color:#f9ce87}
+.ino-shortcuts{gap:10px 26px;flex-wrap:wrap;border-top:1px solid #cda45c42;padding-top:16px}
+.ino-shortcuts a{padding:12px 0}
+.ino-menu :focus-visible,.ino-gate :focus-visible,.ino-head :focus-visible,main :is(a,button,summary,select):focus-visible{outline:2px solid #f9cc7c;outline-offset:3px}
+@media(max-width:1120px){.ino-head nav{display:none}.ino-hall{grid-template-columns:30% 1fr}}
+@media(max-width:800px){
+ .ino-stage{grid-template-columns:100%;grid-template-rows:auto;gap:14px;padding:68px 0 24px}
+ .ino-brand img{height:clamp(98px,17svh,178px)}
+ .ino-brand p{margin-top:5px;font-size:10px}
+ .ino-earth{grid-area:auto}
+ .ino-orb{width:min(88vw,40svh)}
+ .ino-actions{margin-top:2px;gap:4px}
+ .ino-picker{margin:0 auto 4px;gap:6px}
+ .ino-picker strong{font-size:25px}
+ .ino-head [data-testid=brand-logo]{max-width:110px;height:44px}
+ .ino-hall{display:block;min-height:auto}
+ .ino-compass{display:none}
+ .ino-hall nav{grid-template-columns:1fr;gap:0;margin:8px 0 20px}
+ .ino-hall nav a{font-size:24px;min-height:54px}
+ .ino-menu-top{flex-wrap:wrap;gap:4px;padding:6px 0}
+ .ino-menu-top>a{font-size:16px}
+ .ino-menu-top .ino-toggle{padding:0 10px;order:1}
+ .ino-menu-top .ino-pause{order:2;width:100%;min-height:32px}
+ .ino-lang{display:none}
+ .ino-tools{gap:8px}
+ .ino-head{gap:6px}
+}
+@keyframes inoArrive{from{opacity:0;transform:perspective(950px) translateZ(-92px) rotateX(-9deg)}to{opacity:1;transform:none}}
+@keyframes inoFold{from{opacity:0;transform:rotateX(-62deg) translateZ(-50px)}to{opacity:1;transform:none}}
+@keyframes inoRise{from{opacity:.42;translate:0 34px;scale:.96}to{opacity:1;translate:0;scale:1}}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-motion=off]) :is(.ino-stage,.ino-picker a,.ino-compass span,.ino-menu[open],.ino-hall nav a){animation:inoArrive .62s cubic-bezier(.15,.7,.25,1) backwards}
+ html:not([data-motion=off]) .ino-hall nav a{animation-name:inoFold;animation-delay:calc(var(--order)*32ms);transform-origin:top}
+ html:not([data-motion=off]) :is(.ino-hall nav a,.ino-toggle,.ino-head nav a,.ino-picker button,.ino-actions a,main a.group,main a.border,main button.border,main a.museum-card,main a.inonara-card,[data-testid=archive-figure] button){transition:rotate .28s,translate .28s,scale .25s,box-shadow .3s,color .3s,border-color .3s}
+ html:not([data-motion=off]) :is(.ino-hall nav a,.ino-head nav a):is(:hover,:focus-visible){rotate:x 9deg;translate:0 -3px;text-shadow:0 5px 20px #fec36866}
+ html:not([data-motion=off]) :is(.ino-toggle,.ino-picker button,.ino-actions a):hover{scale:1.045}
+ html:not([data-motion=off]) :is(main button,main a,.ino-toggle,.ino-hall a):active{scale:.97}
+ @media(hover:hover){
+  html:not([data-motion=off]) main :is(a.group,a.border,button.border,a.museum-card,a.inonara-card,[data-testid=archive-figure]>button):not(dialog *):hover{transform:perspective(880px) rotateX(var(--iy,0deg)) rotateY(var(--ix,0deg)) translateZ(8px);box-shadow:0 14px 34px #0005;border-color:#c89652}
+ }
+ @supports(animation-timeline:view()){
+  html:not([data-motion=off]) main :is([data-exhibit-index],.museum-card,[data-testid=exploration-routes] a,[data-testid=archive-figure]):not(dialog *){animation:inoRise linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
+  html:not([data-motion=off]) main [data-testid=worlds-grid] .inonara-card img{animation:inoScape linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+ }
+}
+@keyframes inoScape{from{scale:1.18;translate:0 -5%}to{scale:1.18;translate:0 5%}}
+html[data-motion=off] :is(main,header,dialog) *,html[data-motion=off] .inonara-card{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.App *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.ino-deck{position:relative;max-width:1280px;margin:0 auto;padding:24px 0;text-align:center;color:#edd6ac;overflow:hidden}
+.ino-stack{width:63%;height:clamp(230px,32vw,420px);position:relative;perspective:1300px;margin:12px auto 24px;touch-action:pan-y}
+.ino-stack>*{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:hidden;border:1px solid #edc68770;border-radius:12px;background:#1a110b;text-align:left;transition:transform .65s cubic-bezier(.2,.8,.2,1),filter .5s}
+.ino-stack>.ino-current{z-index:2;box-shadow:0 12px 38px #0009}
+.ino-stack .ino-prev{transform:translateX(-49%) translateZ(-245px) rotateY(36deg);filter:brightness(.5)}
+.ino-stack .ino-next{transform:translateX(49%) translateZ(-245px) rotateY(-36deg);filter:brightness(.5)}
+.ino-stack a:hover,.ino-stack a:focus-visible{filter:brightness(.95)}
+.ino-stack img{width:100%;height:100%;object-fit:cover;transition:scale 1s}
+.ino-stack a:hover img{scale:1.07}
+.ino-stack a:not(.ino-current) span{opacity:0}
+.ino-stack span{transition:opacity .4s;position:absolute;inset:0;display:flex;flex-direction:column;justify-content:end;background:linear-gradient(transparent 25%,#110905f5);padding:clamp(15px,3vw,42px)}
+.ino-stack strong{font:500 clamp(26px,3.8vw,60px)/1.08 'Cormorant Garamond',serif;color:#fff4db}
+.ino-stack small{letter-spacing:.13em;text-transform:uppercase;font-size:12px;margin-bottom:8px}
+.ino-deck details{font-size:12px;color:#c5b69d;padding:5px 16px}
+.ino-deck details a{text-decoration:underline}
+.ino-deck summary{cursor:pointer}
+.ino-deck .ino-picker{gap:20px;font-size:14px}
+@media(max-width:800px){
+ .ino-stack{width:73%}
+ .ino-stack small{font-size:10px}
+ .ino-tools [data-testid=header-search]:has(form){position:absolute;inset:0;background:#100e0c;z-index:5;padding:10px}
+ .ino-tools [data-testid=header-search] input{width:85%}
+ .ino-tools [data-testid=header-search-dropdown]{width:100vw}
+ .ino-hall{position:relative;isolation:isolate}
+ .ino-compass{display:block;position:absolute;top:10%;right:-5vw;z-index:-1;opacity:.22}
+ .ino-compass span{display:none}
+}
+
+.ino-stack>a:focus-visible{outline-offset:-5px;outline:3px solid white}
+.ino-deck .ino-stack>a:hover{border-color:#ffdb8d}
