@@ -123,7 +123,7 @@ html[data-motion=off] :is(main,header,dialog) *,html[data-motion=off] .inonara-c
 .ino-deck .ino-stack>a:hover{border-color:#ffdb8d}
 
 .ino-brand h1{height:min(26vh,21vw);display:grid;place-items:center;mix-blend-mode:screen}
-.ino-brand img{width:min(43vh,35vw);height:auto;aspect-ratio:1;align-self:center;position:absolute;pointer-events:none;mask-image:radial-gradient(ellipse 52% 34% at 50% 50%,black 58%,transparent 100%);filter:contrast(1.14) brightness(1.1)}
+.ino-brand img{width:min(43vh,35vw);height:auto;aspect-ratio:1;align-self:center;position:absolute;pointer-events:none;mask-image:linear-gradient(to right,transparent,black 9%,black 91%,transparent),linear-gradient(transparent 8%,black 23%,black 76%,transparent 92%);mask-composite:intersect;filter:contrast(1.14) brightness(1.1)}
 .ino-brand p{position:relative;margin-top:24px}
 @media(max-width:800px){
  .ino-brand h1{height:clamp(110px,18svh,184px)}
