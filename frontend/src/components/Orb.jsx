@@ -46,7 +46,7 @@ export default function Orb({lon,lat,paused,decorative=false,fr}){
    }
    ctx.restore();
    const target=[view.current.lon,view.current.lat];
-   if(geoDistance([x,y],target)<1.55){
+   if(!decorative&&geoDistance([x,y],target)<1.55){
     const [u,v]=projection(target);
     circle(u,v,13+Math.sin(phase*3)*3);ctx.strokeStyle="#fff1d3";ctx.lineWidth=1.5;ctx.stroke();
     circle(u,v,6);ctx.fillStyle="#fff6d8";ctx.fill();ctx.strokeStyle="#382009";ctx.stroke();

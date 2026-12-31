@@ -13,7 +13,7 @@ const places=[
  ["Niger","Niger",7.99,16.97,"ne","Agadez","Agadez"]
 ];
 export default function Inonara(){
- const {lang,t,setLang}=useI18n(),fr=lang==="fr",paused=useStill();
+ const {lang,setLang}=useI18n(),fr=lang==="fr",paused=useStill();
  const [index,select]=useState(0),[missing,fail]=useState(false);
  const place=places[index];
  const change=d=>select(i=>(i+places.length+d)%places.length);
@@ -26,7 +26,7 @@ export default function Inonara(){
   <div className="ino-stage">
    <div className="ino-brand">
     <h1>{missing?"INONARA":<img data-testid="inonara-logo" alt="INONARA" src={INONARA_LOGO} onError={()=>fail(true)}/>}</h1>
-    <p data-testid="inonara-tagline">{t("inonara.tagline")}</p>
+    <p data-testid="inonara-tagline">{fr?"Musée numérique des cultures humaines":"Digital museum of human cultures"}</p>
    </div>
    <div className="ino-earth">
     <Orb lon={place[2]} lat={place[3]} paused={paused} fr={fr}/>

@@ -121,3 +121,19 @@ html[data-motion=off] :is(main,header,dialog) *,html[data-motion=off] .inonara-c
 
 .ino-stack>a:focus-visible{outline-offset:-5px;outline:3px solid white}
 .ino-deck .ino-stack>a:hover{border-color:#ffdb8d}
+
+.ino-brand h1{height:min(26vh,21vw);display:grid;place-items:center;mix-blend-mode:screen}
+.ino-brand img{width:min(43vh,35vw);height:auto;aspect-ratio:1;align-self:center;position:absolute;pointer-events:none;mask-image:radial-gradient(ellipse 52% 34% at 50% 50%,black 58%,transparent 100%);filter:contrast(1.14) brightness(1.1)}
+.ino-brand p{position:relative;margin-top:24px}
+@media(max-width:800px){
+ .ino-brand h1{height:clamp(110px,18svh,184px)}
+ .ino-brand img{width:min(78vw,clamp(185px,30svh,306px));height:auto}
+ .ino-brand p{margin-top:12px}
+ .ino-menu-top .ino-pause{font-size:11px}
+}
+.ino-brand h1{position:relative}
+.ino-brand h1 img{left:50%;top:50%;translate:-50% -50%}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-motion=off]) .ino-brand h1 img{animation:inoBreathe 8s ease-in-out infinite alternate}
+}
+@keyframes inoBreathe{from{scale:1}to{scale:1.04}}
