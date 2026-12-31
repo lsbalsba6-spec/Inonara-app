@@ -1,3 +1,5 @@
+import {placePhoto} from "../data/placePhotos";
+import ArchiveFigure from "./ArchiveFigure";
 import {useEffect,useRef,useState,useMemo} from "react";
 import {geoOrthographic,geoPath,geoGraticule10,geoDistance} from "d3-geo";
 import {feature} from "topojson-client";
@@ -110,6 +112,7 @@ export default function Journey({cards,fr,question,close,RichText,ReferenceList}
       onTouchEnd={e=>{const a=touch.current,b=e.changedTouches[0];if(!a||!b)return;const dx=b.clientX-a.clientX;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(b.clientY-a.clientY)*2)choose(active+(dx<0?1:-1))}}>
       {current?<><p className="text-gold text-sm tracking-widest uppercase">{current.country}</p>
        <h2 className="font-serif text-4xl md:text-5xl mt-2 mb-6">{current.label}</h2>
+       <ArchiveFigure key={current.id} compact photo={placePhoto(current.id,fr)}/>
        {read(current.chapter)}
        {clue&&<div className="mt-6 border-t border-gold/30 pt-4">
         <p>{clue[lang]}</p>
@@ -118,7 +121,7 @@ export default function Journey({cards,fr,question,close,RichText,ReferenceList}
        </div>}
        </>:<><h2 className="font-serif text-3xl text-gold">{fr?"Regards croisés":"Side by side"}</h2>
         <p className="text-xl mt-4">{question}</p>
-        {cards.map(c=><details key={c.iso} className="border-t border-gold/30 mt-5 py-3"><summary className="cursor-pointer text-gold">{c.country} · {c.place}</summary>{read(c.chapter)}</details>)}</>}
+        {cards.map(c=><details key={c.iso} className="border-t border-gold/30 mt-5 py-3"><summary className="cursor-pointer text-gold">{c.country} · {c.place}</summary><ArchiveFigure compact photo={placePhoto(c.dossier.points[c.dossier.chapters.indexOf(c.chapter)]?.id,fr)}/>{read(c.chapter)}</details>)}</>}
      </div>
     </div>
    </div>
