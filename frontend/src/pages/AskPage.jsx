@@ -80,7 +80,7 @@ const AskPage = () => {
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && send()}
-          placeholder={t("ask.placeholder")}
+          aria-label={t("ask.placeholder")} placeholder={t("ask.placeholder")}
           className="flex-1 bg-transparent border border-[#2A2421] focus:border-gold/60 outline-none px-4 py-3 text-bone placeholder:text-bone/40"
           data-testid="ask-page-input"
         />

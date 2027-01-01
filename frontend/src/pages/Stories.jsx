@@ -93,7 +93,7 @@ export const StoriesList = () => {
       </section>
       {sourceState !== "remote" && <p className="mt-4 text-xs text-bone/55" role="status">{sourceState === "loading" ? (lang === "fr" ? "Synchronisation du corpus…" : "Synchronizing the story collection…") : (lang === "fr" ? "Corpus de secours : récits historiques issus des données d’origine du site." : "Fallback collection: historical stories from the site’s original data.")}</p>}
       <section className="mt-8 rounded-2xl border border-bone/10 bg-bone/[0.02] p-5">
-        <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t("stories.search.placeholder")} className="w-full rounded-xl border border-bone/15 bg-ebony px-4 py-3 text-sm text-bone outline-none placeholder:text-bone/35 focus:border-gold/50" />
+        <input value={query} onChange={(event) => setQuery(event.target.value)} aria-label={t("stories.search.placeholder")} placeholder={t("stories.search.placeholder")} className="w-full rounded-xl border border-bone/15 bg-ebony px-4 py-3 text-sm text-bone outline-none placeholder:text-bone/35 focus:border-gold/50" />
         <p className="mt-4 text-xs text-bone/45">{visible.length + findMemoryTrails(query).length} {visible.length + findMemoryTrails(query).length > 1 ? t("stories.count.many") : t("stories.count.one")}</p>
       </section>
 
@@ -153,13 +153,13 @@ export const StoryDetail = () => {
 
 const MuseumStoryDetail=({story})=>{
  const {lang}=useI18n(),fr=lang==="fr";const photo=MUSEUM_PHOTOS[story.photo];
- return <main className="pt-28 pb-20 max-w-4xl mx-auto px-6" data-testid={"museum-story-"+story.id}>
+ return <article className="pt-28 pb-20 max-w-4xl mx-auto px-6" data-testid={"museum-story-"+story.id}>
  <Link to="/stories" className="inline-flex gap-2 items-center text-gold text-xs uppercase tracking-widest"><ArrowLeft size={16}/>{fr?"Tous les récits":"All stories"}</Link>
  <p className="overline mt-6">{localizedValue(story.era,lang)}</p><h1 className="font-serif text-4xl md:text-5xl text-bone mt-3">{localizedValue(story.title,lang)}</h1>
  <p className="mt-5 text-bone/75 leading-relaxed">{localizedValue(story.summary,lang)}</p>
  <ArchiveFigure photo={photo}/>
  <EditorialDossier dossierId={story.id} narrativeCover={story.photo} hideHeader accent="#7caeae" narrativePoints={NEW_STORY_POINTS[story.id]}/>
- </main>
+ </article>
 };
 const ExistingStoryDetail = () => {
   const { t, lang } = useI18n();

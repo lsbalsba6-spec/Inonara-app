@@ -303,7 +303,7 @@ const Atlas = () => {
   };
 
   return (
-    <div className="pt-[72px] min-h-[100svh] lg:h-[100dvh] flex flex-col" data-testid="atlas-page">
+    <div className="pt-[72px] min-h-[100svh] lg:h-[100dvh] flex flex-col" data-testid="atlas-page"><h1 className="sr-only">{lang==="fr"?"Atlas historique interactif":"Interactive historical atlas"}</h1>
       <DevDataSourceIndicator />
       {isPilotV3Enabled() && (
         <div

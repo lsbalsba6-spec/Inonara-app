@@ -18,9 +18,11 @@ const SearchPage = () => {
 
   useEffect(() => {
     const term = initial.trim();
-    if (!term || term.length < 2) { setResults(null); return; }
+    if (!term || term.length < 2) { setLoading(false);setResults(null); return; }
     setLoading(true);
-    search(term, lang).then((r) => setResults(r.results)).catch(() => setResults(null)).finally(() => setLoading(false));
+    let active=true;
+    search(term, lang).then((r) => {if(active)setResults(r.results)}).catch(() => {if(active)setResults(null)}).finally(() => {if(active)setLoading(false)});
+    return ()=>{active=false};
   }, [initial, lang]);
 
   const submit = (e) => {
@@ -53,7 +55,7 @@ const SearchPage = () => {
             autoFocus
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder={t("search.placeholder")}
+            aria-label={t("search.placeholder")} placeholder={t("search.placeholder")}
             className="flex-1 bg-transparent outline-none py-3 text-bone placeholder:text-bone/40"
             data-testid="search-input"
           />
@@ -177,11 +179,11 @@ const SearchPage = () => {
           {show("culture") && results.culture?.length > 0 && (
             <Section title={t("search.section.culture")}>
               {results.culture.map((i) => (
-                <div key={i.id} className="museum-card p-5" data-testid={`search-culture-${i.id}`}>
+                <Link to={"/culture?q="+encodeURIComponent(localizedValue(i.title,lang))} key={i.id} className="museum-card p-5" data-testid={`search-culture-${i.id}`}>
                   <p className="overline text-[0.65rem]">{localizedValue(i.category, lang)} · {localizedValue(i.region, lang)}</p>
                   <p className="font-serif text-xl text-bone mt-1">{localizedValue(i.title, lang)}</p>
                   <p className="text-bone/70 text-sm mt-2 line-clamp-2 font-light">{localizedValue(i.blurb, lang)}</p>
-                </div>
+                </Link>
               ))}
             </Section>
           )}

@@ -1,3 +1,4 @@
+import {guides} from "./englishGuides";
 import { placePairs } from "./placePairs";
 import { attachCountryEnglish } from "./countryEnglish";
 import { southernDossiers } from "./southernEditions";
@@ -368,3 +369,12 @@ DOSSIERS.IN.chapters[0].body.push("Voir aussi [Les Africains à la cour du Decca
 DOSSIERS.mali.chapters[1].visualEn={...DOSSIERS.mali.chapters[1].visual,label:"Reading map",items:["Manden","Cairo · 1324","Mecca","Catalan Atlas · 1375"]};
 
 attachCountryEnglish(DOSSIERS);
+
+for(const [id,dossier] of Object.entries(DOSSIERS)){
+ for(const chapter of dossier.chapters){
+  const summary=guides[id+"|"+chapter.title];
+  if(summary&&(!chapter.titleEn||!chapter.bodyEn?.length)){
+   chapter.titleEn=summary[0]; chapter.bodyEn=[summary[1]];chapter.isSummary=true;
+  }
+ }
+}

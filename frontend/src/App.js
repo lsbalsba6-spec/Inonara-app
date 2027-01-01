@@ -1,7 +1,7 @@
 import Motion from "./components/Motion";
 import "./motion.css";
 import "@/App.css";
-import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Link, Navigate, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -26,7 +26,7 @@ import Timeline from "@/pages/Timeline";
 import PlaceDetail from "@/pages/PlaceDetail";
 import Inonara from "@/pages/Inonara";
 import Worlds from "@/pages/Worlds";
-import { I18nProvider } from "@/i18n";
+import { I18nProvider, useI18n } from "@/i18n";
 
 const FALLBACK_IMG = "https://static.prod-images.emergentagent.com/jobs/a030947e-7248-4eb4-a138-0bdb852bc956/images/cd856dce9d4cf5c71b306fa79ba1420d7d918092d25fc78b85217b73ddb7e2bc.png";
 
@@ -56,11 +56,25 @@ const INONARA_ONLY_PATHS = ["/", "/worlds"];
 
 const Shell = () => {
   const { pathname } = useLocation();
+  const {lang}=useI18n();
+  const fr=lang==="fr";
+  useEffect(()=>{
+    const main=document.getElementById("museum-content");
+    const update=()=>{
+      const heading=main.querySelector("h1")?.textContent?.trim().replace(/\s+/g," ");
+      document.title=heading&&!/^inonara$/i.test(heading)?heading+" · INONARA":fr?"INONARA — Atlas des cultures humaines":"INONARA — Atlas of human cultures";
+    };
+    update();
+    const observer=new MutationObserver(changes=>{if(changes.some(e=>e.target.parentElement?.closest("h1")||e.target.matches?.("h1")||[...e.addedNodes,...e.removedNodes].some(n=>n.matches?.("h1")||n.querySelector?.("h1"))))update()});
+    observer.observe(main,{childList:true,subtree:true,characterData:true});
+    return ()=>observer.disconnect();
+  },[pathname,fr]);
   const isInonara = INONARA_ONLY_PATHS.includes(pathname);
   return (
     <>
+      <a className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[9999] focus:bg-black focus:text-white focus:p-4" href="#museum-content">{fr?"Aller au contenu":"Skip to content"}</a>
       {!isInonara && <SiteHeader />}
-      <main>
+      <main id="museum-content" tabIndex={-1}>
         <Routes>
           {/* INONARA gateway */}
           <Route path="/" element={<Inonara />} />
@@ -90,6 +104,7 @@ const Shell = () => {
           <Route path="/figure/:id" element={<FigureDetail /> } />
           <Route path="/timeline" element={<Timeline />} />
           <Route path="/place/:id" element={<PlaceDetail />} />
+          <Route path="*" element={<section className="px-8 pt-40 pb-24 text-bone"><h1 className="font-serif text-4xl">{fr?"Page introuvable":"Page not found"}</h1><Link className="block mt-8 text-gold underline" to="/afroatlas">{fr?"Retour à Afro Atlas":"Back to Afro Atlas"}</Link></section>} />
         </Routes>
       </main>
       {!isInonara && <SiteFooter />}

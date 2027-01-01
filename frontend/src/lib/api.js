@@ -1,3 +1,4 @@
+import {enrichCulture,cultureMatches} from "../data/cultureIndex";
 import axios from "axios";
 import { LOCAL_COUNTRIES, LOCAL_COUNTRY_DOSSIERS, getLocalCountryDossier } from "../data/localCountryDossiers";
 import { BOTSWANA_LOCAL_COUNTRY, BOTSWANA_LOCAL_DOSSIER } from "../data/localBotswanaDossier";
@@ -47,7 +48,7 @@ export const fetchCivilizations = () => api.get("/civilizations").then((r) => r.
 export const fetchCivilization = (id) => api.get(`/civilizations/${id}`).then((r) => r.data);
 export const fetchStories = () => api.get("/stories").then((r) => r.data);
 export const fetchStory = (id) => api.get(`/stories/${id}`).then((r) => r.data);
-export const fetchCulture = (params = {}) => api.get("/culture", { params }).then((r) => r.data);
+export const fetchCulture = (params = {}) => api.get("/culture", { params }).then((r) => Object.keys(params).length?r.data:enrichCulture(r.data)).catch(err=>{if(Object.keys(params).length)throw err;return enrichCulture()});
 export const fetchRoutes = () => api.get("/migration-routes").then((r) => r.data);
 export const fetchHistoricalPolities = () => api.get("/historical-polities").then((r) => r.data);
 export const fetchHistoricalEntitiesV2 = () => api.get("/historical-entities-v2").then((r) => r.data);
@@ -86,6 +87,7 @@ export const search = async (q, lang = "fr") => {
     query: q,
     results: {
       ...(remote.results || {}),
+      culture: enrichCulture(remote.results?.culture).filter(i=>cultureMatches(i,q)),
       countries: countries.filter((country) => matches(
         country.name,
         country.country,

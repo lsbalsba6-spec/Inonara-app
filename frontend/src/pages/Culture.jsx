@@ -1,6 +1,8 @@
+import CultureVisual,{MapKey} from "../components/CultureVisual";
+import {labels,cultureMatches,catalogue} from "../data/cultureIndex";
 import Study from "../components/Study";
 import { EditorialCollection, EditorialTopicPage, hasEditorialTopic } from "../components/EditorialCollection";
-import { Link } from "react-router-dom";
+
 import { useEffect, useState, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { fetchCulture } from "../lib/api";
@@ -9,7 +11,7 @@ import { localizedValue, searchableText, sortAlphabetically } from "../lib/conte
 import { SmartImage } from "../components/SmartImage";
 import { Translated } from "../lib/useTranslated";
 
-const categories = ["all", "food", "music", "clothing", "language", "ritual", "proverbs", "spiritual"];
+const categories = ["all",...Object.keys(labels)];
 
 const CATEGORY_COPY = {
   en: { all: "All", food: "Food", music: "Music", clothing: "Clothing", language: "Language", ritual: "Ritual", proverbs: "Proverbs", spiritual: "Spirituality" },
@@ -18,9 +20,9 @@ const CATEGORY_COPY = {
 
 const Culture = () => {
   const { t, lang } = useI18n();
-  const [items, setItems] = useState([]);
+  const [items, setItems] = useState(catalogue);
   const [cat, setCat] = useState("all");
-  const [searchParams] = useSearchParams();
+  const [searchParams,setParams] = useSearchParams();
   const [query, setQuery] = useState(() => searchParams.get("q") || "");
   useEffect(() => { fetchCulture().then(setItems).catch(() => {}); }, []);
   useEffect(() => { setQuery(searchParams.get("q") || ""); }, [searchParams]);
@@ -29,6 +31,7 @@ const Culture = () => {
     const needle = searchableText(query).trim();
     const base = cat === "all" ? items : items.filter((i) => i.category === cat);
     return sortAlphabetically(base.filter((i) => {
+      if(i.original)return cultureMatches(i,needle);
       const haystack = searchableText(i.title, i.blurb, i.region, i.category);
       return !needle || haystack.includes(needle);
     }), "title", lang);
@@ -38,8 +41,8 @@ const Culture = () => {
     const unique = new Set(items.map((i) => searchableText(i.region)).filter(Boolean));
     return unique.size;
   }, [items]);
-  const illustrated = useMemo(() => items.filter((i) => i.image_url || i.wikipedia_title).length, [items]);
-  const categoryCopy = CATEGORY_COPY[lang] || CATEGORY_COPY.en;
+  const illustrated = useMemo(() => items.filter((i) => i.photo || i.image_url).length, [items]);
+  const categoryCopy = {...CATEGORY_COPY[lang],...Object.fromEntries(Object.entries(labels).map(([k,v])=>[k,v[lang==="fr"?0:1]]))};
 
   if(hasEditorialTopic("culture",searchParams.get("topic")))return <EditorialTopicPage module="culture" id={searchParams.get("topic")}/>;
   return (
@@ -47,6 +50,7 @@ const Culture = () => {
       <p className="overline">{t("page.culture.overline")}</p>
       <h1 className="font-serif text-5xl md:text-6xl text-bone mt-3 tracking-tight" data-testid="culture-title">{t("page.culture.title")}</h1>
       <p className="text-bone/70 max-w-2xl mt-6 font-light">{t("page.culture.lead")}</p>
+      <MapKey/>
       <Study collection="culture" query={query}/>
       <EditorialCollection module="culture" query={query}/>
 
@@ -65,12 +69,12 @@ const Culture = () => {
         <div className="rounded-xl border border-bone/10 bg-bone/[0.025] p-5">
           <p className="overline">{t("culture.visual.label")}</p>
           <p className="mt-2 font-serif text-3xl text-bone">{illustrated}</p>
-          <p className="mt-1 text-xs text-bone/50">{t("culture.visual.copy")}</p>
+          <p className="mt-1 text-xs text-bone/50">{lang==="fr"?"photographies référencées, cartes de situation pour les autres notices":"credited photographs, locator maps for other entries"}</p>
         </div>
       </section>}
 
       <section className="mt-10 rounded-2xl border border-bone/10 bg-bone/[0.02] p-5">
-        <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t("culture.search.placeholder")} aria-label={t("culture.search.placeholder")} className="w-full rounded-xl border border-bone/15 bg-ebony px-4 py-3 text-sm text-bone outline-none placeholder:text-bone/35 focus:border-gold/50" />
+        <input value={query} onChange={(event) => {const q=event.target.value;setQuery(q);setParams(q?{q}:{},{replace:true})}} placeholder={t("culture.search.placeholder")} aria-label={t("culture.search.placeholder")} className="w-full rounded-xl border border-bone/15 bg-ebony px-4 py-3 text-sm text-bone outline-none placeholder:text-bone/35 focus:border-gold/50" />
         <div className="flex flex-wrap gap-2 mt-4" data-testid="culture-filters">
           {categories.map((c) => (
             <button
@@ -87,7 +91,7 @@ const Culture = () => {
             </button>
           ))}
         </div>
-        <p className="mt-4 text-xs text-bone/45">{filtered.length} {filtered.length > 1 ? t("culture.results.many") : t("culture.results.one")}</p>
+        <p role="status" className="mt-4 text-sm text-bone/80">{filtered.length} {filtered.length > 1 ? t("culture.results.many") : t("culture.results.one")}</p>
       </section>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
@@ -97,11 +101,12 @@ const Culture = () => {
           const wikipediaTitle = localizedValue(i.wikipedia_title, lang) || i.wikipedia_title;
           return (
             <div key={i.id || `${searchableText(i.title) || "culture"}-${index}`} className="museum-card overflow-hidden" data-testid={`culture-item-${i.id}`}>
-              <SmartImage src={i.image_url} wikipediaTitle={wikipediaTitle} alt={title} wrapperClassName="aspect-[16/10]" className="h-full w-full object-cover transition duration-700 hover:scale-105" credit={credit} sourceUrl={i.image_source_url} />
+              {i.original?<CultureVisual item={i} lang={lang}/>:<SmartImage src={i.image_url} wikipediaTitle={wikipediaTitle} alt={title} wrapperClassName="aspect-[16/10]" className="h-full w-full object-cover transition duration-700 hover:scale-105" credit={credit} sourceUrl={i.image_source_url} />}
               <div className="p-7">
                 <p className="overline text-[0.65rem]"><span>{categoryCopy[i.category] || i.category}</span> · <Translated>{i.region || ""}</Translated></p>
                 <Translated as="h3" className="font-serif text-2xl text-bone mt-3">{i.title || ""}</Translated>
                 <Translated as="p" className="text-bone/75 mt-3 font-light leading-relaxed text-sm">{i.blurb || ""}</Translated>
+                {i.url&&<a href={i.url} target="_blank" rel="noreferrer" className="mt-4 block break-words text-sm text-gold underline">{lang==="fr"?"À consulter":"Further reading"} · {i.reference} ↗</a>}
                 {(credit || i.image_source_url) && (
                   <div className="mt-5 border-t border-bone/10 pt-3 text-[11px] text-bone/45">
                     {credit && <p>{t("culture.image.credit")} : {credit}</p>}
@@ -112,7 +117,7 @@ const Culture = () => {
             </div>
           );
         })}
-        {filtered.length === 0 && <p className="text-bone/50">{t("culture.empty")}</p>}
+        {items.length>0&&filtered.length === 0 && <p className="text-bone/50">{t("culture.empty")}</p>}
       </div>
     </div>
   );

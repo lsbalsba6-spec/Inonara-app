@@ -67,7 +67,7 @@ const Column = ({ civs, civ, onChange, side, t, lang }) => (
       value={civ?.id || ""}
       onChange={(e) => onChange(e.target.value)}
       className="w-full bg-[#12100E] border border-[#2A2421] text-bone px-4 py-3 text-sm uppercase tracking-[0.15em] focus:border-gold/60 outline-none"
-      data-testid={`compare-select-${side}`}
+      aria-label={t("compare.selectCiv")+" "+side} data-testid={`compare-select-${side}`}
     >
       <option value="">{t("compare.selectCiv")}</option>
       {civs.map((c) => <CivOption key={c.id} civ={c} lang={lang} />)}

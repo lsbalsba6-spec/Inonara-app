@@ -5,12 +5,12 @@ const COPY = {
   en: {
     description:
       "A cinematic, map-driven learning platform tracing African origins, empires, diaspora formation, and global cultural influence — grounded in scholarship.",
-    notice: "Content for educational purposes. Sources cited in each entry.",
+    notice: "Content for educational purposes. References are listed where available.",
   },
   fr: {
     description:
       "Une plateforme d’apprentissage cinématographique guidée par la cartographie, pour explorer les origines africaines, les empires, la formation des diasporas et les influences culturelles mondiales — avec un ancrage académique.",
-    notice: "Contenus à vocation éducative. Les sources sont citées dans chaque entrée.",
+    notice: "Contenus à vocation éducative. Les références figurent dans les notices qui en disposent.",
   },
 };
 
@@ -32,7 +32,7 @@ export const SiteFooter = () => {
             {copy.description}
           </p>
         </div>
-        <p className="text-bone/40 text-xs">
+        <p className="text-bone/75 text-xs">
           {copy.notice}
         </p>
       </div>

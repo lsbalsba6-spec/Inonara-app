@@ -56,7 +56,7 @@ const ModulePage = () => {
        <Study key={"study-"+id} room={id}/>
        <EditorialDossier key={id} dossierId={exhibit.dossier} accent={exhibit.accent}/>
       </>}
-      {id==="diaspora"&&<nav className="flex flex-wrap gap-3 mt-8"><Link className="text-gold underline" to="/countries">Pays et territoires</Link><Link className="text-gold underline" to="/diaspora">Communautés diasporiques</Link><Link className="text-gold underline" to="/people">Peuples</Link></nav>}
+      {id==="diaspora"&&<nav className="flex flex-wrap gap-3 mt-8"><Link className="text-gold underline" to="/countries">{fr?"Pays et territoires":"Countries and territories"}</Link><Link className="text-gold underline" to="/diaspora">{fr?"Communautés diasporiques":"Diaspora communities"}</Link><Link className="text-gold underline" to="/people">{fr?"Peuples":"Peoples"}</Link></nav>}
       {showCivs && (
         <div className="mt-16">
           <p className="overline">{t("module.featuredCivilizations")}</p>
@@ -92,11 +92,11 @@ const ModulePage = () => {
           <p className="overline">{t("module.cultureLibrary")}</p>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
             {culture.map((i) => (
-              <div key={i.id} className="museum-card p-6" data-testid={`module-culture-${i.id}`}>
+              <Link to={"/culture?q="+encodeURIComponent(localizedValue(i.title,lang))} key={i.id} className="museum-card p-6" data-testid={`module-culture-${i.id}`}>
                 <p className="overline text-[0.65rem]">{localizedValue(i.category,lang)} · {localizedValue(i.region,lang)}</p>
                 <h3 className="font-serif text-xl text-bone mt-2">{localizedValue(i.title,lang)}</h3>
                 <p className="text-bone/70 text-sm mt-3 line-clamp-2 font-light">{localizedValue(i.blurb,lang)}</p>
-              </div>
+              </Link>
             ))}
           </div>
         </div>

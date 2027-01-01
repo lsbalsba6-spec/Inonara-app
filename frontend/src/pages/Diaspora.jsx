@@ -147,7 +147,7 @@ export const DiasporaDetail = () => {
   const tStory = useTranslated(d?.story || "");
   const tModern = useTranslated(d?.modern || "");
   if (!d) return <div className="pt-32 text-center text-bone/40 overline">{t("common.loading")}</div>;
-  if (isAncestryResearch(d)) return <main className="pt-32 pb-24 px-6 max-w-3xl mx-auto">
+  if (isAncestryResearch(d)) return <article className="pt-32 pb-24 px-6 max-w-3xl mx-auto">
     <Link to="/diaspora" className="text-gold text-sm">← {t("common.back.diaspora")}</Link>
     <p className="overline mt-9">{lang==="fr"?"Dossier scientifique · Préhistoire":"Science dossier · Prehistory"}</p>
     <h1 className="font-serif text-4xl md:text-5xl text-bone mt-3">{lang==="fr"?"Adaptations au froid et histoire des populations arctiques":"Cold adaptation and Arctic population history"}</h1>
@@ -162,7 +162,7 @@ export const DiasporaDetail = () => {
       <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5430617/" target="_blank" rel="noreferrer" className="underline">Racimo et al. (2017), Molecular Biology and Evolution — Archaic Adaptive Introgression in TBX15/WARS2.</a></li>
     </ul>
     <Link to="/atlas" className="inline-block mt-8 text-gold underline">{lang==="fr"?"Explorer l’Atlas des origines humaines":"Explore the human origins Atlas"} →</Link>
-  </main>;
+  </article>;
 
   const name = displayValue(d.name, lang);
   const summary = tSummary || displayValue(d.summary, lang);
