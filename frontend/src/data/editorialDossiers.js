@@ -1,5 +1,5 @@
 import heritage from "./livingHeritage.json";
-import {guides} from "./englishGuides";
+import translations from "./fullChapters.json";
 import { placePairs } from "./placePairs";
 import { attachCountryEnglish } from "./countryEnglish";
 import { southernDossiers } from "./southernEditions";
@@ -373,10 +373,8 @@ attachCountryEnglish(DOSSIERS);
 
 for(const [id,dossier] of Object.entries(DOSSIERS)){
  for(const chapter of dossier.chapters){
-  const summary=guides[id+"|"+chapter.title];
-  if(summary&&(!chapter.titleEn||!chapter.bodyEn?.length)){
-   chapter.titleEn=summary[0]; chapter.bodyEn=[summary[1]];chapter.isSummary=true;
-  }
+  const en=translations[id+"|"+chapter.title];
+  if(en) Object.assign(chapter,en);
  }
 }
 
