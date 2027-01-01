@@ -1,13 +1,16 @@
+import HeightMesh from "./HeightMesh";
 import {useEffect,useRef,useState} from "react";
 
 // Load WebGL and elevation tiles only at the visitor's request.
 export default function TerrainView({center,focus,bounds,fr,name}){
  const node=useRef(null);
+ const [mesh,setMesh]=useState(false);
  const [status,setStatus]=useState("loading");
  const lat=focus&&!focus.reset?focus.lat:center[0];
  const lon=focus&&!focus.reset?focus.lon:center[1];
  const zoom=focus&&!focus.reset?11:Math.max(4,Math.min(13,Math.log2(220/Math.max(.01,bounds[1][1]-bounds[0][1]))+1.5));
  useEffect(()=>{
+   if(mesh)return;
    let active=true,map,observer;
    setStatus("loading");
    const timeout=setTimeout(()=>{if(active)setStatus(s=>s==="loading"?"slow":s)},11000);
@@ -36,10 +39,13 @@ export default function TerrainView({center,focus,bounds,fr,name}){
    }
    mount().catch(()=>{if(active)setStatus("error")});
    return ()=>{active=false;clearTimeout(timeout);observer?.disconnect();map?.remove()};
- },[lat,lon,zoom]);
+ },[lat,lon,zoom,mesh]);
+ useEffect(()=>{if(status==="slow"||status==="error")setMesh(true)},[status]);
+ if(mesh)return <HeightMesh lat={lat} lon={lon} zoom={zoom} fr={fr} name={name}/>;
  return <div>
    <div ref={node} aria-label={name+" · 3D"} className="relative w-full h-[440px] overflow-hidden bg-[#102322]"/>
    {status!=="ready"&&<p role="status" className="p-3 text-bone">{status==="loading"?(fr?"Chargement du relief…":"Loading terrain…"):(fr?"Relief indisponible ou incomplet. Revenez à « Carte et calques ».":"Terrain unavailable or incomplete. Switch to Map and overlays.")}</p>}
+   <button className="text-gold underline p-2" onClick={()=>setMesh(true)}>{fr?"Relief sans WebGL":"Terrain without WebGL"}</button>
    <p className="text-xs text-bone/85 mt-2">{fr?"Relief amplifié ×1,25 · zoomer pour explorer":"Terrain scaled ×1.25 · zoom to explore"} · <a className="underline" href="https://mapterhorn.com/attribution/">Mapterhorn</a> · <a className="underline" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></p>
  </div>
 }

@@ -73,9 +73,26 @@ const Shell = () => {
   const fr=lang==="fr";
   useEffect(()=>{
     const main=document.getElementById("museum-content");
+    const meta=(key,value)=>{
+      const attr=key.startsWith("og:")?"property":"name";
+      let el=document.head.querySelector("meta["+attr+"='"+key+"']");
+      if(!el){el=document.createElement("meta");el.setAttribute(attr,key);document.head.appendChild(el)}
+      el.content=value;
+    };
+    const canonical=document.querySelector("link[rel='canonical']")||document.createElement("link");
+    canonical.rel="canonical";
+    canonical.href="https://www.inonara.com"+pathname;
+    if(!canonical.parentNode)document.head.appendChild(canonical);
+    meta("og:url",canonical.href);
     const update=()=>{
       const heading=main.querySelector("h1")?.textContent?.trim().replace(/\s+/g," ");
       document.title=heading&&!/^inonara$/i.test(heading)?heading+" · INONARA":fr?"INONARA — Atlas des cultures humaines":"INONARA — Atlas of human cultures";
+      meta("og:title",document.title);
+      const unavailable=/^(Page introuvable|Page not found|Page not yet available|Page indisponible)/i.test(heading||"");
+      meta("robots",unavailable?"noindex,follow":"index,follow");
+      const summary=(heading?heading+" · ":"")+(fr?"Explorer les territoires, les récits et les sources du musée numérique INONARA.":"Explore places, stories and sources in the INONARA digital museum.");
+      meta("description",summary);
+      meta("og:description",summary);
     };
     update();
     const observer=new MutationObserver(changes=>{if(changes.some(e=>e.target.parentElement?.closest("h1")||e.target.matches?.("h1")||[...e.addedNodes,...e.removedNodes].some(n=>n.matches?.("h1")||n.querySelector?.("h1"))))update()});

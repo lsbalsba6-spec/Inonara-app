@@ -32,9 +32,13 @@ export const SiteFooter = () => {
             {copy.description}
           </p>
         </div>
-        <p className="text-bone/75 text-xs">
+        <div className="max-w-md"><p className="text-bone/75 text-xs">
           {copy.notice}
         </p>
+        <details className="text-sm text-bone/85 mt-3"><summary className="cursor-pointer text-gold">{lang==="fr"?"Méthode et données de visite":"Method and visitor data"}</summary>
+        <p className="mt-3">{lang==="fr"?"Collection en cours de documentation. Un récit peut apparaître dans plusieurs parcours. Les limites politiques actuelles ne délimitent pas les peuples. Les statistiques de migration ne mesurent pas toute une diaspora. Les illustrations sont accompagnées de leurs crédits quand ils sont disponibles.":"This collection is in development. One story can appear in several tours. Political boundaries do not define peoples. Migration estimates cannot count an entire diaspora. Image credits are provided where available."}</p>
+        <p className="mt-3">{lang==="fr"?"La langue et la préférence d’animation peuvent être mémorisées dans le navigateur. Les cartes et images chargent des ressources externes. Les questions à Atlas et certains textes à traduire sont transmis à un prestataire d’IA. Évite les données personnelles.":"Language and motion preferences may be stored in this browser. Maps and images load external resources. Atlas questions and some texts for translation are sent to an AI provider. Avoid personal data."}</p>
+        </details></div>
       </div>
     </footer>
   );

@@ -267,3 +267,11 @@ h1, h2, h3, h4, .font-serif { font-family: 'Cormorant Garamond', serif; }
   .inonara-cinematic-map .inonara-living-pin { animation: none; }
 }
 html[data-motion="off"] .inonara-cinematic-map .inonara-living-pin { animation: none; }
+
+#museum-content :is(button,a,input,select,summary,[tabindex]):focus-visible{outline:3px solid #f4cc80;outline-offset:4px;box-shadow:0 0 0 5px #162522}
+#museum-content :is(button,input,select){max-width:100%}
+@media(max-width:640px){
+ #museum-content .inonara-atlas-map .leaflet-container{min-height:340px}
+ #museum-content button:not(.leaflet-control){min-height:40px}
+ #museum-content article{overflow-wrap:anywhere}
+}
