@@ -1,3 +1,4 @@
+import ArchivePanel from "../components/ArchivePanel";
 import CultureVisual,{MapKey} from "../components/CultureVisual";
 import {labels,cultureMatches,catalogue} from "../data/cultureIndex";
 import Study from "../components/Study";
@@ -50,6 +51,7 @@ const Culture = () => {
       <p className="overline">{t("page.culture.overline")}</p>
       <h1 className="font-serif text-5xl md:text-6xl text-bone mt-3 tracking-tight" data-testid="culture-title">{t("page.culture.title")}</h1>
       <p className="text-bone/70 max-w-2xl mt-6 font-light">{t("page.culture.lead")}</p>
+      {!query && <ArchivePanel/>}
       <MapKey/>
       <Study collection="culture" query={query}/>
       <EditorialCollection module="culture" query={query}/>

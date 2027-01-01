@@ -1,3 +1,4 @@
+import ArchivePanel from "../components/ArchivePanel";
 import Study from "../components/Study";
 import CountryFlag from "../components/CountryFlag";
 import { useEffect, useState } from "react";
@@ -257,7 +258,7 @@ function CountryDetailContent({ id }) {
   }
 
   if (masterDossier) {
-    return <><CountryDossierView dossier={masterDossier} /><div className="max-w-3xl mx-auto px-6 pb-20"><Study iso={masterDossier.iso2}/><EditorialDossier dossierId={masterDossier.iso2}/></div></>;
+    return <><CountryDossierView dossier={masterDossier} /><div className="max-w-3xl mx-auto px-6 pb-20"><ArchivePanel compact iso={masterDossier.iso2}/><Study iso={masterDossier.iso2}/><EditorialDossier dossierId={masterDossier.iso2}/></div></>;
   }
 
   if (!bespoke && !originCountry && genericDiasporaMatches.length === 0 && !countryRecord) {
@@ -306,7 +307,7 @@ function CountryDetailContent({ id }) {
             ))}
           </div>
         </div>
-        <Study iso="GA"/><EditorialDossier dossierId="GA" />
+        <ArchivePanel compact iso="GA"/><Study iso="GA"/><EditorialDossier dossierId="GA" />
         <CountryExploreLinks countryName={localizedValue(bespoke.name, lang)} copy={copy} />
         <div className="mt-12 pt-6 border-t border-[#2A2421]">
           <p className="overline text-bone/50 mb-2">{copy.sources}</p>
@@ -330,7 +331,7 @@ function CountryDetailContent({ id }) {
       </section>}
       {!getCountryMapMeta(countryIso) && <p className="text-bone/60 mb-6">{lang==="fr"?"Le contour de ce territoire n’est pas disponible dans les données cartographiques locales.":"This territory’s outline is unavailable in the local map dataset."}</p>}
       {!originCountry && !genericDiasporaMatches.length && !DOSSIERS[countryIso] && <p className="text-bone/60 mb-6">{lang==="fr"?"Fiche géographique ouverte ; corpus historique et diasporique à documenter.":"Geographic entry available; historical and diaspora corpus awaiting research."}</p>}
-      <Study iso={countryIso}/><EditorialDossier dossierId={countryIso} />
+      <ArchivePanel compact iso={countryIso}/><Study iso={countryIso}/><EditorialDossier dossierId={countryIso} />
       {originCountry && (
         <div className="space-y-6">
           <TranslatedText text={originCountry.summary} className="text-bone/80 leading-relaxed" />
