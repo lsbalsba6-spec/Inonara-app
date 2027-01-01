@@ -9,19 +9,20 @@ const tau=Math.PI*2;
 const wrap=a=>((a+540)%360+360)%360-180;
 
 // Project the geographic sphere at the camera angle. Only the near hemisphere is visible.
-export default function Orb({lon,lat,paused,decorative=false,fr,points,choose}){
- const ref=useRef(null),view=useRef({lon,lat,paused,revision:0});
- useEffect(()=>{view.current={lon,lat,paused,revision:view.current.revision+1}},[lon,lat,paused]);
+export default function Orb({lon,lat,paused,decorative=false,fr,points,choose,cameraScale=1,highlight,style}){
+ const ref=useRef(null),view=useRef({lon,lat,paused,cameraScale,revision:0});
+ useEffect(()=>{view.current={lon,lat,paused,cameraScale,revision:view.current.revision+1}},[lon,lat,paused,cameraScale]);
  useEffect(()=>{
   const canvas=ref.current,ctx=canvas.getContext("2d");
   if(!ctx)return;
   const projection=geoOrthographic().translate([300,300]).scale(231).precision(.65);
   const path=geoPath(projection,ctx);
-  let x=view.current.lon,y=view.current.lat,dx=0,dy=0,drag=null,phase=0,frame=0,last=0,revision=-1;
+  let x=view.current.lon,y=view.current.lat,magnification=view.current.cameraScale,dx=0,dy=0,drag=null,phase=0,frame=0,last=0,revision=-1;
   const circle=(a,b,r)=>{ctx.beginPath();ctx.arc(a,b,r,0,tau)};
   let pins=[],tap=null;
   function draw(){
    ctx.clearRect(0,0,600,600);
+   ctx.save();ctx.translate(300,300);ctx.scale(magnification,magnification);ctx.translate(-300,-300);
    projection.rotate([-x,-y]);
    const light=ctx.createRadialGradient(195,138,20,300,300,237);
    light.addColorStop(0,"#496359");light.addColorStop(.58,"#163432");light.addColorStop(1,"#081516");
@@ -29,6 +30,7 @@ export default function Orb({lon,lat,paused,decorative=false,fr,points,choose}){
    const metal=ctx.createLinearGradient(90,110,440,515);
    metal.addColorStop(0,"#715536");metal.addColorStop(.33,"#e0bc79");metal.addColorStop(.66,"#a3733e");metal.addColorStop(1,"#46331e");
    ctx.beginPath();path(land);ctx.fillStyle=metal;ctx.fill();ctx.strokeStyle="#f1ca8180";ctx.lineWidth=.8;ctx.stroke();
+   if(highlight){ctx.beginPath();path(highlight);ctx.fillStyle="#eac17488";ctx.fill();ctx.strokeStyle="#fff0c9";ctx.lineWidth=1.2/magnification;ctx.stroke();}
    ctx.beginPath();path(grid);ctx.strokeStyle="#ffe7bd47";ctx.lineWidth=.65;ctx.stroke();
    const shade=ctx.createRadialGradient(232,182,73,284,281,256);
    shade.addColorStop(0,"#ffd99309");shade.addColorStop(.68,"#0c090428");shade.addColorStop(.96,"#090503cc");shade.addColorStop(1,"#bd89424d");
@@ -63,6 +65,7 @@ export default function Orb({lon,lat,paused,decorative=false,fr,points,choose}){
     circle(u,v,13+Math.sin(phase*3)*3);ctx.strokeStyle="#fff1d3";ctx.lineWidth=1.5;ctx.stroke();
     circle(u,v,6);ctx.fillStyle="#fff6d8";ctx.fill();ctx.strokeStyle="#382009";ctx.stroke();
    }
+   ctx.restore();
   }
   function tick(now){
    frame=0;
@@ -71,10 +74,11 @@ export default function Orb({lon,lat,paused,decorative=false,fr,points,choose}){
    if(dt>=40||revision!==v.revision){
     if(revision!==v.revision){dx=dy=phase=0;revision=v.revision}
     last=now;
-    if(!v.paused&&!drag)phase+=dt/1000;
+    if(!v.paused&&!drag&&v.cameraScale===1)phase+=dt/1000;
+    magnification+=(v.cameraScale-magnification)*(v.paused?1:.16);
     const k=v.paused||drag?1:.14;
-    x=wrap(x+wrap(v.lon+dx+(v.paused?0:Math.sin(phase*.47)*12)-x)*k);
-    y+=(Math.max(-80,Math.min(80,v.lat+dy+(v.paused?0:Math.sin(phase*.35)*5)))-y)*k;
+    x=wrap(x+wrap(v.lon+dx+(v.paused?0:Math.sin(phase*.47)*12*(v.cameraScale===1?1:0))-x)*k);
+    y+=(Math.max(-80,Math.min(80,v.lat+dy+(v.paused?0:Math.sin(phase*.35)*5*(v.cameraScale===1?1:0))))-y)*k;
     draw();
    }
    if(!v.paused||drag)wake();
@@ -96,8 +100,8 @@ export default function Orb({lon,lat,paused,decorative=false,fr,points,choose}){
   canvas.onviewchange=refresh;
   document.addEventListener("visibilitychange",refresh);resize();wake();
   return ()=>{cancelAnimationFrame(frame);observer.disconnect();document.removeEventListener("visibilitychange",refresh);canvas.onpointerup=canvas.onpointerdown=canvas.onpointermove=canvas.onlostpointercapture=canvas.onkeydown=canvas.onviewchange=null};
- },[decorative,points,choose]);
- useEffect(()=>{ref.current.onviewchange?.()},[lon,lat,paused]);
- return <canvas className="ino-orb" width="600" height="600" ref={ref} tabIndex={decorative?-1:0} aria-hidden={decorative} role="img"
+ },[decorative,points,choose,highlight]);
+ useEffect(()=>{ref.current.onviewchange?.()},[lon,lat,paused,cameraScale]);
+ return <canvas className="ino-orb" style={style} width="600" height="600" ref={ref} tabIndex={decorative?-1:0} aria-hidden={decorative} role="img"
   aria-label={fr?"Globe terrestre. Glisse ou utilise les flèches. Début pour recentrer.":"Earth. Drag or use arrow keys. Home to recenter."}/>;
 }

@@ -281,7 +281,7 @@ function CountryDetailContent({ id }) {
         {id === "gabon" ? <section className="mb-10">
           <p className="overline">{lang === "fr" ? "Territoire" : "Territory"}</p>
           <h2 className="font-serif text-3xl text-bone mt-3 mb-4">{lang === "fr" ? "Le Gabon, de l’Atlantique à l’intérieur" : "Gabon, from the Atlantic to the interior"}</h2>
-          <CountryShapeMap dossier={{ iso2: "GA", name: bespoke.name }} places={[...GABON_PLACES,...(COUNTRY_PLACES.GA||[])]} compact />
+          <CountryShapeMap dossier={{ iso2: "GA", name: bespoke.name }} places={[...GABON_PLACES,...(COUNTRY_PLACES.GA||[])]} compact animateGlobe />
           <p className="text-xs text-bone/55 mt-3">{lang === "fr" ? "Frontières contemporaines. Zoomez pour révéler les localités ; cliquez sur les points pour les identifier." : "Contemporary borders. Zoom to reveal localities; click markers to identify them."}</p>
           <Link to="/story/memoire-lope-okanda" className="museum-card block p-5 mt-5 group">
             <p className="overline">{lang === "fr" ? "Patrimoine · Récit" : "Heritage · Story"}</p>
@@ -326,7 +326,7 @@ function CountryDetailContent({ id }) {
 
       {countryIso && getCountryMapMeta(countryIso) && <section className="mb-10">
         <p className="overline mb-3">{lang === "fr" ? "Géographie contemporaine" : "Contemporary geography"}</p>
-        <CountryShapeMap dossier={{ iso2: countryIso, name: displayCountryName }} places={COUNTRY_PLACES[countryIso]||[]} compact />
+        <CountryShapeMap dossier={{ iso2: countryIso, name: displayCountryName }} places={COUNTRY_PLACES[countryIso]||[]} compact animateGlobe={countryIso === "GA"} />
         <p className="text-xs text-bone/55 mt-3">{lang === "fr" ? "Zoomez pour découvrir les localités et les détails géographiques." : "Zoom to explore local geography."}</p>
       </section>}
       {!getCountryMapMeta(countryIso) && <p className="text-bone/60 mb-6">{lang==="fr"?"Le contour de ce territoire n’est pas disponible dans les données cartographiques locales.":"This territory’s outline is unavailable in the local map dataset."}</p>}

@@ -133,7 +133,7 @@ export function CountryOverview({ dossier, sourceMap = new Map() }) {
           </figure>
 
           <figure className="overflow-hidden rounded-2xl border border-bone/10 bg-bone/[0.025] p-3">
-            <CountryShapeMap dossier={dossier} places={mapPlaces} compact className="h-[300px] w-full" />
+            <CountryShapeMap dossier={dossier} places={mapPlaces} compact animateGlobe={dossier?.iso2 === "GA"} className="h-[300px] w-full" />
             <figcaption className="px-2 pb-2 pt-3">
               <p className="font-serif text-lg text-bone">{copy.map}</p>
               <p className="mt-1 text-xs leading-relaxed text-bone/45">{copy.mapHint}</p>
