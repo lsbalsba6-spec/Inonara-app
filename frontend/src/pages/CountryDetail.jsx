@@ -226,7 +226,7 @@ function CountryDetailContent({ id }) {
     if (dossierIso) {
       fetchCountryDossier(dossierIso)
         .then((data) => { if (!cancelled) { setMasterDossier(data); setLoadingGeneric(false); } })
-        .catch(() => { if (!cancelled) setLoadingGeneric(false); });
+        .catch(() => { if (!cancelled) {reportUnavailable();setLoadingGeneric(false)} });
       return () => { cancelled = true; };
     }
     if (bespoke) {
@@ -247,7 +247,7 @@ function CountryDetailContent({ id }) {
           }
         });
       })
-      .catch(() => setLoadingGeneric(false));
+      .catch(() => { if (!cancelled) {reportUnavailable();setLoadingGeneric(false)} });
     return () => { cancelled = true; };
   }, [id, bespoke, dossierIndex]);
 

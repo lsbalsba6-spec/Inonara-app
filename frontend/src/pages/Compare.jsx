@@ -1,6 +1,6 @@
 import {reportUnavailable} from "../lib/availability";
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { SmartImage } from "../components/SmartImage";
 import { fetchCivilization, fetchCivilizations } from "../lib/api";
 import { useI18n } from "../i18n";
@@ -36,7 +36,7 @@ const ComparisonBody = ({ civ, t, lang }) => {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
+      <Link className="inline-block underline text-gold" to={"/civilization/"+encodeURIComponent(civ.id)}>{lang==="fr"?"Ouvrir le dossier":"Open dossier"} · {displayName} →</Link><div className="grid grid-cols-2 gap-3">
         <div className="rounded-xl border border-bone/10 bg-bone/[0.025] p-4">
           <p className="overline text-[0.6rem]">{t("compare.region")}</p>
           <p className="mt-2 text-sm text-bone/80">{regionLabel}</p>
@@ -62,10 +62,10 @@ const ComparisonBody = ({ civ, t, lang }) => {
   );
 };
 
-const Column = ({ civs, civ, onChange, side, t, lang }) => (
+const Column = ({ selected,civs, civ, onChange, side, t, lang }) => (
   <div className="flex-1 min-w-0" data-testid={`compare-column-${side}`}>
     <select
-      value={civ?.id || ""}
+      value={selected}
       onChange={(e) => onChange(e.target.value)}
       className="w-full bg-[#12100E] border border-[#2A2421] text-bone px-4 py-3 text-sm uppercase tracking-[0.15em] focus:border-gold/60 outline-none"
       aria-label={t("compare.selectCiv")+" "+side} data-testid={`compare-select-${side}`}
@@ -94,23 +94,31 @@ const ReadingNote = ({ left, right, t, lang }) => {
         {t("compare.reading.copy").replace("{left}", displayLeft).replace("{right}", displayRight)}
       </p>
       {dates&&<div className="mt-5 space-y-3"><p className="text-xs text-bone/60">{lang==="fr"?"Repères chronologiques des fiches ; coexistence possible, non preuve de contact.":"Dossier date ranges; overlap is not proof of contact."}</p>{[left,right].map((c,i)=><div key={i}><p className="text-sm text-bone mb-1">{i?displayRight:displayLeft} · {c.era_start} — {c.era_end}</p><div className="h-4 bg-bone/10 rounded relative"><div className="absolute h-full rounded" style={{left:((c.era_start-min)/(max-min||1)*100)+"%",width:(Math.max(1,c.era_end-c.era_start)/(max-min||1)*100)+"%",background:i?"#70a99f":"#d4ab59"}}/></div></div>)}<p className="text-sm text-gold">{lang==="fr"?"Chevauchement des périodes indiquées : ":"Overlap of stated periods: "}{overlap} {lang==="fr"?"ans":"years"}</p></div>}
-      {["mali","songhai"].every(id=>[left.id,right.id].includes(id))&&<div lang="fr" className="mt-7 space-y-4 text-bone/80 leading-relaxed"><h3 className="font-serif text-2xl text-gold">Mali et Songhaï : continuité et transformations</h3><p>Le Mali et le Songhaï se développent dans des configurations politiques différentes, autour de réseaux marchands sahéliens en partie communs. Les ressources et les villes du commerce transsaharien constituent une continuité ; la succession des dominations et les formes de contrôle politique varient. Il faut distinguer le rôle des souverains, les activités des marchands, les institutions savantes et les populations locales.</p><p>La représentation du Mali à travers Mansa Musa et l’or ne doit pas servir de classement de richesse entre empires. Les documents ne décrivent pas toujours les mêmes unités et les mêmes périodes. Une comparaison rigoureuse examine aussi les conditions de production des sources.</p><Link className="text-gold underline" to="/civilization/mali">Dossier Mali →</Link> · <Link className="text-gold underline" to="/civilization/songhai">Dossier Songhaï →</Link><p className="text-xs"><a className="underline" href="https://www.metmuseum.org/essays/the-trans-saharan-gold-trade-7th-14th-century" target="_blank" rel="noreferrer">Metropolitan Museum — recherches sur les échanges transsahariens</a></p></div>}
+      {lang==="en"&&["mali","songhai"].every(id=>[left.id,right.id].includes(id))&&<div className="mt-7 space-y-4"><h3 className="text-2xl font-serif text-gold">Mali and Songhai · continuity and change</h3><p>Both polities relied in part on the same Sahelian trade networks. Resources and trading towns offer points of continuity, while rulers and forms of political control changed. Compare the roles of merchants, local populations, rulers and centres of learning.</p><p>Accounts of Mansa Musa and gold cannot establish a ranking of imperial wealth. Consider how the sources were produced, which units they use and which periods they describe.</p><a className="underline" href="https://www.metmuseum.org/essays/the-trans-saharan-gold-trade-7th-14th-century">Metropolitan Museum · The Trans-Saharan Gold Trade ↗</a></div>}
+      {["mali","songhai"].every(id=>[left.id,right.id].includes(id))&&lang==="fr"&&<div lang="fr" className="mt-7 space-y-4 text-bone/80 leading-relaxed"><h3 className="font-serif text-2xl text-gold">Mali et Songhaï : continuité et transformations</h3><p>Le Mali et le Songhaï se développent dans des configurations politiques différentes, autour de réseaux marchands sahéliens en partie communs. Les ressources et les villes du commerce transsaharien constituent une continuité ; la succession des dominations et les formes de contrôle politique varient. Il faut distinguer le rôle des souverains, les activités des marchands, les institutions savantes et les populations locales.</p><p>La représentation du Mali à travers Mansa Musa et l’or ne doit pas servir de classement de richesse entre empires. Les documents ne décrivent pas toujours les mêmes unités et les mêmes périodes. Une comparaison rigoureuse examine aussi les conditions de production des sources.</p><Link className="text-gold underline" to="/civilization/mali">Dossier Mali →</Link> · <Link className="text-gold underline" to="/civilization/songhai">Dossier Songhaï →</Link><p className="text-xs"><a className="underline" href="https://www.metmuseum.org/essays/the-trans-saharan-gold-trade-7th-14th-century" target="_blank" rel="noreferrer">Metropolitan Museum — recherches sur les échanges transsahariens</a></p></div>}
     </section>
   );
 };
 
+function useCivilization(id){
+ const [record,set]=useState(null);
+ useEffect(()=>{
+   let current=true;
+   set(null);
+   if(id)fetchCivilization(id).then(data=>{if(current)set({id,data})}).catch(()=>{if(current)reportUnavailable()});
+   return ()=>{current=false};
+ },[id]);
+ return record?.id===id?record.data:null;
+}
 const Compare = () => {
   const { t, lang } = useI18n();
   const [civs, setCivs] = useState([]);
-  const [leftId, setLeftId] = useState("mali");
-  const [rightId, setRightId] = useState("songhai");
-  const [left, setLeft] = useState(null);
-  const [right, setRight] = useState(null);
-
+  const [params,change]=useSearchParams();
+  const safe=(key,fallback)=>{const value=params.get(key);return value!==null&&/^[a-zA-Z0-9_-]*$/.test(value)?value:fallback};
+  const leftId=safe("left","mali"),rightId=safe("right","songhai");
+  const choose=key=>value=>{const next=new URLSearchParams(params);next.set(key,value);change(next)};
+  const left=useCivilization(leftId),right=useCivilization(rightId);
   useEffect(() => { fetchCivilizations().then(setCivs).catch(reportUnavailable); }, []);
-  useEffect(() => { if (leftId) fetchCivilization(leftId).then(setLeft).catch(() => setLeft(null)); else setLeft(null); }, [leftId]);
-  useEffect(() => { if (rightId) fetchCivilization(rightId).then(setRight).catch(() => setRight(null)); else setRight(null); }, [rightId]);
-
   return (
     <div className="pt-32 pb-24 max-w-[1600px] mx-auto px-6 md:px-10" data-testid="compare-page">
       <p className="overline">{t("page.compare.overline")}</p>
@@ -136,9 +144,9 @@ const Compare = () => {
       <ReadingNote left={left} right={right} t={t} lang={lang} />
 
       <div className="flex flex-col lg:flex-row gap-10 mt-10">
-        <Column civs={civs} civ={left} onChange={setLeftId} side="left" t={t} lang={lang} />
+        <Column civs={civs} civ={left} selected={leftId} onChange={choose("left")} side="left" t={t} lang={lang} />
         <div className="hidden lg:block w-px bg-[#2A2421]" />
-        <Column civs={civs} civ={right} onChange={setRightId} side="right" t={t} lang={lang} />
+        <Column civs={civs} civ={right} selected={rightId} onChange={choose("right")} side="right" t={t} lang={lang} />
       </div>
     </div>
   );
