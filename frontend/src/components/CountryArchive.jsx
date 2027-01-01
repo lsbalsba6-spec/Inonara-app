@@ -1,5 +1,6 @@
 import React,{useState} from "react";
-import {lang,topics,answers} from "../data/atlasWorkshop.json";
+import workshop from "../data/atlasWorkshop.json";
+const {lang,topics,answers}=workshop;
 
 const labels={stories:"Récits",so:"Archives musicales",la:"Langues",work:"Atelier APiCS",wals:"Comparaisons WALS",un:"Migrations",as:"Refuge"};
 const notes={
