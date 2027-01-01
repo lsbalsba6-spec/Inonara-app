@@ -54,6 +54,16 @@ const GABON_PROVINCES = {
 };
 const fold = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 
+// Natural Earth is appropriate at national scale but not for street-level
+// coastlines. At detailed zoom let the higher-resolution basemap take over.
+function PilotOutline({ outline, enabled, compact }) {
+  const map = useMap();
+  const [zoom, setZoom] = useState(map.getZoom());
+  useMapEvents({ zoomend: event => setZoom(event.target.getZoom()) });
+  if (!enabled || !outline || zoom >= 9) return null;
+  return <GeoJSON data={outline} style={{color:"#17384a",weight:compact?2:3,fillColor:"#7EB7D1",fillOpacity:0.09}} />;
+}
+
 function MapFocus({ focus, bounds }) {
   const map = useMap();
   useEffect(() => {
@@ -154,7 +164,8 @@ export default function CountryShapeMap({
       className={className || (compact ? "h-[300px] w-full md:h-[360px]" : "h-[560px] w-full md:h-[680px]")}
     >
       {pilot && <MapFocus focus={focus} bounds={boundsOverride || meta.bounds} />}
-      {outline && !hidden.borders && (
+      {pilot && <PilotOutline outline={outline} enabled={!hidden.borders} compact={compact} />}
+      {!pilot && outline && !hidden.borders && (
         <GeoJSON
           data={outline}
           style={{ color: "#17384a", weight: compact ? 3 : 4, fillColor: "#7EB7D1", fillOpacity: compact ? 0.18 : 0.18 }}

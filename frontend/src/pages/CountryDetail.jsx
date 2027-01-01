@@ -275,19 +275,26 @@ function CountryDetailContent({ id }) {
 
 
     return (
-      <div className="pt-[100px] pb-20 px-6 max-w-3xl mx-auto">
+      <div className="pt-[100px] pb-20 px-6 max-w-5xl mx-auto">
         <p className="overline text-gold mb-2">{copy.countryCentralAfrica}</p>
         <h1 className="font-serif text-4xl text-bone mb-8 flex items-center gap-3"><CountryFlag iso2="GA" className="text-4xl"/><TranslatedInline text={bespoke.name} /></h1>
-        {id === "gabon" ? <section className="mb-10">
-          <p className="overline">{lang === "fr" ? "Territoire" : "Territory"}</p>
-          <h2 className="font-serif text-3xl text-bone mt-3 mb-4">{lang === "fr" ? "Le Gabon, de l’Atlantique à l’intérieur" : "Gabon, from the Atlantic to the interior"}</h2>
-          <CountryShapeMap dossier={{ iso2: "GA", name: bespoke.name }} places={[...GABON_PLACES,...(COUNTRY_PLACES.GA||[])]} compact animateGlobe />
-          <p className="text-xs text-bone/55 mt-3">{lang === "fr" ? "Frontières contemporaines. Zoomez pour révéler les localités ; cliquez sur les points pour les identifier." : "Contemporary borders. Zoom to reveal localities; click markers to identify them."}</p>
-          <Link to="/story/memoire-lope-okanda" className="museum-card block p-5 mt-5 group">
-            <p className="overline">{lang === "fr" ? "Patrimoine · Récit" : "Heritage · Story"}</p>
-            <p className="font-serif text-xl text-bone mt-2 group-hover:text-gold">{lang === "fr" ? "Sur les traces de l’Ogooué" : "Following the Ogooué valley"} →</p>
-          </Link>
+        {id === "gabon" ? <section className="mb-10 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:items-start">
+          <div>
+            <p className="overline">{lang === "fr" ? "Territoire" : "Territory"}</p>
+            <h2 className="font-serif text-3xl text-bone mt-3 mb-4">{lang === "fr" ? "Le Gabon, de l’Atlantique à l’intérieur" : "Gabon, from the Atlantic to the interior"}</h2>
+            <p className="text-bone/75 leading-relaxed text-sm">{lang === "fr" ? "Le Gabon s’étend de part et d’autre de l’équateur sur la façade atlantique. Il est limitrophe du Cameroun, de la Guinée équatoriale et de la République du Congo. Fleuves, forêts et savanes structurent le territoire." : "Gabon straddles the equator on the Atlantic coast. It borders Cameroon, Equatorial Guinea and the Republic of the Congo. Rivers, forests and savannas shape the territory."}</p>
+            <a className="text-gold text-xs underline mt-3 inline-block" href="https://affaires-etrangeres.gouv.ga/589-autres-informations/1148-venir-au-gabon/1294-decouvrir-le-gabon/" target="_blank" rel="noreferrer">{lang === "fr" ? "Source : ministère des Affaires étrangères" : "Source: Ministry of Foreign Affairs"}</a>
+            <Link to="/story/memoire-lope-okanda" className="museum-card block p-5 mt-5 group">
+              <p className="overline">{lang === "fr" ? "Patrimoine · Récit" : "Heritage · Story"}</p>
+              <p className="font-serif text-xl text-bone mt-2 group-hover:text-gold">{lang === "fr" ? "Sur les traces de l’Ogooué" : "Following the Ogooué valley"} →</p>
+            </Link>
+          </div>
+          <div className="min-w-0">
+            <CountryShapeMap dossier={{ iso2: "GA", name: bespoke.name }} places={[...GABON_PLACES,...(COUNTRY_PLACES.GA||[])]} compact animateGlobe />
+            <p className="text-xs text-bone/55 mt-3">{lang === "fr" ? "Frontières contemporaines. Zoomez pour révéler les localités ; cliquez sur les points pour les identifier." : "Contemporary borders. Zoom to reveal localities; click markers to identify them."}</p>
+          </div>
         </section> : null}
+        <div className="max-w-3xl mx-auto">
         <div className="mt-10 space-y-8">
           {bespoke.sections.map((s, i) => (
             <div key={i}>
@@ -312,6 +319,7 @@ function CountryDetailContent({ id }) {
         <div className="mt-12 pt-6 border-t border-[#2A2421]">
           <p className="overline text-bone/50 mb-2">{copy.sources}</p>
           {bespoke.sources.map((s, i) => <p key={i} className="text-bone/60 text-xs mb-1"><TranslatedInline text={s} /></p>)}
+        </div>
         </div>
       </div>
     );
