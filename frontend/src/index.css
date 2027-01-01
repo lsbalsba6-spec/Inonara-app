@@ -211,3 +211,59 @@ h1, h2, h3, h4, .font-serif { font-family: 'Cormorant Garamond', serif; }
 @media (prefers-reduced-motion: reduce) {
   .inonara-halo, .inonara-dust, .inonara-horizon, .inonara-map, .inonara-fade-up { animation: none !important; }
 }
+/* INONARA living terrain — country detail maps.
+   Use the same detailed tiles and preserve the unfiltered map controls. */
+.inonara-cinematic-map .leaflet-container {
+  background: #254943;
+}
+.inonara-cinematic-map img.leaflet-tile {
+  filter: var(--inonara-tile-filter);
+}
+.inonara-cinematic-map::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 420;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 0 45px rgba(7, 17, 15, .25);
+}
+.inonara-cinematic-map .leaflet-tooltip {
+  background: rgba(19, 34, 29, .94);
+  color: #f3dfb8;
+  border: 1px solid rgba(219, 183, 119, .57);
+  border-radius: 12px;
+  box-shadow: 0 2px 12px #0e191b7a;
+  font-family: 'Outfit', sans-serif;
+  font-size: 11px;
+  line-height: 1.2;
+  padding: 5px 8px;
+}
+.inonara-cinematic-map .leaflet-tooltip-top::before {
+  border-top-color: #283a2f;
+}
+.inonara-cinematic-map .leaflet-tooltip-bottom::before {
+  border-bottom-color: #283a2f;
+}
+.inonara-cinematic-map .leaflet-tooltip-left::before {
+  border-left-color: #283a2f;
+}
+.inonara-cinematic-map .leaflet-tooltip-right::before {
+  border-right-color: #283a2f;
+}
+.inonara-cinematic-map .inonara-gold-outline {
+  filter: drop-shadow(0 0 2px rgba(239, 203, 139, .42));
+}
+.inonara-cinematic-map .inonara-living-pin {
+  animation: inonara-map-pulse 3.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes inonara-map-pulse {
+  0%, 100% { stroke-opacity: .65; transform: scale(.90); }
+  60% { stroke-opacity: .14; transform: scale(1.25); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .inonara-cinematic-map .inonara-living-pin { animation: none; }
+}
+html[data-motion="off"] .inonara-cinematic-map .inonara-living-pin { animation: none; }
