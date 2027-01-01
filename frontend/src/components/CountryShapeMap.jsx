@@ -94,6 +94,23 @@ function PilotOutline({ outline, enabled, compact, focus, cinematic }) {
   return <GeoJSON data={outline} style={cinematic ? {color:"#eed19a",weight:compact?1.7:2.2,fillColor:"#e0b46d",fillOpacity:0.045,className:"inonara-gold-outline"} : {color:"#17384a",weight:compact?2:3,fillColor:"#7EB7D1",fillOpacity:0.09}} />;
 }
 
+function PositionReporter({update}){
+ const map=useMap();
+ useEffect(()=>{
+  let timer;
+  function sync(){
+   clearTimeout(timer);
+   timer=setTimeout(()=>{
+    const {lat,lng}=map.getCenter();
+    update({lat,lon:lng,zoom:map.getZoom()});
+   },380);
+  }
+  sync();
+  map.on("moveend",sync);
+  return ()=>{clearTimeout(timer);map.off("moveend",sync)};
+ },[map,update]);
+ return null;
+}
 function MapFocus({ focus, bounds }) {
   const map = useMap();
   const still = useStill();
@@ -176,6 +193,7 @@ function CountryScene({
   const meta = getCountryMapMeta(iso2);
   const outline = useMemo(() => getCountryFeature(iso2), [iso2]);
   const countryName = localizedValue(dossier?.name || dossier?.country, lang) || dossier?.country || "";
+  const [view,updateView]=useState(null);
   const [terrain,setTerrain]=useState(false);
   const pilot = animateGlobe && !boundsOverride && !children;
   const gabon=pilot && iso2==="GA";
@@ -204,6 +222,7 @@ function CountryScene({
       ariaLabel={countryName}
       className={className || (compact ? "h-[300px] w-full md:h-[360px]" : "h-[560px] w-full md:h-[680px]")}
     >
+      {terrain&&<PositionReporter update={updateView}/>}
       {pilot && <MapFocus focus={focus} bounds={boundsOverride || meta.bounds} />}
       {pilot && <PilotOutline outline={outline} enabled={!hidden.borders} compact={compact} focus={focus} cinematic={cinematic} />}
       {!pilot && outline && !hidden.borders && (
@@ -260,9 +279,9 @@ function CountryScene({
     </div>}
     <div><div className="flex flex-wrap gap-2 mb-3">{[...(outline?["borders"]:[]),...new Set(normalizedPlaces.map(p=>p.kind||"city"))].map(k=><button key={k} aria-pressed={!hidden[k]} onClick={()=>setHidden(h=>({...h,[k]:!h[k]}))} className={"rounded-full border px-3 py-1.5 text-xs "+(hidden[k]?"border-bone/10 text-bone/40":"border-gold/30 text-gold")}>{k==="borders"?(lang==="fr"?"Frontière":"Boundary"):(layers[k]?.[lang==="fr"?0:1]||k)}</button>)}</div>
     </div>{pilot ? <GlobeJourney key={iso2} center={focusCenter} name={countryName} scale={Math.max(2,Math.min(20,105/Math.max(1,meta.bounds[1][0]-meta.bounds[0][0])))} outline={outline} onReplay={reset}>
-      {terrain&&<TerrainView center={focusCenter} focus={focus} bounds={meta.bounds} fr={lang==="fr"} name={countryName} />}{detailedMap}
+      {terrain&&<TerrainView places={normalizedPlaces.filter(p=>!hidden[p.kind||"city"]).map(p=>({...p,label:localizedValue(p.displayName,lang)}))} view={view} center={focusCenter} focus={focus} bounds={meta.bounds} fr={lang==="fr"} name={countryName} />}{detailedMap}
     </GlobeJourney> : detailedMap}
-    {pilot&&<button type="button" aria-pressed={terrain} className="my-3 border border-gold/50 text-gold rounded-full px-4 py-2" onClick={()=>setTerrain(!terrain)}>{terrain?(lang==="fr"?"Fermer le relief":"Close terrain"):(lang==="fr"?"Explorer le relief 3D":"Explore 3D terrain")}</button>}
+    {pilot&&<button type="button" aria-pressed={terrain} className="my-3 border border-gold/50 text-gold rounded-full px-4 py-2" onClick={()=>{updateView(null);setTerrain(!terrain)}}>{terrain?(lang==="fr"?"Fermer le relief":"Close terrain"):(lang==="fr"?"Explorer le relief 3D":"Explore 3D terrain")}</button>}
     {meta.windowOnly&&<p className="text-xs text-bone/80">{lang==="fr"?"Cadrage indicatif, certaines îles ou dépendances peuvent se trouver hors champ.":"Indicative view. Some islands or dependencies may lie outside this frame."} {iso2==="UM"?"Midway":iso2==="BQ"?"Bonaire":""}</p>}
     {gabon && <p className="mt-2 text-xs text-bone/55">{lang==="fr"?"Neuf chefs-lieux repérés. Les contours administratifs, cours d’eau, villages et quartiers dépendent des données du fond cartographique.":"Nine provincial seats indexed. Administrative boundaries, rivers, villages and neighborhoods depend on the basemap data."} <a href="https://interieur.gouv.ga/decoupage-administratif/" className="underline text-gold" target="_blank" rel="noreferrer">{lang==="fr"?"Source administrative":"Administrative source"}</a></p>}
     <p className="text-xs text-bone/50 mt-2">{lang==="fr"?"Le fond OpenStreetMap affiche progressivement régions, villes, routes, cours d’eau et localités. Les couches thématiques correspondent aux repères documentés disponibles.":"OpenStreetMap progressively displays regions, cities, routes, watercourses and localities. Thematic layers show available documented reference points."}</p></div>

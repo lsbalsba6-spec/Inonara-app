@@ -2,13 +2,13 @@ import HeightMesh from "./HeightMesh";
 import {useEffect,useRef,useState} from "react";
 
 // Load WebGL and elevation tiles only at the visitor's request.
-export default function TerrainView({center,focus,bounds,fr,name}){
+export default function TerrainView({center,focus,bounds,fr,name,places,view}){
  const node=useRef(null);
  const [mesh,setMesh]=useState(false);
  const [status,setStatus]=useState("loading");
- const lat=focus&&!focus.reset?focus.lat:center[0];
- const lon=focus&&!focus.reset?focus.lon:center[1];
- const zoom=focus&&!focus.reset?11:Math.max(4,Math.min(13,Math.log2(220/Math.max(.01,bounds[1][1]-bounds[0][1]))+1.5));
+ const lat=view?view.lat:focus&&!focus.reset?focus.lat:center[0];
+ const lon=view?view.lon:focus&&!focus.reset?focus.lon:center[1];
+ const zoom=view?Math.max(2,view.zoom-1):focus&&!focus.reset?11:Math.max(4,Math.min(13,Math.log2(220/Math.max(.01,bounds[1][1]-bounds[0][1]))+1.5));
  useEffect(()=>{
    if(mesh)return;
    let active=true,map,observer;
@@ -41,7 +41,7 @@ export default function TerrainView({center,focus,bounds,fr,name}){
    return ()=>{active=false;clearTimeout(timeout);observer?.disconnect();map?.remove()};
  },[lat,lon,zoom,mesh]);
  useEffect(()=>{if(status==="slow"||status==="error")setMesh(true)},[status]);
- if(mesh)return <HeightMesh lat={lat} lon={lon} zoom={zoom} fr={fr} name={name}/>;
+ if(mesh)return <HeightMesh places={places} lat={lat} lon={lon} zoom={zoom} fr={fr} name={name}/>;
  return <div>
    <div ref={node} aria-label={name+" · 3D"} className="relative w-full h-[440px] overflow-hidden bg-[#102322]"/>
    {status!=="ready"&&<p role="status" className="p-3 text-bone">{status==="loading"?(fr?"Chargement du relief…":"Loading terrain…"):(fr?"Relief indisponible ou incomplet. Revenez à « Carte et calques ».":"Terrain unavailable or incomplete. Switch to Map and overlays.")}</p>}

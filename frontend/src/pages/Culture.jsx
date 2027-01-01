@@ -7,7 +7,7 @@ import Study from "../components/Study";
 import { EditorialCollection, EditorialTopicPage, hasEditorialTopic } from "../components/EditorialCollection";
 
 import { useEffect, useState, useMemo } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { fetchCulture } from "../lib/api";
 import { useI18n } from "../i18n";
 import { localizedValue, searchableText, sortAlphabetically } from "../lib/contentSort";
@@ -112,7 +112,7 @@ const Culture = () => {
                 <p className="overline text-[0.65rem]"><span>{categoryCopy[i.category] || i.category}</span> · <Translated>{i.region || ""}</Translated></p>
                 <Translated as="h3" className="font-serif text-2xl text-bone mt-3">{i.title || ""}</Translated>
                 <Translated as="p" className="text-bone/75 mt-3 font-light leading-relaxed text-sm">{i.blurb || ""}</Translated>
-                {i.country&&<a href={"/country/"+i.country.toLowerCase()} className="block text-gold mt-4 underline">{lang==="fr"?"Explorer le pays":"Explore country"} →</a>}
+                {i.country&&<Link to={"/country/"+i.country.toLowerCase()} className="block text-gold mt-4 underline">{lang==="fr"?"Explorer le pays":"Explore country"} →</Link>}
                 {i.refs?<details className="mt-4"><summary>{lang==="fr"?"Sources":"References"} ({i.refs.length})</summary>{i.refs.map(([label,url])=><a key={url} href={url} target="_blank" rel="noreferrer" className="block underline text-gold">{label} ↗</a>)}</details>:i.url&&<a href={i.url} target="_blank" rel="noreferrer" className="mt-4 block break-words text-sm text-gold underline">{lang==="fr"?"À consulter":"Further reading"} · {i.reference} ↗</a>}
                 {(credit || i.image_source_url) && (
                   <div className="mt-5 border-t border-bone/10 pt-3 text-[11px] text-bone/45">

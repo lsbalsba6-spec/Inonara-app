@@ -24,7 +24,7 @@ export default function ArchivePanel({iso,compact=false}){
   const [term,setTerm]=useState("");
   const raw=compact?iso:params.get("country");
   const code=sorted.includes(raw)?raw:compact?null:"GA";
-  if(!code)return null;
+  if(!code)return compact&&iso?<p className="rounded-xl border border-gold/30 p-4 my-6 text-bone/85">{fr?"Aucune archive locale indexée pour ce territoire. Cette lacune documentaire ne permet pas de conclure à l’absence de communautés afro-descendantes.":"No local archive records indexed for this territory. A gap in documentation cannot establish the absence of African-descended communities."} <Link className="text-gold underline" to="/diaspora">{fr?"Parcourir les diasporas":"Explore diasporas"} →</Link></p>:null;
   const [group,docs,language,stats]=index[code];
   const Panel=group===2?sections.world:sections.africa;
   if(compact)return <section lang={lang}><Link to={"/culture?country="+code} lang={lang} className="block my-8 border border-gold/40 rounded-xl p-5 hover:bg-gold/10">
