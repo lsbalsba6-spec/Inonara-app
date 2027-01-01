@@ -1,3 +1,4 @@
+import {countryExhibits} from "../data/countryExhibits";
 import {reportUnavailable} from "../lib/availability";
 import ArchivePanel from "../components/ArchivePanel";
 import CultureVisual,{MapKey} from "../components/CultureVisual";
@@ -22,7 +23,8 @@ const CATEGORY_COPY = {
 
 const Culture = () => {
   const { t, lang } = useI18n();
-  const [items, setItems] = useState(catalogue);
+  const [catalog, setItems] = useState(catalogue);
+  const items=useMemo(()=>[...countryExhibits,...catalog],[catalog]);
   const [cat, setCat] = useState("all");
   const [searchParams,setParams] = useSearchParams();
   const [query, setQuery] = useState(() => searchParams.get("q") || "");
@@ -52,7 +54,7 @@ const Culture = () => {
       <p className="overline">{t("page.culture.overline")}</p>
       <h1 className="font-serif text-5xl md:text-6xl text-bone mt-3 tracking-tight" data-testid="culture-title">{t("page.culture.title")}</h1>
       <p className="text-bone/70 max-w-2xl mt-6 font-light">{t("page.culture.lead")}</p>
-      {!query && <ArchivePanel/>}
+      <ArchivePanel/>
       <MapKey/>
       <Study collection="culture" query={query}/>
       <EditorialCollection module="culture" query={query}/>
@@ -109,7 +111,8 @@ const Culture = () => {
                 <p className="overline text-[0.65rem]"><span>{categoryCopy[i.category] || i.category}</span> · <Translated>{i.region || ""}</Translated></p>
                 <Translated as="h3" className="font-serif text-2xl text-bone mt-3">{i.title || ""}</Translated>
                 <Translated as="p" className="text-bone/75 mt-3 font-light leading-relaxed text-sm">{i.blurb || ""}</Translated>
-                {i.url&&<a href={i.url} target="_blank" rel="noreferrer" className="mt-4 block break-words text-sm text-gold underline">{lang==="fr"?"À consulter":"Further reading"} · {i.reference} ↗</a>}
+                {i.country&&<a href={"/country/"+i.country.toLowerCase()} className="block text-gold mt-4 underline">{lang==="fr"?"Explorer le pays":"Explore country"} →</a>}
+                {i.refs?<details className="mt-4"><summary>{lang==="fr"?"Sources":"References"} ({i.refs.length})</summary>{i.refs.map(([label,url])=><a key={url} href={url} target="_blank" rel="noreferrer" className="block underline text-gold">{label} ↗</a>)}</details>:i.url&&<a href={i.url} target="_blank" rel="noreferrer" className="mt-4 block break-words text-sm text-gold underline">{lang==="fr"?"À consulter":"Further reading"} · {i.reference} ↗</a>}
                 {(credit || i.image_source_url) && (
                   <div className="mt-5 border-t border-bone/10 pt-3 text-[11px] text-bone/45">
                     {credit && <p>{t("culture.image.credit")} : {credit}</p>}

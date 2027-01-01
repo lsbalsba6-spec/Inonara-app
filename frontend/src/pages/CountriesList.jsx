@@ -1,3 +1,8 @@
+import profiles from "../data/archiveProfiles.json";
+function Coverage({code,lang}){
+ const labels=lang==="fr"?["Hors index des archives","Archives avec récit","Archives sans récit","Statistiques seules"]:["Outside archive index","Archives with a story","Records without a story","Statistics only"];
+ return <small className="block text-xs text-bone/75">{labels[profiles[code]||0]}</small>;
+}
 import CountryFlag from "../components/CountryFlag";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
@@ -104,7 +109,7 @@ export default function CountriesList() {
         <h2 id={group.id} className="font-serif text-3xl text-gold mb-4">{group.title} <span className="text-bone/50 text-sm">({group.entries.length})</span></h2>
         <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-2">{group.entries.map(country=>{
           const dossier=dossierByIso.get(country.iso2);
-          return <Link key={country.iso2} to={"/country/"+buildCountrySlug(country,dossierByIso)} className="flex items-center justify-between gap-3 border border-bone/10 rounded px-3 py-3 text-bone/75 hover:border-gold/40 hover:text-gold"><span className="flex items-center gap-3"><CountryFlag iso2={country.iso2} className="text-2xl"/>{displayCountryName(country,lang,dossier)}</span>{(dossier||Boolean(DOSSIERS[country.iso2]))&&<span className="text-[10px] uppercase text-gold">{DOSSIERS[country.iso2]?.points?(lang==="fr"?"2 lieux":"2 places"):t("countries.dossier")}</span>}</Link>
+          return <Link key={country.iso2} to={"/country/"+buildCountrySlug(country,dossierByIso)} className="flex items-center justify-between gap-3 border border-bone/10 rounded px-3 py-3 text-bone/75 hover:border-gold/40 hover:text-gold"><span className="flex items-center gap-3"><CountryFlag iso2={country.iso2} className="text-2xl"/><span>{displayCountryName(country,lang,dossier)}<Coverage code={country.iso2} lang={lang}/></span></span>{(dossier||Boolean(DOSSIERS[country.iso2]))&&<span className="text-[10px] uppercase text-gold">{DOSSIERS[country.iso2]?.points?(lang==="fr"?"2 lieux":"2 places"):t("countries.dossier")}</span>}</Link>
         })}</div>
       </section>)}</div>
 

@@ -1,3 +1,4 @@
+import heritage from "./livingHeritage.json";
 import {guides} from "./englishGuides";
 import { placePairs } from "./placePairs";
 import { attachCountryEnglish } from "./countryEnglish";
@@ -392,4 +393,9 @@ for(const [id,index,label,url] of [
 ]){
  const chapter=DOSSIERS[id].chapters[index];
  if(!chapter.sources.some(s=>s[1]===url))chapter.sources=[...chapter.sources,[label,url]];
+}
+
+for (const [code, chapter] of Object.entries(heritage)) {
+ const dossier = DOSSIERS[code];
+ DOSSIERS[code] = {...dossier, chapters:[...dossier.chapters, chapter]};
 }
