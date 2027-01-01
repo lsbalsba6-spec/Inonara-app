@@ -1,0 +1,714 @@
+{
+ "afro-chilean": {
+  "code": "CL",
+  "en": "Afro-Chilean",
+  "fr": "Afro-Chiliens",
+  "origins": false
+ },
+ "afro-bolivian": {
+  "code": "BO",
+  "en": "Afro-Bolivian",
+  "fr": "Afro-Boliviens",
+  "origins": false
+ },
+ "afro-uruguayan": {
+  "code": "UY",
+  "en": "Afro-Uruguayan",
+  "fr": "Afro-Uruguayens",
+  "origins": false
+ },
+ "afro-paraguayan": {
+  "code": "PY",
+  "en": "Afro-Paraguayan",
+  "fr": "Afro-Paraguayens",
+  "origins": false
+ },
+ "afro-surinamese-maroons": {
+  "code": "SR",
+  "en": "Suriname Maroons (Saamaka, Ndyuka, Aluku)",
+  "fr": "Communautés marronnes du Suriname",
+  "origins": false
+ },
+ "afro-panamanian": {
+  "code": "PA",
+  "en": "Afro-Panamanian (Colonial and Antillean)",
+  "fr": "Afro-Panaméens",
+  "origins": false
+ },
+ "afro-costa-rican": {
+  "code": "CR",
+  "en": "Afro-Costa Rican (Limonense)",
+  "fr": "Afro-Costariciens",
+  "origins": false
+ },
+ "afro-bahamian": {
+  "code": "BS",
+  "en": "Afro-Bahamian",
+  "fr": "Afro-Bahamiens",
+  "origins": false
+ },
+ "garifuna-belize": {
+  "code": "BZ",
+  "en": "Garifuna",
+  "fr": "Garifunas du Belize",
+  "origins": false
+ },
+ "beta-israel": {
+  "code": "IL",
+  "en": "Beta Israel (Ethiopian Jews)",
+  "fr": "Beta Israël",
+  "origins": false
+ },
+ "afro-jamaican": {
+  "code": "JM",
+  "en": "Afro-Jamaican",
+  "fr": "Afro-Jamaïcains",
+  "origins": false
+ },
+ "afro-trinidadian": {
+  "code": "TT",
+  "en": "Afro-Trinidadian",
+  "fr": "Afro-Trinidadiens",
+  "origins": false
+ },
+ "afro-guyanese": {
+  "code": "GY",
+  "en": "Afro-Guyanese",
+  "fr": "Afro-Guyaniens",
+  "origins": false
+ },
+ "afro-barbadian": {
+  "code": "BB",
+  "en": "Afro-Barbadian",
+  "fr": "Afro-Barbadiens",
+  "origins": false
+ },
+ "afro-puerto-rican": {
+  "code": "PR",
+  "en": "Afro-Puerto Rican",
+  "fr": "Afro-Portoricains",
+  "origins": false
+ },
+ "garifuna-honduras": {
+  "code": "HN",
+  "en": "Garifuna",
+  "fr": "Garifunas du Honduras",
+  "origins": false
+ },
+ "garifuna-guatemala": {
+  "code": "GT",
+  "en": "Garifuna",
+  "fr": "Garifunas du Guatemala",
+  "origins": false
+ },
+ "afro-nicaraguan": {
+  "code": "NI",
+  "en": "Afro-Nicaraguan (Caribbean/Mosquito Coast)",
+  "fr": "Afro-Nicaraguayens",
+  "origins": false
+ },
+ "afro-dutch": {
+  "code": "NL",
+  "en": "Afro-Surinamese and Antillean Dutch",
+  "fr": "Afro-Néerlandais",
+  "origins": false
+ },
+ "afro-portuguese": {
+  "code": "PT",
+  "en": "Cape Verdean, Angolan and Guinean Portuguese",
+  "fr": "Afro-Portugais",
+  "origins": false
+ },
+ "afro-belgian": {
+  "code": "BE",
+  "en": "Congolese and Central African Belgian",
+  "fr": "Afro-Belges",
+  "origins": false
+ },
+ "afro-spanish": {
+  "code": "ES",
+  "en": "Equatoguinean and West African Spanish",
+  "fr": "Afro-Espagnols",
+  "origins": false
+ },
+ "afro-swedish": {
+  "code": "SE",
+  "en": "Somali, Eritrean and Ethiopian Swedish",
+  "fr": "Afro-Suédois",
+  "origins": false
+ },
+ "afro-caribbean-british": {
+  "code": "GB",
+  "en": "Windrush Generation and Afro-Caribbean British",
+  "fr": "Britanniques d’origine afro-caribéenne",
+  "origins": false
+ },
+ "afro-chinese-guangzhou": {
+  "code": "CN",
+  "en": "African traders of Guangzhou ('Chocolate City')",
+  "fr": "Négociants africains de Guangzhou",
+  "origins": false
+ },
+ "afro-turk": {
+  "code": "TR",
+  "en": "Afro-Turk",
+  "fr": "Afro-Turcs",
+  "origins": false
+ },
+ "afro-emirati": {
+  "code": "AE",
+  "en": "East African-descended Emiratis and African migrant workers",
+  "fr": "Afro-Émiratis",
+  "origins": false
+ },
+ "afro-saudi": {
+  "code": "SA",
+  "en": "Takrouni and African-descended Saudis",
+  "fr": "Afro-Saoudiens",
+  "origins": false
+ },
+ "afro-omani": {
+  "code": "OM",
+  "en": "Afro-Omani (Zanzibar-linked)",
+  "fr": "Afro-Omanais",
+  "origins": false
+ },
+ "akhdam-yemen": {
+  "code": "YE",
+  "en": "Akhdam (Muhamasheen)",
+  "fr": "Muhamasheen du Yémen",
+  "origins": false
+ },
+ "afro-iraqi-basra": {
+  "code": "IQ",
+  "en": "Afro-Iraqi",
+  "fr": "Communautés noires de Bassora",
+  "origins": false
+ },
+ "afro-kuwaiti": {
+  "code": "KW",
+  "en": "Afro-Kuwaiti",
+  "fr": "Afro-Koweïtiens",
+  "origins": false
+ },
+ "abram-gannibal-russia": {
+  "code": "RU",
+  "en": "Afro-Russian (Gannibal legacy)",
+  "fr": "Abram Gannibal en Russie",
+  "origins": false
+ },
+ "yasuke-japan": {
+  "code": "JP",
+  "en": "Yasuke and Afro-Japanese history",
+  "fr": "Yasuke au Japon",
+  "origins": false
+ },
+ "afro-australian": {
+  "code": "AU",
+  "en": "African-Australian (contemporary refugee communities)",
+  "fr": "Australiens d’origine africaine",
+  "origins": false
+ },
+ "afro-danish": {
+  "code": "DK",
+  "en": "Afro-Danish (Gold Coast and West Indies heritage)",
+  "fr": "Afro-Danois",
+  "origins": false
+ },
+ "afro-norwegian": {
+  "code": "NO",
+  "en": "Somali and Eritrean Norwegian",
+  "fr": "Afro-Norvégiens",
+  "origins": false
+ },
+ "sri-lankan-kaffir": {
+  "code": "LK",
+  "en": "Sri Lankan Kaffir",
+  "fr": "Communautés afro-sri-lankaises",
+  "origins": false
+ },
+ "sheedi-pakistan": {
+  "code": "PK",
+  "en": "Sheedi",
+  "fr": "Sheedis du Pakistan",
+  "origins": false
+ },
+ "afro-grenadian": {
+  "code": "GD",
+  "en": "Afro-Grenadian",
+  "fr": "Afro-Grenadiens",
+  "origins": false
+ },
+ "afro-saint-lucian": {
+  "code": "LC",
+  "en": "Afro-Saint Lucian",
+  "fr": "Afro-Saint-Luciens",
+  "origins": false
+ },
+ "garifuna-st-vincent": {
+  "code": "VC",
+  "en": "Garifuna origins",
+  "fr": "Garifunas de Saint-Vincent",
+  "origins": false
+ },
+ "afro-antiguan": {
+  "code": "AG",
+  "en": "Afro-Antiguan and Barbudan",
+  "fr": "Afro-Antiguais",
+  "origins": false
+ },
+ "afro-dominican-commonwealth": {
+  "code": "DM",
+  "en": "Afro-Dominican (Commonwealth of Dominica)",
+  "fr": "Afro-Dominiquais",
+  "origins": false
+ },
+ "afro-kittitian": {
+  "code": "KN",
+  "en": "Afro-Kittitian and Nevisian",
+  "fr": "Afro-Kittitiens",
+  "origins": false
+ },
+ "maroon-french-guiana": {
+  "code": "GF",
+  "en": "Businenge (Maroon communities of French Guiana)",
+  "fr": "Communautés marronnes en Guyane",
+  "origins": false
+ },
+ "afro-curacaoan": {
+  "code": "CW",
+  "en": "Afro-Curaçaoan",
+  "fr": "Afro-Curaçaoans",
+  "origins": false
+ },
+ "angelo-soliman-austria": {
+  "code": "AT",
+  "en": "Angelo Soliman and Afro-Austrian history",
+  "fr": "Angelo Soliman en Autriche",
+  "origins": false
+ },
+ "frederick-douglass-ireland": {
+  "code": "IE",
+  "en": "Frederick Douglass's Irish tour and Afro-Irish community",
+  "fr": "Frederick Douglass en Irlande",
+  "origins": false
+ },
+ "afro-bermudian": {
+  "code": "BM",
+  "en": "Afro-Bermudian",
+  "fr": "Afro-Bermudiens",
+  "origins": false
+ },
+ "afro-aruban": {
+  "code": "AW",
+  "en": "Afro-Aruban",
+  "fr": "Afro-Arubais",
+  "origins": false
+ },
+ "afro-caymanian": {
+  "code": "KY",
+  "en": "Afro-Caymanian",
+  "fr": "Communautés noires des îles Caïmans",
+  "origins": false
+ },
+ "afro-irish-montserrat": {
+  "code": "MS",
+  "en": "Afro-Montserratian ('Black Irish' heritage)",
+  "fr": "Héritages africains et irlandais de Montserrat",
+  "origins": false
+ },
+ "afro-bvi": {
+  "code": "VG",
+  "en": "Afro-British Virgin Islander",
+  "fr": "Communautés noires des îles Vierges britanniques",
+  "origins": false
+ },
+ "afro-usvi-emancipation": {
+  "code": "VI",
+  "en": "Afro-Virgin Islander (self-emancipation of 1848)",
+  "fr": "L’émancipation aux îles Vierges américaines",
+  "origins": false
+ },
+ "afro-anguillan": {
+  "code": "AI",
+  "en": "Afro-Anguillan",
+  "fr": "Afro-Anguillais",
+  "origins": false
+ },
+ "afro-sint-maarten": {
+  "code": "SX",
+  "en": "Afro-Sint Maarten",
+  "fr": "Sint Maarten, partie néerlandaise",
+  "origins": false
+ },
+ "el-salvador-exclusion": {
+  "code": "SV",
+  "en": "Documented history of Black exclusion in El Salvador",
+  "fr": "Exclusion et mémoire au Salvador",
+  "origins": false
+ },
+ "afro-turks-caicos": {
+  "code": "TC",
+  "en": "Afro-Turks and Caicos Islander",
+  "fr": "Îles Turques-et-Caïques",
+  "origins": false
+ },
+ "afro-saint-martin-french": {
+  "code": "MF",
+  "en": "Afro-Saint-Martinois (French side)",
+  "fr": "Saint-Martin, partie française",
+  "origins": false
+ },
+ "afro-saint-barthelemy": {
+  "code": "BL",
+  "en": "Afro-Saint-Barthélemois",
+  "fr": "Mémoire afro-descendante à Saint-Barthélemy",
+  "origins": false
+ },
+ "afro-dutch-caribbean-bes": {
+  "code": "BQ",
+  "en": "Afro-Bonairian, Statian and Saban",
+  "fr": "Bonaire, Saint-Eustache et Saba",
+  "origins": false
+ },
+ "chungking-mansions-hongkong": {
+  "code": "HK",
+  "en": "African trading community of Chungking Mansions",
+  "fr": "Chungking Mansions à Hong Kong",
+  "origins": false
+ },
+ "afro-qatari": {
+  "code": "QA",
+  "en": "Afro-Qatari and African migrant workers",
+  "fr": "Afro-Qatariens",
+  "origins": false
+ },
+ "afro-bahraini": {
+  "code": "BH",
+  "en": "Afro-Bahraini",
+  "fr": "Afro-Bahreïniens",
+  "origins": false
+ },
+ "kafala-lebanon": {
+  "code": "LB",
+  "en": "Ethiopian and East African migrant workers in Lebanon",
+  "fr": "La kafala au Liban",
+  "origins": false
+ },
+ "kafala-jordan": {
+  "code": "JO",
+  "en": "East African migrant domestic workers in Jordan",
+  "fr": "La kafala en Jordanie",
+  "origins": false
+ },
+ "afro-guadeloupean": {
+  "code": "GP",
+  "en": "Afro-Guadeloupean",
+  "fr": "Héritages africains en Guadeloupe",
+  "origins": false
+ },
+ "afro-martinican": {
+  "code": "MQ",
+  "en": "Afro-Martinican",
+  "fr": "Héritages africains en Martinique",
+  "origins": false
+ },
+ "afro-finnish": {
+  "code": "FI",
+  "en": "Somali Finnish",
+  "fr": "Afro-Finlandais",
+  "origins": false
+ },
+ "afro-maltese-migration": {
+  "code": "MT",
+  "en": "Sub-Saharan African migrants and refugees in Malta",
+  "fr": "Migrations africaines à Malte",
+  "origins": false
+ },
+ "afro-new-zealander": {
+  "code": "NZ",
+  "en": "African-New Zealander (refugee resettlement communities)",
+  "fr": "Néo-Zélandais d’origine africaine",
+  "origins": false
+ },
+ "afro-abkhazian": {
+  "code": "GE",
+  "en": "Afro-Abkhazian",
+  "fr": "Communautés afro-abkhazes",
+  "origins": false
+ },
+ "cape-verdean-luxembourg": {
+  "code": "LU",
+  "en": "Cape Verdean Luxembourgish",
+  "fr": "Cap-Verdiens au Luxembourg",
+  "origins": false
+ },
+ "african-students-yugoslavia-serbia": {
+  "code": "RS",
+  "en": "African students of Non-Aligned Yugoslavia",
+  "fr": "Étudiants africains en Yougoslavie",
+  "origins": false
+ },
+ "african-students-soviet-ukraine": {
+  "code": "UA",
+  "en": "African students of the Soviet era",
+  "fr": "Étudiants africains en Ukraine soviétique",
+  "origins": false
+ },
+ "african-students-socialist-poland": {
+  "code": "PL",
+  "en": "African students of socialist Poland",
+  "fr": "Étudiants africains en Pologne socialiste",
+  "origins": false
+ },
+ "tirailleurs-senegalais-vietnam": {
+  "code": "VN",
+  "en": "Tirailleurs sénégalais in French Indochina",
+  "fr": "Tirailleurs sénégalais au Vietnam",
+  "origins": false
+ },
+ "tirailleurs-senegalais-cambodia": {
+  "code": "KH",
+  "en": "Tirailleurs sénégalais in Cambodia",
+  "fr": "Tirailleurs sénégalais au Cambodge",
+  "origins": false
+ },
+ "tirailleurs-senegalais-syria": {
+  "code": "SY",
+  "en": "Tirailleurs sénégalais and the Great Syrian Revolt",
+  "fr": "Tirailleurs sénégalais en Syrie",
+  "origins": false
+ },
+ "swiss-slave-trade-ties": {
+  "code": "CH",
+  "en": "Switzerland's documented ties to the slave trade",
+  "fr": "La Suisse et la traite",
+  "origins": false
+ },
+ "maldives-historical-slavery": {
+  "code": "MV",
+  "en": "Historical slavery and its abolition in the Maldives",
+  "fr": "Histoire de l’esclavage aux Maldives",
+  "origins": false
+ },
+ "african-students-czechoslovakia": {
+  "code": "CZ",
+  "en": "African students of socialist Czechoslovakia",
+  "fr": "Étudiants africains en Tchécoslovaquie",
+  "origins": false
+ },
+ "chagossians-biot": {
+  "code": "IO",
+  "en": "Chagossians",
+  "fr": "Chagossiens",
+  "origins": false
+ },
+ "african-quarter-jerusalem": {
+  "code": "PS",
+  "en": "African Quarter of Jerusalem (Afro-Palestinian community)",
+  "fr": "Quartier africain de Jérusalem",
+  "origins": false
+ },
+ "habshi-dynasty-bengal": {
+  "code": "BD",
+  "en": "Habshi dynasty of the Bengal Sultanate",
+  "fr": "Dynastie habshi du Bengale",
+  "origins": false
+ },
+ "afro-romanian": {
+  "code": "RO",
+  "en": "Afro-Romanian",
+  "fr": "Présences africaines en Roumanie",
+  "origins": false
+ },
+ "african-students-bulgaria": {
+  "code": "BG",
+  "en": "African students of socialist Bulgaria",
+  "fr": "Étudiants africains en Bulgarie",
+  "origins": false
+ },
+ "african-students-hungary": {
+  "code": "HU",
+  "en": "African students of socialist Hungary",
+  "fr": "Étudiants africains en Hongrie",
+  "origins": false
+ },
+ "belanda-hitam-indonesia": {
+  "code": "ID",
+  "en": "Belanda Hitam (Black Dutchmen)",
+  "fr": "Belanda Hitam en Indonésie",
+  "origins": false
+ },
+ "afro-asian-writers-tashkent-uzbekistan": {
+  "code": "UZ",
+  "en": "Afro-Asian Writers Association (Tashkent Congress)",
+  "fr": "Écrivains afro-asiatiques à Tachkent",
+  "origins": false
+ },
+ "afro-asian-writers-alma-ata-kazakhstan": {
+  "code": "KZ",
+  "en": "Afro-Asian Writers Association (Alma-Ata Congress)",
+  "fr": "Écrivains afro-asiatiques à Alma-Ata",
+  "origins": false
+ },
+ "afro-macanese": {
+  "code": "MO",
+  "en": "African presence in colonial Macao",
+  "fr": "Présences africaines à Macao",
+  "origins": false
+ },
+ "algerians-of-the-pacific-new-caledonia": {
+  "code": "NC",
+  "en": "Algerians of the Pacific",
+  "fr": "Algériens du Pacifique en Nouvelle-Calédonie",
+  "origins": false
+ },
+ "african-students-zagreb-croatia": {
+  "code": "HR",
+  "en": "African students of socialist Croatia (Zagreb)",
+  "fr": "Étudiants africains à Zagreb",
+  "origins": false
+ },
+ "black-africa-ljubljana-slovenia": {
+  "code": "SI",
+  "en": "'Black Africa' student organization of socialist Slovenia",
+  "fr": "Présences africaines à Ljubljana",
+  "origins": false
+ },
+ "african-arab-students-sarajevo-bosnia": {
+  "code": "BA",
+  "en": "African and Arab students of socialist Sarajevo",
+  "fr": "Étudiants africains et arabes à Sarajevo",
+  "origins": false
+ },
+ "afro-albanian-montenegro": {
+  "code": "ME",
+  "en": "Black Montenegrins (Afro-Albanian community of Ulcinj)",
+  "fr": "Communauté afro-albanaise d’Ulcinj",
+  "origins": false
+ },
+ "afro-albanian": {
+  "code": "AL",
+  "en": "Afro-Albanian",
+  "fr": "Afro-Albanais",
+  "origins": false
+ },
+ "afro-cypriot": {
+  "code": "CY",
+  "en": "Afro-Cypriot",
+  "fr": "Afro-Chypriotes",
+  "origins": false
+ },
+ "southern-route-papua-new-guinea": {
+  "code": "PG",
+  "en": "Southern-route ancient African ancestry (Papuan peoples)",
+  "origins": true
+ },
+ "southern-route-solomon-islands": {
+  "code": "SB",
+  "en": "Southern-route ancient African ancestry (Solomon Islanders)",
+  "origins": true
+ },
+ "southern-route-vanuatu": {
+  "code": "VU",
+  "en": "Southern-route ancient African ancestry and Lapita heritage (Vanuatu)",
+  "origins": true
+ },
+ "southern-route-fiji": {
+  "code": "FJ",
+  "en": "Southern-route ancient ancestry and the Tanganyika oral tradition (Fiji)",
+  "origins": true
+ },
+ "semang-batek-malaysia": {
+  "code": "MY",
+  "en": "Semang and Batek 'Negrito' peoples of ancient African ancestry",
+  "origins": true
+ },
+ "southern-route-timor-leste": {
+  "code": "TL",
+  "en": "Southern-route ancient African ancestry (Timor-Leste)",
+  "origins": true
+ },
+ "southern-route-aboriginal-australia": {
+  "code": "AU",
+  "en": "Southern-route ancient African ancestry (Aboriginal Australians)",
+  "origins": true
+ },
+ "melanesian-admixture-samoa": {
+  "code": "WS",
+  "en": "Papuan/Melanesian ancestral admixture in Samoan ancestry",
+  "origins": true
+ },
+ "melanesian-admixture-tonga": {
+  "code": "TO",
+  "en": "Papuan/Melanesian ancestral admixture in Tongan ancestry",
+  "origins": true
+ },
+ "maniq-thailand": {
+  "code": "TH",
+  "en": "Maniq people of ancient African ancestry",
+  "origins": true
+ },
+ "ancient-migration-corridor-myanmar": {
+  "code": "MM",
+  "en": "Ancient human migration corridor and genetic differentiation center",
+  "origins": true
+ },
+ "melanesian-admixture-cook-islands": {
+  "code": "CK",
+  "en": "Papuan/Melanesian ancestral admixture in Cook Islands ancestry",
+  "origins": true
+ },
+ "melanesian-admixture-french-polynesia": {
+  "code": "PF",
+  "en": "Melanesian ancestral admixture in French Polynesian (Society Islands) ancestry",
+  "origins": true
+ },
+ "southern-route-maori-new-zealand": {
+  "code": "NZ",
+  "en": "Melanesian/ancient ancestral admixture in Māori ancestry",
+  "origins": true
+ },
+ "melanesian-admixture-pitcairn": {
+  "code": "PN",
+  "en": "Tahitian (Melanesian-admixed) ancestry of the Pitcairn Islands",
+  "origins": true
+ },
+ "melanesian-admixture-norfolk-island": {
+  "code": "NF",
+  "en": "Tahitian (Melanesian-admixed) ancestry of Norfolk Island",
+  "origins": true
+ },
+ "melanesian-admixture-tuvalu": {
+  "code": "TV",
+  "en": "Papuan/Melanesian ancestral admixture in Tuvaluan ancestry",
+  "origins": true
+ },
+ "melanesian-admixture-wallis-futuna": {
+  "code": "WF",
+  "en": "Papuan/Melanesian ancestral admixture in Wallis and Futuna ancestry",
+  "origins": true
+ },
+ "melanesian-admixture-american-samoa": {
+  "code": "AS",
+  "en": "Papuan/Melanesian ancestral admixture in American Samoan ancestry",
+  "origins": true
+ },
+ "ancient-cold-adaptation-greenland": {
+  "code": "GL",
+  "en": "Ancient African-origin cold-adaptation genes in Greenlandic Inuit",
+  "origins": true
+ },
+ "afro-gabonese-atlantic": {
+  "code": null,
+  "en": "Gabonese Atlantic Diaspora (historical)",
+  "fr": "Gabon et monde atlantique",
+  "origins": false
+ },
+ "gabonese-france": {
+  "code": "FR",
+  "en": "Gabonese Community in France (contemporary)",
+  "fr": "Communauté gabonaise en France",
+  "origins": false
+ }
+}

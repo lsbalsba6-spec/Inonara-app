@@ -1,3 +1,4 @@
+import records from "../data/diasporaIndex.json";
 import {reportUnavailable} from "../lib/availability";
 import ArchivePanel from "../components/ArchivePanel";
 import Study from "../components/Study";
@@ -250,7 +251,7 @@ function CountryDetailContent({ id }) {
     return () => { cancelled = true; };
   }, [id, bespoke, dossierIndex]);
 
-  const genericDiasporaMatches = allDiaspora.filter((d) => (COUNTRY_ALIASES[id] && d.country_iso2===COUNTRY_ALIASES[id]) || slugify(d.country) === id || (id==="united-states"&&d.country_iso2==="US"));
+  const genericDiasporaMatches = allDiaspora.filter(d=>!records[d.id]?.origins).filter((d) => (COUNTRY_ALIASES[id] && d.country_iso2===COUNTRY_ALIASES[id]) || slugify(d.country) === id || (id==="united-states"&&d.country_iso2==="US"));
   const countryRecord = mergeCountryRegistry(countryRegistry).find(record => record.iso2===COUNTRY_ALIASES[id] || [record.display_name,record.name,record.iso2,record.iso2==="US"?"united-states":null].some(value=>slugify(value)===id));
   const countryIso = originCountry?.country_iso2 || countryRecord?.iso2 || genericDiasporaMatches[0]?.country_iso2 || (id === "gabon" ? "GA" : null);
 
@@ -323,7 +324,7 @@ function CountryDetailContent({ id }) {
 
   return (
     <div className="pt-[100px] pb-20 px-6 max-w-3xl mx-auto">
-      <p className="overline text-gold mb-2">{(originCountry || AFRICAN_CODES.has(countryIso)) ? copy.africanOrigin : (lang==="fr"?"Pays · Diasporas dans le monde":"Country · World diasporas")}</p>
+      <p className="overline text-gold mb-2">{["YT","EH","RE","SH"].includes(countryIso)?(lang==="fr"?"Territoire · Afrique":"Territory · Africa"):(originCountry || AFRICAN_CODES.has(countryIso)) ? copy.africanOrigin : (lang==="fr"?"Pays · Diasporas dans le monde":"Country · World diasporas")}</p>
       <h1 className="font-serif text-4xl text-bone mb-8 flex items-center gap-3"><CountryFlag iso2={countryIso} className="text-4xl"/><TranslatedInline text={displayCountryName} /></h1>
 
       {countryIso && getCountryMapMeta(countryIso) && <section className="mb-10">

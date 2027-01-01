@@ -1,3 +1,4 @@
+import records from "../data/diasporaIndex.json";
 import {reportUnavailable} from "../lib/availability";
 import Study from "../components/Study";
 import { EditorialCollection, EditorialTopicPage, hasEditorialTopic } from "../components/EditorialCollection";
@@ -47,7 +48,7 @@ export const DiasporaList = () => {
     const all=Array.isArray(rows)?rows:[];
     const seen=new Set();
     setItems(all.filter(d=>{
-      if(!d?.id||isAncestryResearch(d)||seen.has(d.id))return false;
+      if(!d?.id||records[d.id]?.origins||isAncestryResearch(d)||seen.has(d.id))return false;
       seen.add(d.id);return true;
     }));
     setResearch(all.find(isAncestryResearch)||null);
@@ -123,6 +124,8 @@ export const DiasporaList = () => {
         <h2 className="font-serif text-3xl text-gold">{lang==="fr"?"Recherche connexe : origines et génétique":"Related research: origins and genetics"}</h2>
         <p className="text-sm text-bone/65 mt-3">{lang==="fr"?"Ces études concernent l’histoire biologique ancienne des populations humaines, et non le répertoire des communautés diasporiques.":"These studies concern ancient human population history, not the directory of diaspora communities."}</p>
         <Link to={"/diaspora/"+research.id} className="block mt-5 p-5 border border-gold/20 rounded-lg hover:border-gold/60 text-bone">{lang==="fr"?"Adaptations au froid et génétique des populations arctiques":"Cold adaptation and Arctic population genetics"} <span className="text-gold">→</span></Link>
+        <details className="mt-4"><summary className="cursor-pointer text-gold">{lang==="fr"?"Autres études du peuplement ancien":"Other studies of early settlement"}</summary>
+        {Object.entries(records).filter(([k,v])=>v.origins&&k!==ANCESTRY_RESEARCH_ID).map(([id,v])=><Link key={id} className="block py-2 underline" to={"/diaspora/"+id}>{new Intl.DisplayNames([lang],{type:"region"}).of(v.code)} →</Link>)}</details>
       </section>}
     </div>
   );
@@ -165,6 +168,13 @@ export const DiasporaDetail = () => {
     <Link to="/atlas" className="inline-block mt-8 text-gold underline">{lang==="fr"?"Explorer l’Atlas des origines humaines":"Explore the human origins Atlas"} →</Link>
   </article>;
 
+  if(records[d.id]?.origins)return <article className="pt-32 pb-24 px-6 max-w-3xl mx-auto">
+    <Link className="text-gold" to="/module/origins">← {lang==="fr"?"Origines humaines":"Human origins"}</Link>
+    <h1 className="mt-6 font-serif text-4xl">{displayValue(d.country,lang)}</h1>
+    <p className="my-6 text-gold">{lang==="fr"?"Peuplement ancien. Ces travaux ne permettent pas de conclure à une migration directe depuis l’Afrique ou à une identité diasporique actuelle.":"Early settlement. This research cannot establish direct migration from Africa or contemporary diaspora identity."}</p>
+    <p className="leading-8">{tSummary}</p>
+    <ul className="mt-6 list-disc">{(d.sources||[]).filter(s=>!/grokipedia/i.test(String(s))).map((s,i)=><li key={i}>{displayValue(s,lang)}</li>)}</ul>
+  </article>;
   const name = displayValue(d.name, lang);
   const summary = tSummary || displayValue(d.summary, lang);
   const culture = tCulture || displayValue(d.culture, lang);
@@ -198,6 +208,7 @@ export const DiasporaDetail = () => {
           </Link>
           <p className="overline">{translatedRegion(t, d.region, lang)}</p>
           <h1 className="font-serif text-5xl md:text-7xl text-bone mt-3 leading-[0.95] tracking-tight">{name}</h1>
+          {d.id==="gabonese-france"&&<a className="text-gold underline" href="https://www.insee.fr/fr/statistiques/4510549">Insee · 2007–2017 ↗</a>}
           <p className="text-gold text-sm uppercase tracking-[0.25em] mt-4"><TranslatedText value={d.country} /></p>
           {summary && <p className="text-bone/80 mt-6 max-w-2xl text-lg font-light leading-relaxed">{summary}</p>}
         </div>

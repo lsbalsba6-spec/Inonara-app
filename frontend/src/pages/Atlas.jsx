@@ -1,3 +1,4 @@
+import registryById from "../data/diasporaIndex.json";
 import {reportUnavailable} from "../lib/availability";
 import { useEffect, useState, useMemo, useCallback } from "react";
 import { Link } from "react-router-dom";
@@ -138,7 +139,7 @@ const Atlas = () => {
     fetchPlaces().then(setPlaces).catch(reportUnavailable);
     // Genetic ancestry of humanity is not a diaspora community in the historical sense.
     // Keep the underlying research entry available, but never turn it into a migration pin.
-    fetchDiaspora().then(rows=>setDiaspora(rows.filter(d=>d.id!=="ancient-cold-adaptation-greenland"))).catch(reportUnavailable);
+    fetchDiaspora().then(rows=>setDiaspora(rows.filter(d=>!registryById[d.id]?.origins))).catch(reportUnavailable);
     // PR3: feature-flagged data source (?historicalDataSource=v2 in the URL).
     // v1 (default): fetch the original, already-shipped shape directly.
     // v2 (opt-in): fetch the migrated HistoricalEntity schema and adapt it
@@ -155,7 +156,7 @@ const Atlas = () => {
     }
     fetchPaleoGeography().then(setPaleo).catch(reportUnavailable);
     fetchRoutes().then((r) => {
-      const documentedRoutes=r.filter(x=>x.diaspora_id!=="ancient-cold-adaptation-greenland"&&!String(x.id).includes("ancient-cold-adaptation-greenland"));
+      const documentedRoutes=r.filter(x=>!registryById[x.diaspora_id]?.origins&&!/ancient-cold-adaptation|southern-route-|melanesian-admixture-|semang-batek|maniq-thailand|ancient-migration-corridor/.test(String(x.id)));
       setRoutes(documentedRoutes);
       setActiveRoutes(Object.fromEntries(documentedRoutes.map((x) => [x.id, true])));
     }).catch(reportUnavailable);

@@ -1,3 +1,4 @@
+import records from "../data/diasporaIndex.json";
 import {reportUnavailable} from "./availability";
 import {enrichCulture,cultureMatches} from "../data/cultureIndex";
 import axios from "axios";
@@ -56,8 +57,22 @@ export const fetchHistoricalEntitiesV2 = () => api.get("/historical-entities-v2"
 export const fetchPilotV3 = () => api.get("/pilot-v3-gabon-central-africa").then((r) => r.data);
 export const fetchPaleoGeography = () => api.get("/paleo-geography").then((r) => r.data);
 export const fetchPlateTectonics = () => api.get("/plate-tectonics").then((r) => r.data);
-export const fetchDiaspora = () => api.get("/diaspora-communities").then((r) => r.data);
-export const fetchDiasporaOne = (id) => api.get(`/diaspora-communities/${id}`).then((r) => r.data);
+function prepareProfile(row){
+ const entry=records[row?.id];
+ if(!entry)return row;
+ const profile={...row};
+ if(entry.fr)profile.name={fr:entry.fr,en:entry.en};
+ if(entry.code)profile.country={fr:new Intl.DisplayNames(["fr"],{type:"region"}).of(entry.code),en:new Intl.DisplayNames(["en"],{type:"region"}).of(entry.code)};
+ for(const field of ["summary","culture","story","modern"])if(typeof row[field]==="string"&&row[field])profile[field]={en:row[field]};
+ if(row.id==="gabonese-france"){
+   profile.summary={fr:"Les recensements français identifient 11 600 immigrés nés au Gabon en 2007, 14 000 en 2012 et 18 000 en 2017. La série décrit le pays de naissance des immigrés. Elle ne mesure ni la nationalité actuelle ni l’ensemble des générations issues de cette migration.",en:"French censuses recorded 11,600 immigrants born in Gabon in 2007, 14,000 in 2012 and 18,000 in 2017. These data describe immigrants by birthplace. They cannot measure current citizenship or count all generations of descendants."};
+   profile.culture=null;profile.story=null;profile.modern=null;
+   profile.sources=["Insee · Immigrés par pays de naissance détaillé · 2007, 2012, 2017"];
+ }
+ return profile;
+}
+export const fetchDiaspora = () => api.get("/diaspora-communities").then((r) => r.data.map(prepareProfile));
+export const fetchDiasporaOne = (id) => api.get(`/diaspora-communities/${id}`).then((r) => prepareProfile(r.data));
 export const fetchAfricaOriginCountries = () => api.get("/africa/origin-countries").then((r) => r.data);
 export const fetchAfricaOriginCountry = (iso2) => api.get(`/africa/origin-countries/${iso2}`).then((r) => r.data);
 export const fetchPlaces = () => api.get("/places").then((r) => r.data);
