@@ -1,3 +1,4 @@
+import {labels as cultureLabels} from "../data/cultureIndex";
 import { useEffect, useState } from "react";
 import { useSearchParams, Link, useNavigate } from "react-router-dom";
 import { Search as SearchIcon, ArrowRight } from "lucide-react";
@@ -180,7 +181,7 @@ const SearchPage = () => {
             <Section title={t("search.section.culture")}>
               {results.culture.map((i) => (
                 <Link to={"/culture?q="+encodeURIComponent(localizedValue(i.title,lang))} key={i.id} className="museum-card p-5" data-testid={`search-culture-${i.id}`}>
-                  <p className="overline text-[0.65rem]">{localizedValue(i.category, lang)} · {localizedValue(i.region, lang)}</p>
+                  <p className="overline text-[0.65rem]">{cultureLabels[i.category]?.[lang==="fr"?0:1]||localizedValue(i.category,lang)} · {localizedValue(i.region, lang)}</p>
                   <p className="font-serif text-xl text-bone mt-1">{localizedValue(i.title, lang)}</p>
                   <p className="text-bone/70 text-sm mt-2 line-clamp-2 font-light">{localizedValue(i.blurb, lang)}</p>
                 </Link>

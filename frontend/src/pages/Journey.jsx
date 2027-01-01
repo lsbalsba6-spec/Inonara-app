@@ -101,7 +101,7 @@ const JourneyIntro = ({ journey, lang }) => {
   const subtitle = useTranslated(journey.subtitle || "");
   const blurb = useTranslated(journey.blurb || "");
   const { t } = useI18n();
-  const displayTitle = title || localizedValue(journey.title, lang);
+  const displayTitle = lang==="fr"&&/^lineage journey$/i.test(localizedValue(journey.title,lang).trim())?"Sur les traces des origines":title || localizedValue(journey.title, lang);
   const displaySubtitle = subtitle || localizedValue(journey.subtitle, lang);
   const displayBlurb = blurb || localizedValue(journey.blurb, lang);
 

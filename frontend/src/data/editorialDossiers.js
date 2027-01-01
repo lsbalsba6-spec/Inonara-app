@@ -378,3 +378,18 @@ for(const [id,dossier] of Object.entries(DOSSIERS)){
   }
  }
 }
+
+// Additional readings tied to the relevant chapters. Keep shared reference arrays immutable.
+for(const [id,index,label,url] of [
+ ["KM",0,"UNESCO · The Medinas of the Historic Sultanates of the Comoros · Maps","https://whc.unesco.org/en/list/1768/maps/"],
+ ["kilwa-ocean-indien",0,"Smarthistory · Kilwa pot sherds","https://smarthistory.org/kilwa-pot-sherds/"],
+ ["deccan",1,"British Library · Add Or 3177 · Malik Ambar","https://searcharchives.bl.uk/catalog/032-003263887"],
+ ["melbourne",1,"Museums Victoria · Immigration History from Sudan to Victoria","https://origins.museumsvictoria.com.au/countries/sudan/"],
+ ["melbourne",0,"Museums Victoria · Earrings, Kenya, Nyabana Riek, 1995","https://collections.museumsvictoria.com.au/items/1106286"],
+ ["mali",0,"Smithsonian · Caravans of Gold · Driving Desires of Medieval Trans-Sahara","https://africa.si.edu/wp-content/uploads/Caravans_TeachersGuide.pdf#page=19"],
+ ["lope-story",1,"AfricaBib · Les gravures rupestres de la vallée de l’Ogooué","https://www.africabib.org/rec.php?RID=064092976"],
+ ["mansa-story",2,"Bibliothèque nationale de France · Atlas catalan (1375)","https://www.bnf.fr/fr/mediatheque/atlas-catalan-1375"]
+]){
+ const chapter=DOSSIERS[id].chapters[index];
+ if(!chapter.sources.some(s=>s[1]===url))chapter.sources=[...chapter.sources,[label,url]];
+}

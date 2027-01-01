@@ -1,3 +1,4 @@
+import {labels as cultureLabels} from "../data/cultureIndex";
 import Study from "../components/Study";
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
@@ -93,7 +94,7 @@ const ModulePage = () => {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
             {culture.map((i) => (
               <Link to={"/culture?q="+encodeURIComponent(localizedValue(i.title,lang))} key={i.id} className="museum-card p-6" data-testid={`module-culture-${i.id}`}>
-                <p className="overline text-[0.65rem]">{localizedValue(i.category,lang)} · {localizedValue(i.region,lang)}</p>
+                <p className="overline text-[0.65rem]">{cultureLabels[i.category]?.[lang==="fr"?0:1]||localizedValue(i.category,lang)} · {localizedValue(i.region,lang)}</p>
                 <h3 className="font-serif text-xl text-bone mt-2">{localizedValue(i.title,lang)}</h3>
                 <p className="text-bone/70 text-sm mt-3 line-clamp-2 font-light">{localizedValue(i.blurb,lang)}</p>
               </Link>
