@@ -522,25 +522,16 @@ async def ask_atlas(req: AskRequest):
         user_msg = UserMessage(text=req.question)
         answer = await chat.send_message(user_msg)
     except Exception as e:
-        logging.exception("LLM call failed")
-        raise HTTPException(status_code=502, detail=f"Atlas is unavailable: {e}")
+        logging.warning("Atlas provider unavailable")
+        raise HTTPException(status_code=502, detail="Atlas is unavailable")
 
-    # Persist conversation (no _id leak)
-    await db.atlas_chats.insert_one({
-        "_record_id": str(uuid.uuid4()),
-        "session_id": session_id,
-        "question": req.question,
-        "answer": answer,
-        "context_civ_id": req.context_civ_id,
-    })
-
+    # No museum-side conversation history.
     return AskResponse(session_id=session_id, answer=answer)
 
 
 @api_router.get("/ask/history/{session_id}")
 async def get_history(session_id: str):
-    cursor = db.atlas_chats.find({"session_id": session_id}, {"_id": 0})
-    return await cursor.to_list(200)
+    return []  # No public retrieval of historical conversations.
 
 
 # ---------- AI translation with MongoDB cache ----------

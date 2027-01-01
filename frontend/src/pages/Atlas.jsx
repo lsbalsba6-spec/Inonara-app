@@ -1,3 +1,4 @@
+import {reportUnavailable} from "../lib/availability";
 import { useEffect, useState, useMemo, useCallback } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -133,11 +134,11 @@ const Atlas = () => {
   const [selectedPilotV3Marker, setSelectedPilotV3Marker] = useState(null);
 
   useEffect(() => {
-    fetchCivilizations().then(setCivs).catch(() => {});
-    fetchPlaces().then(setPlaces).catch(() => {});
+    fetchCivilizations().then(setCivs).catch(reportUnavailable);
+    fetchPlaces().then(setPlaces).catch(reportUnavailable);
     // Genetic ancestry of humanity is not a diaspora community in the historical sense.
     // Keep the underlying research entry available, but never turn it into a migration pin.
-    fetchDiaspora().then(rows=>setDiaspora(rows.filter(d=>d.id!=="ancient-cold-adaptation-greenland"))).catch(() => {});
+    fetchDiaspora().then(rows=>setDiaspora(rows.filter(d=>d.id!=="ancient-cold-adaptation-greenland"))).catch(reportUnavailable);
     // PR3: feature-flagged data source (?historicalDataSource=v2 in the URL).
     // v1 (default): fetch the original, already-shipped shape directly.
     // v2 (opt-in): fetch the migrated HistoricalEntity schema and adapt it
@@ -148,20 +149,20 @@ const Atlas = () => {
     if (getHistoricalDataSource() === "v2") {
       fetchHistoricalEntitiesV2()
         .then((entities) => setPolities(adaptHistoricalEntitiesToLegacyShape(entities)))
-        .catch(() => {});
+        .catch(reportUnavailable);
     } else {
-      fetchHistoricalPolities().then(setPolities).catch(() => {});
+      fetchHistoricalPolities().then(setPolities).catch(reportUnavailable);
     }
-    fetchPaleoGeography().then(setPaleo).catch(() => {});
+    fetchPaleoGeography().then(setPaleo).catch(reportUnavailable);
     fetchRoutes().then((r) => {
       const documentedRoutes=r.filter(x=>x.diaspora_id!=="ancient-cold-adaptation-greenland"&&!String(x.id).includes("ancient-cold-adaptation-greenland"));
       setRoutes(documentedRoutes);
       setActiveRoutes(Object.fromEntries(documentedRoutes.map((x) => [x.id, true])));
-    }).catch(() => {});
+    }).catch(reportUnavailable);
     // PR pilote 3: additive overlay, OFF by default, opt-in via ?pilotV3=1.
     // Fetching this never affects v1/v2 historical-polities rendering above.
     if (isPilotV3Enabled()) {
-      fetchPilotV3().then(setPilotV3Data).catch(() => {});
+      fetchPilotV3().then(setPilotV3Data).catch(reportUnavailable);
     }
   }, []);
 

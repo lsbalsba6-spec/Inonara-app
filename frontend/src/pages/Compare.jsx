@@ -1,3 +1,4 @@
+import {reportUnavailable} from "../lib/availability";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { SmartImage } from "../components/SmartImage";
@@ -106,7 +107,7 @@ const Compare = () => {
   const [left, setLeft] = useState(null);
   const [right, setRight] = useState(null);
 
-  useEffect(() => { fetchCivilizations().then(setCivs).catch(() => {}); }, []);
+  useEffect(() => { fetchCivilizations().then(setCivs).catch(reportUnavailable); }, []);
   useEffect(() => { if (leftId) fetchCivilization(leftId).then(setLeft).catch(() => setLeft(null)); else setLeft(null); }, [leftId]);
   useEffect(() => { if (rightId) fetchCivilization(rightId).then(setRight).catch(() => setRight(null)); else setRight(null); }, [rightId]);
 

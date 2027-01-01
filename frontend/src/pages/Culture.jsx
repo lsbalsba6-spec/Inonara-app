@@ -1,3 +1,4 @@
+import {reportUnavailable} from "../lib/availability";
 import ArchivePanel from "../components/ArchivePanel";
 import CultureVisual,{MapKey} from "../components/CultureVisual";
 import {labels,cultureMatches,catalogue} from "../data/cultureIndex";
@@ -25,7 +26,7 @@ const Culture = () => {
   const [cat, setCat] = useState("all");
   const [searchParams,setParams] = useSearchParams();
   const [query, setQuery] = useState(() => searchParams.get("q") || "");
-  useEffect(() => { fetchCulture().then(setItems).catch(() => {}); }, []);
+  useEffect(() => { fetchCulture().then(setItems).catch(reportUnavailable); }, []);
   useEffect(() => { setQuery(searchParams.get("q") || ""); }, [searchParams]);
 
   const filtered = useMemo(() => {

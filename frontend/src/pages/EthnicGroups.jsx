@@ -1,3 +1,4 @@
+import {reportUnavailable} from "../lib/availability";
 import Study from "../components/Study";
 import { EditorialCollection, EditorialTopicPage, hasEditorialTopic } from "../components/EditorialCollection";
 import ThematicMap from "../components/ThematicMap";
@@ -37,7 +38,7 @@ export const EthnicGroupsList = () => {
   const [groups, setGroups] = useState([]);
   const [query, setQuery] = useState(() => searchParams.get("q") || "");
   const [family, setFamily] = useState("all");
-  useEffect(() => { fetchEthnicGroups().then(setGroups).catch(() => {}); }, []);
+  useEffect(() => { fetchEthnicGroups().then(setGroups).catch(reportUnavailable); }, []);
   useEffect(() => {
     const urlQuery = searchParams.get("q") || "";
     setQuery((current) => current === urlQuery ? current : urlQuery);
@@ -148,7 +149,7 @@ export const EthnicGroupDetail = () => {
   const { t, lang } = useI18n();
   const { id } = useParams();
   const [g, setG] = useState(null);
-  useEffect(() => { fetchEthnicGroup(id).then(setG).catch(() => {}); }, [id]);
+  useEffect(() => { fetchEthnicGroup(id).then(setG).catch(reportUnavailable); }, [id]);
   if (!g) return <div className="pt-32 text-center text-bone/40 overline">{t("common.loading")}</div>;
 
   const name = displayValue(g.name, lang);

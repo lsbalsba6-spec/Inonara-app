@@ -1,3 +1,4 @@
+import {reportUnavailable} from "../lib/availability";
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { MapContainer, TileLayer, CircleMarker } from "react-leaflet";
@@ -13,7 +14,7 @@ const PlaceDetail = () => {
   const { t } = useI18n();
   const { id } = useParams();
   const [p, setP] = useState(null);
-  useEffect(() => { axios.get(`${API}/places/${id}`).then((r) => setP(r.data)).catch(() => {}); }, [id]);
+  useEffect(() => { axios.get(`${API}/places/${id}`).then((r) => setP(r.data)).catch(reportUnavailable); }, [id]);
   const tBlurb = useTranslated(p?.blurb || "");
   const tStory = useTranslated(p?.story || "");
   if (!p) return <div className="pt-32 text-center text-bone/40 overline">{t("common.loading")}</div>;

@@ -1,3 +1,4 @@
+import {reportUnavailable} from "../lib/availability";
 import ArchivePanel from "../components/ArchivePanel";
 import Study from "../components/Study";
 import CountryFlag from "../components/CountryFlag";
@@ -210,9 +211,9 @@ function CountryDetailContent({ id }) {
   const [countryRegistry, setCountryRegistry] = useState([]);
 
   useEffect(() => {
-    fetchDiaspora().then(setAllDiaspora).catch(() => {});
-    fetchCountryDossiers().then(setDossierIndex).catch(() => {});
-    fetchCountries().then(setCountryRegistry).catch(() => {});
+    fetchDiaspora().then(setAllDiaspora).catch(reportUnavailable);
+    fetchCountryDossiers().then(setDossierIndex).catch(reportUnavailable);
+    fetchCountries().then(setCountryRegistry).catch(reportUnavailable);
   }, []);
 
   const bespoke = BESPOKE_COUNTRY_CONTENT[id];

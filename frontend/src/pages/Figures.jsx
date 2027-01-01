@@ -1,3 +1,4 @@
+import {reportUnavailable} from "../lib/availability";
 import { EditorialCollection, EditorialTopicPage, hasEditorialTopic } from "../components/EditorialCollection";
 import {MUSEUM_DETAIL_MAPS,MUSEUM_PHOTOS} from "../data/museumVisuals";
 import {DOSSIERS} from "../data/editorialDossiers";
@@ -69,7 +70,7 @@ export const FiguresList = () => {
   const [items, setItems] = useState([]);
   const [cat, setCat] = useState("all");
   const [query, setQuery] = useState(() => searchParams.get("q") || "");
-  useEffect(() => { fetchFigures().then(setItems).catch(() => {}); }, []);
+  useEffect(() => { fetchFigures().then(setItems).catch(reportUnavailable); }, []);
   useEffect(() => {
     const urlQuery = searchParams.get("q") || "";
     setQuery((current) => current === urlQuery ? current : urlQuery);
@@ -154,7 +155,7 @@ export const FigureDetail = () => {
   const { t, lang } = useI18n();
   const { id } = useParams();
   const [f, setF] = useState(null);
-  useEffect(() => { fetchFigure(id).then(setF).catch(() => {}); }, [id]);
+  useEffect(() => { fetchFigure(id).then(setF).catch(reportUnavailable); }, [id]);
   const tName = useTranslated(f?.name || "");
   const tSummary = useTranslated(f?.summary || "");
   const tStory = useTranslated(f?.story || "");

@@ -2,7 +2,7 @@ import Motion from "./components/Motion";
 import "./motion.css";
 import "@/App.css";
 import { BrowserRouter, Routes, Route, Link, Navigate, useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import AskAtlasFab from "@/components/AskAtlasFab";
@@ -28,7 +28,21 @@ import Inonara from "@/pages/Inonara";
 import Worlds from "@/pages/Worlds";
 import { I18nProvider, useI18n } from "@/i18n";
 
-const FALLBACK_IMG = "https://static.prod-images.emergentagent.com/jobs/a030947e-7248-4eb4-a138-0bdb852bc956/images/cd856dce9d4cf5c71b306fa79ba1420d7d918092d25fc78b85217b73ddb7e2bc.png";
+function Availability(){
+  const {lang}=useI18n();
+  const [failed,setFailed]=useState(false);
+  useEffect(()=>{
+    const notify=()=>setFailed(true);
+    window.addEventListener("museum-unavailable",notify);
+    return ()=>window.removeEventListener("museum-unavailable",notify);
+  },[]);
+  if(!failed)return null;
+  return <aside role="status" className="fixed inset-x-4 bottom-5 z-[9998] mx-auto max-w-xl rounded-lg border border-gold bg-ebony p-4 text-bone shadow-xl">
+    {lang==="fr"?"Chargement incomplet. Certaines collections peuvent manquer.":"Some collections could not load. Results may be incomplete."}
+    <button className="mx-3 underline" onClick={()=>window.location.reload()}>{lang==="fr"?"Réessayer":"Retry"}</button>
+    <button className="underline" onClick={()=>setFailed(false)}>{lang==="fr"?"Fermer":"Close"}</button>
+  </aside>;
+}
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -36,9 +50,8 @@ const ScrollToTop = () => {
   useEffect(() => {
     const handler = (e) => {
       const t = e.target;
-      if (t && t.tagName === "IMG" && !t.dataset.fallbackApplied) {
-        t.dataset.fallbackApplied = "1";
-        t.src = FALLBACK_IMG;
+      if (t?.tagName === "IMG" && t.alt && !t.closest(".leaflet-container")) {
+        t.alt = (document.documentElement.lang==="fr"?"Image indisponible · ":"Image unavailable · ")+t.alt;
       }
     };
     document.addEventListener("error", handler, true);
@@ -73,7 +86,7 @@ const Shell = () => {
   return (
     <>
       <a className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[9999] focus:bg-black focus:text-white focus:p-4" href="#museum-content">{fr?"Aller au contenu":"Skip to content"}</a>
-      {!isInonara && <SiteHeader />}
+      <Availability key={pathname}/>{!isInonara && <SiteHeader />}
       <main id="museum-content" tabIndex={-1}>
         <Routes>
           {/* INONARA gateway */}

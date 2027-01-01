@@ -75,7 +75,8 @@ const AskPage = () => {
         <div ref={endRef} />
       </div>
 
-      <div className="mt-10 flex gap-3">
+      <p className="px-3 pt-2 text-xs text-bone/90">{lang==="fr"?"Question transmise à un service d’IA externe. Évite toute donnée personnelle et vérifie les réponses avec les sources.":"Your question goes to an external AI service. Avoid personal data and check answers against sources."}</p>
+<div className="mt-10 flex gap-3">
         <input
           value={question}
           onChange={(e) => setQuestion(e.target.value)}

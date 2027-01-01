@@ -1,3 +1,4 @@
+import {reportUnavailable} from "../lib/availability";
 import Study from "../components/Study";
 import { EditorialCollection, EditorialTopicPage, hasEditorialTopic } from "../components/EditorialCollection";
 import { useEffect, useMemo, useState } from "react";
@@ -50,7 +51,7 @@ export const DiasporaList = () => {
       seen.add(d.id);return true;
     }));
     setResearch(all.find(isAncestryResearch)||null);
-  }).catch(() => {}); }, []);
+  }).catch(reportUnavailable); }, []);
   useEffect(() => {
     const urlQuery = searchParams.get("q") || "";
     setQuery((current) => (current === urlQuery ? current : urlQuery));
@@ -139,8 +140,8 @@ export const DiasporaDetail = () => {
   const { id } = useParams();
   const [d, setD] = useState(null);
   const [routes,setRoutes]=useState([]);
-  useEffect(()=>{fetchRoutes().then(r=>setRoutes(Array.isArray(r)?r:[])).catch(()=>{});},[]);
-  useEffect(() => { fetchDiasporaOne(id).then(setD).catch(() => {}); }, [id]);
+  useEffect(()=>{fetchRoutes().then(r=>setRoutes(Array.isArray(r)?r:[])).catch(reportUnavailable);},[]);
+  useEffect(() => { fetchDiasporaOne(id).then(setD).catch(reportUnavailable); }, [id]);
 
   const tSummary = useTranslated(d?.summary || "");
   const tCulture = useTranslated(d?.culture || "");

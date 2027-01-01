@@ -103,12 +103,13 @@ export const AskAtlasFab = ({ contextCivId = null }) => {
               <div ref={endRef} />
             </div>
 
-            <div className="border-t border-[#2A2421] p-3 flex gap-2">
+            <p className="px-3 pt-2 text-xs text-bone/90">{lang==="fr"?"Question transmise à un service d’IA externe. Évite toute donnée personnelle et vérifie les réponses avec les sources.":"Your question goes to an external AI service. Avoid personal data and check answers against sources."}</p>
+<div className="border-t border-[#2A2421] p-3 flex gap-2">
               <input
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && send()}
-                placeholder={t("ask.fab.placeholder")}
+                aria-label={t("ask.fab.placeholder")} placeholder={t("ask.fab.placeholder")}
                 className="flex-1 bg-transparent border border-[#2A2421] focus:border-gold/60 outline-none px-3 py-2 text-sm text-bone placeholder:text-bone/40"
                 data-testid="ask-atlas-input"
               />

@@ -1,3 +1,4 @@
+import {reportUnavailable} from "./availability";
 import {enrichCulture,cultureMatches} from "../data/cultureIndex";
 import axios from "axios";
 import { LOCAL_COUNTRIES, LOCAL_COUNTRY_DOSSIERS, getLocalCountryDossier } from "../data/localCountryDossiers";
@@ -7,7 +8,7 @@ import { searchableText } from "./contentSort";
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "";
 export const API = BACKEND_URL ? `${BACKEND_URL}/api` : "/api";
 
-export const api = axios.create({ baseURL: API });
+export const api = axios.create({ baseURL: API, timeout: 30000 });
 
 const LOCAL_PUBLISHED_COUNTRIES = [...LOCAL_COUNTRIES, BOTSWANA_LOCAL_COUNTRY];
 const LOCAL_PUBLISHED_DOSSIERS = [...LOCAL_COUNTRY_DOSSIERS, BOTSWANA_LOCAL_DOSSIER];
@@ -27,18 +28,18 @@ function mergeByIso(remote = [], local = []) {
 
 export const fetchCountries = () => api.get("/countries")
   .then((r) => mergeByIso(r.data, LOCAL_PUBLISHED_COUNTRIES))
-  .catch(() => LOCAL_PUBLISHED_COUNTRIES);
+  .catch(() => { reportUnavailable(); return LOCAL_PUBLISHED_COUNTRIES; });
 
 export const fetchCountryDossiers = () => api.get("/country-dossiers")
   .then((r) => mergeByIso(r.data, LOCAL_PUBLISHED_DOSSIERS))
-  .catch(() => LOCAL_PUBLISHED_DOSSIERS);
+  .catch(() => { reportUnavailable(); return LOCAL_PUBLISHED_DOSSIERS; });
 
 export const fetchCountryDossier = (iso2) => {
   const local = getPublishedLocalDossier(iso2);
   return api.get(`/country-dossiers/${iso2}`)
     .then((r) => r.data || local)
     .catch((error) => {
-      if (local) return local;
+      if (local) { reportUnavailable(); return local; }
       throw error;
     });
 };
@@ -48,7 +49,7 @@ export const fetchCivilizations = () => api.get("/civilizations").then((r) => r.
 export const fetchCivilization = (id) => api.get(`/civilizations/${id}`).then((r) => r.data);
 export const fetchStories = () => api.get("/stories").then((r) => r.data);
 export const fetchStory = (id) => api.get(`/stories/${id}`).then((r) => r.data);
-export const fetchCulture = (params = {}) => api.get("/culture", { params }).then((r) => Object.keys(params).length?r.data:enrichCulture(r.data)).catch(err=>{if(Object.keys(params).length)throw err;return enrichCulture()});
+export const fetchCulture = (params = {}) => api.get("/culture", { params }).then((r) => Object.keys(params).length?r.data:enrichCulture(r.data)).catch(err=>{if(Object.keys(params).length)throw err;reportUnavailable();return enrichCulture()});
 export const fetchRoutes = () => api.get("/migration-routes").then((r) => r.data);
 export const fetchHistoricalPolities = () => api.get("/historical-polities").then((r) => r.data);
 export const fetchHistoricalEntitiesV2 = () => api.get("/historical-entities-v2").then((r) => r.data);

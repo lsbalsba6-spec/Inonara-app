@@ -1,3 +1,4 @@
+import {reportUnavailable} from "../lib/availability";
 import Study from "../components/Study";
 import { EditorialCollection, EditorialTopicPage, hasEditorialTopic } from "../components/EditorialCollection";
 import { useEffect, useMemo, useState } from "react";
@@ -54,7 +55,7 @@ const Civilizations = () => {
   const [query, setQuery] = useState(() => searchParams.get("q") || "");
   const connections = CONNECTION_COPY[lang] || CONNECTION_COPY.en;
 
-  useEffect(() => { fetchCivilizations().then(setCivs).catch(() => {}); }, []);
+  useEffect(() => { fetchCivilizations().then(setCivs).catch(reportUnavailable); }, []);
   useEffect(() => {
     const urlQuery = searchParams.get("q") || "";
     setQuery((current) => current === urlQuery ? current : urlQuery);

@@ -1,3 +1,4 @@
+import {reportUnavailable} from "../lib/availability";
 import {labels as cultureLabels} from "../data/cultureIndex";
 import Study from "../components/Study";
 import { useEffect, useState } from "react";
@@ -21,10 +22,10 @@ const ModulePage = () => {
   const [culture, setCulture] = useState([]);
 
   useEffect(() => {
-    fetchModules().then((all) => setMod(all.find((m) => m.id === id) || null)).catch(()=>{});
-    fetchCivilizations().then(setCivs).catch(() => {});
-    fetchStories().then(setStories).catch(() => {});
-    fetchCulture().then(setCulture).catch(() => {});
+    fetchModules().then((all) => setMod(all.find((m) => m.id === id) || null)).catch(reportUnavailable);
+    fetchCivilizations().then(setCivs).catch(reportUnavailable);
+    fetchStories().then(setStories).catch(reportUnavailable);
+    fetchCulture().then(setCulture).catch(reportUnavailable);
   }, [id]);
 
   const current=mod?.id===id?mod:{title:FALLBACK[id]?.[lang==="fr"?0:1]||id,era:"",blurb:""};
