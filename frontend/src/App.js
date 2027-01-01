@@ -25,6 +25,7 @@ import { FiguresList, FigureDetail } from "@/pages/Figures";
 import Timeline from "@/pages/Timeline";
 import PlaceDetail from "@/pages/PlaceDetail";
 import Inonara from "@/pages/Inonara";
+import Asia from "./pages/Asia";
 import Worlds from "@/pages/Worlds";
 import { I18nProvider, useI18n } from "@/i18n";
 
@@ -65,7 +66,7 @@ const ScrollToTop = () => {
  * mounts inside the AfroAtlas world. The INONARA gateway pages ("/" and
  * "/worlds") render edge-to-edge without the AfroAtlas chrome.
  */
-const INONARA_ONLY_PATHS = ["/", "/worlds"];
+const INONARA_ONLY_PATHS = ["/", "/worlds", "/asia"];
 
 const Shell = () => {
   const { pathname } = useLocation();
@@ -108,6 +109,7 @@ const Shell = () => {
         <Routes>
           {/* INONARA gateway */}
           <Route path="/" element={<Inonara />} />
+          <Route path="/asia" element={<Asia />} />
           <Route path="/worlds" element={<Worlds />} />
           {/* AfroAtlas world — original landing now lives at /afroatlas */}
           <Route path="/afroatlas" element={<Landing />} />

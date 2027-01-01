@@ -30,7 +30,6 @@ const Worlds = () => {
       mark: AFROATLAS_LOGO,
       active: true,
     },
-    { id: "asia",     name: { en: "Asia", fr: "Asie" },           subtitleKey: "worlds.coming.asia",     regionKey: "worlds.region.asia",     active: false },
     { id: "europe",   name: { en: "Europe", fr: "Europe" },       subtitleKey: "worlds.coming.europe",   regionKey: "worlds.region.europe",   active: false },
     { id: "americas", name: { en: "Americas", fr: "Amériques" }, subtitleKey: "worlds.coming.americas", regionKey: "worlds.region.americas", active: false },
     { id: "oceania",  name: { en: "Oceania", fr: "Océanie" },    subtitleKey: "worlds.coming.oceania",  regionKey: "worlds.region.oceania",  active: false },
@@ -98,6 +97,12 @@ const Worlds = () => {
             </Link>
           );})}
 
+          <Link to="/asia" className="inonara-card relative overflow-hidden rounded-xl flex flex-col justify-end min-h-[310px] border border-gold/30 p-7" style={{background:"radial-gradient(ellipse at 80% 10%, #42675a, #122f29 48%, #0e1717 87%)"}}>
+           <span className="text-gold uppercase tracking-widest text-xs">02 · {lang==="fr"?"Première sélection":"First selection"}</span>
+           <h2 className="font-serif text-5xl text-bone mt-4">Asia Atlas</h2>
+           <p className="mt-4 text-bone/90">{lang==="fr"?"Présences africaines en Asie · 9 escales du Deccan à Hong Kong":"African lives in Asia · 9 stops from the Deccan to Hong Kong"}</p>
+           <span className="text-gold mt-6">{lang==="fr"?"Explorer":"Explore"} →</span>
+          </Link>
           {/* Inactive worlds — locked, coming soon */}
           {worlds.filter((w) => !w.active).map((w, i) => {
             const displayName = w.name[lang] || w.name.en;

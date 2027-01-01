@@ -181,11 +181,11 @@ const Landing = () => {
       <section className="max-w-[1600px] mx-auto px-6 md:px-10 py-24" data-testid="modules-section">
         <div className="flex items-end justify-between mb-12 gap-6 flex-wrap">
           <div>
-            <p className="overline">{t("modules.overline")}</p>
+            <p className="overline">{lang==="fr"?"Huit salles":"Eight galleries"}</p>
             <h2 className="font-serif text-4xl md:text-5xl tracking-tight mt-3 text-bone">{t("modules.title")}</h2>
           </div>
           <p className="text-bone/60 max-w-md font-light">
-            {t("modules.copy")}
+            {lang==="fr"?"Chaque salle distingue les résultats de la recherche, les traditions orales et les interprétations religieuses.":"Each gallery distinguishes research findings, oral traditions and religious interpretations."}
           </p>
         </div>
 
