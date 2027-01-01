@@ -56,10 +56,12 @@ const fold = value => String(value || "").normalize("NFD").replace(/[\u0300-\u03
 
 // Natural Earth is appropriate at national scale but not for street-level
 // coastlines. At detailed zoom let the higher-resolution basemap take over.
-function PilotOutline({ outline, enabled, compact }) {
+function PilotOutline({ outline, enabled, compact, focus }) {
   const map = useMap();
   const [zoom, setZoom] = useState(map.getZoom());
-  useMapEvents({ zoomend: event => setZoom(event.target.getZoom()) });
+  const events = useMemo(() => ({ zoomend: event => setZoom(event.target.getZoom()) }), []);
+  useMapEvents(events);
+  useEffect(() => { setZoom(map.getZoom()); }, [map, focus]);
   if (!enabled || !outline || zoom >= 9) return null;
   return <GeoJSON data={outline} style={{color:"#17384a",weight:compact?2:3,fillColor:"#7EB7D1",fillOpacity:0.09}} />;
 }
@@ -110,7 +112,8 @@ function normalizePlace(place = {}) {
 function PlaceMarker({ permanent, detailZoom, label, href, ...props }) {
   const map = useMap();
   const [zoom, setZoom] = useState(map.getZoom());
-  useMapEvents({ zoomend: event => setZoom(event.target.getZoom()) });
+  const events = useMemo(() => ({ zoomend: event => setZoom(event.target.getZoom()) }), []);
+  useMapEvents(events);
   const visible = permanent || zoom >= detailZoom;
   return <CircleMarker {...props}>
     <Tooltip key={visible ? "label" : "hover"} permanent={visible} direction="top" offset={[0,-5]}>{label}</Tooltip>
@@ -164,7 +167,7 @@ export default function CountryShapeMap({
       className={className || (compact ? "h-[300px] w-full md:h-[360px]" : "h-[560px] w-full md:h-[680px]")}
     >
       {pilot && <MapFocus focus={focus} bounds={boundsOverride || meta.bounds} />}
-      {pilot && <PilotOutline outline={outline} enabled={!hidden.borders} compact={compact} />}
+      {pilot && <PilotOutline outline={outline} enabled={!hidden.borders} compact={compact} focus={focus} />}
       {!pilot && outline && !hidden.borders && (
         <GeoJSON
           data={outline}
