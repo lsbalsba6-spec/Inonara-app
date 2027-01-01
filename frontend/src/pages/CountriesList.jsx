@@ -1,9 +1,10 @@
+import readings from "../data/documentReadings.json";
 import registry from "../data/diasporaIndex.json";
 import profiles from "../data/archiveProfiles.json";
 const relatedCodes=new Set(Object.values(registry).filter(r=>!r.origins&&r.code).map(r=>r.code));
 function Coverage({code,lang}){
  const labels=lang==="fr"?["Hors index des archives","Archives avec récit","Archives sans récit","Archives statistiques"]:["Outside archive index","Archives with a story","Records without a story","Statistical archives"];
- return <small className="block text-xs text-bone/75">{labels[profiles[code]||0]}{relatedCodes.has(code)&&(lang==="fr"?" · Fiche associée":" · Related profile")}</small>;
+ return <small className="block text-xs text-bone/75">{labels[profiles[code]||0]}{readings[code]&&(lang==="fr"?" · Lecture documentaire":" · Documentary reading")}{relatedCodes.has(code)&&(lang==="fr"?" · Fiche associée":" · Related profile")}</small>;
 }
 import CountryFlag from "../components/CountryFlag";
 import { useEffect, useMemo, useState } from "react";
