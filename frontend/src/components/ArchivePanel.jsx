@@ -30,7 +30,7 @@ export default function ArchivePanel({iso,compact=false}){
   const sorted=Object.keys(index).sort((a,b)=>name(a).localeCompare(name(b),lang));
   const [params,setParams]=useSearchParams();
   const [open,setOpen]=useState(false);
-  const [term,setTerm]=useState("");
+  const term=params.get("archive")??params.get("q")??"";
   const raw=compact?iso:params.get("country");
   const code=sorted.includes(raw)?raw:compact?null:"GA";
   if(!code)return compact&&iso?<><RelatedReading code={iso}/><p className="rounded-xl border border-gold/30 p-4 my-6 text-bone/85">{fr?"Aucune archive locale indexée pour ce territoire. Cette lacune documentaire ne permet pas de conclure à l’absence de communautés afro-descendantes.":"No local archive records indexed for this territory. A gap in documentation cannot establish the absence of African-descended communities."} <Link className="text-gold underline" to="/diaspora">{fr?"Parcourir les diasporas":"Explore diasporas"} →</Link></p></>:null;
@@ -47,11 +47,11 @@ export default function ArchivePanel({iso,compact=false}){
     <p className="mb-5 text-bone/80">{fr?"Choisissez un pays pour explorer les collections. Dans le monde, certaines fiches documentent uniquement les migrations ou l’asile. Ces chiffres ne permettent pas de recenser une diaspora.":"Select a country. Some records cover migration or asylum only. These statistics cannot establish the size of a diaspora."}</p>
     <div className="grid gap-3 md:grid-cols-2">
       <label>{fr?"Pays ou territoire":"Country or territory"}<select className="block mt-1 w-full bg-[#281b12] rounded-lg p-3 border border-gold/40" value={code}
-       onChange={e=>{setTerm("");const next=new URLSearchParams(params);next.set("country",e.target.value);setParams(next)}}>
+       onChange={e=>{const next=new URLSearchParams(params);next.set("country",e.target.value);setParams(next)}}>
        {groups.map((label,i)=><optgroup key={label} label={label}>{sorted.filter(k=>index[k][0]===i).map(k=><option key={k} value={k}>{name(k)}</option>)}</optgroup>)}</select></label>
-      <label>{fr?"Rechercher dans les archives de ce pays":"Search this country’s archives"}<input type="search" className="block mt-1 w-full bg-[#281b12] rounded-lg p-3 border border-gold/40" placeholder={fr?"Nom, lieu, instrument, année…":"Name, place, instrument, year…"} value={term} onChange={e=>setTerm(e.target.value)}/></label>
+      <label>{fr?"Rechercher dans les archives de ce pays":"Search this country’s archives"}<input type="search" className="block mt-1 w-full bg-[#281b12] rounded-lg p-3 border border-gold/40" placeholder={fr?"Nom, lieu, instrument, année…":"Name, place, instrument, year…"} value={term} onChange={e=>{const next=new URLSearchParams(params);next.set("archive",e.target.value);setParams(next,{replace:true})}}/></label>
     </div>
-    {!term.trim()&&<RelatedReading code={code}/>}
+    {<RelatedReading code={code}/>}
     <ArchiveBoundary fr={fr} key={lang+code}><Suspense fallback={<p role="status">{fr?"Ouverture des archives…":"Opening archives…"}</p>}><Panel fr={fr} key={lang+":"+code+":"+term} code={code} name={name} term={term}/></Suspense></ArchiveBoundary>
   </section>;
 }

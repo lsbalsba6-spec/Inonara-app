@@ -6,29 +6,46 @@ import { useEffect, useState } from "react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import AskAtlasFab from "@/components/AskAtlasFab";
-import Landing from "@/pages/Landing";
-import Atlas from "@/pages/Atlas";
-import Civilizations from "@/pages/Civilizations";
-import CivilizationDetail from "@/pages/CivilizationDetail";
-import { StoriesList, StoryDetail } from "@/pages/Stories";
-import Compare from "@/pages/Compare";
-import Culture from "@/pages/Culture";
-import ModulePage from "@/pages/ModulePage";
-import AskPage from "@/pages/AskPage";
-import SearchPage from "@/pages/SearchPage";
-import Journey from "@/pages/Journey";
-import { DiasporaList, DiasporaDetail } from "@/pages/Diaspora";
-import CountryDetail from "@/pages/CountryDetail";
-import CountriesList from "@/pages/CountriesList";
-import { EthnicGroupsList, EthnicGroupDetail } from "@/pages/EthnicGroups";
-import { FiguresList, FigureDetail } from "@/pages/Figures";
-import Timeline from "@/pages/Timeline";
-import PlaceDetail from "@/pages/PlaceDetail";
-import Inonara from "@/pages/Inonara";
-import Asia from "./pages/Asia";
-import Worlds from "@/pages/Worlds";
 import { I18nProvider, useI18n } from "@/i18n";
 
+import {Component,lazy,Suspense} from "react";
+const Landing=lazy(()=>import("@/pages/Landing"));
+const Atlas=lazy(()=>import("@/pages/Atlas"));
+const Civilizations=lazy(()=>import("@/pages/Civilizations"));
+const CivilizationDetail=lazy(()=>import("@/pages/CivilizationDetail"));
+const StoriesList=lazy(()=>import("@/pages/Stories").then(m=>({default:m.StoriesList})));
+const StoryDetail=lazy(()=>import("@/pages/Stories").then(m=>({default:m.StoryDetail})));
+const Compare=lazy(()=>import("@/pages/Compare"));
+const Culture=lazy(()=>import("@/pages/Culture"));
+const ModulePage=lazy(()=>import("@/pages/ModulePage"));
+const AskPage=lazy(()=>import("@/pages/AskPage"));
+const SearchPage=lazy(()=>import("@/pages/SearchPage"));
+const Journey=lazy(()=>import("@/pages/Journey"));
+const DiasporaList=lazy(()=>import("@/pages/Diaspora").then(m=>({default:m.DiasporaList})));
+const DiasporaDetail=lazy(()=>import("@/pages/Diaspora").then(m=>({default:m.DiasporaDetail})));
+const CountryDetail=lazy(()=>import("@/pages/CountryDetail"));
+const CountriesList=lazy(()=>import("@/pages/CountriesList"));
+const EthnicGroupsList=lazy(()=>import("@/pages/EthnicGroups").then(m=>({default:m.EthnicGroupsList})));
+const EthnicGroupDetail=lazy(()=>import("@/pages/EthnicGroups").then(m=>({default:m.EthnicGroupDetail})));
+const FiguresList=lazy(()=>import("@/pages/Figures").then(m=>({default:m.FiguresList})));
+const FigureDetail=lazy(()=>import("@/pages/Figures").then(m=>({default:m.FigureDetail})));
+const Timeline=lazy(()=>import("@/pages/Timeline"));
+const PlaceDetail=lazy(()=>import("@/pages/PlaceDetail"));
+const Inonara=lazy(()=>import("@/pages/Inonara"));
+const Asia=lazy(()=>import("./pages/Asia"));
+const Worlds=lazy(()=>import("@/pages/Worlds"));
+class PageBoundary extends Component {
+ state={error:false};
+ static getDerivedStateFromError(){return {error:true}}
+ render(){
+  if(!this.state.error)return this.props.children;
+  return <section className="pt-40 px-8 pb-24 text-bone" role="alert">
+   <h1>{this.props.fr?"La page n’a pas pu s’ouvrir.":"Unable to open this page."}</h1>
+   <button className="underline text-gold py-4" onClick={()=>window.location.reload()}>{this.props.fr?"Réessayer":"Retry"}</button>
+   <Link className="block underline" to="/countries">{this.props.fr?"Répertoire des pays":"Country directory"}</Link>
+  </section>
+ }
+}
 function Availability(){
   const {lang}=useI18n();
   const [failed,setFailed]=useState(false);
@@ -106,7 +123,7 @@ const Shell = () => {
       <a className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[9999] focus:bg-black focus:text-white focus:p-4" href="#museum-content">{fr?"Aller au contenu":"Skip to content"}</a>
       <Availability key={pathname}/>{!isInonara && <SiteHeader />}
       <main id="museum-content" tabIndex={-1}>
-        <Routes>
+        <PageBoundary fr={fr} key={pathname}><Suspense fallback={<p role="status" className="pt-40 px-8 pb-24 text-bone">{fr?"Ouverture de la page…":"Opening page…"}</p>}><Routes>
           {/* INONARA gateway */}
           <Route path="/" element={<Inonara />} />
           <Route path="/asia" element={<Asia />} />
@@ -137,7 +154,7 @@ const Shell = () => {
           <Route path="/timeline" element={<Timeline />} />
           <Route path="/place/:id" element={<PlaceDetail />} />
           <Route path="*" element={<section className="px-8 pt-40 pb-24 text-bone"><h1 className="font-serif text-4xl">{fr?"Page introuvable":"Page not found"}</h1><Link className="block mt-8 text-gold underline" to="/afroatlas">{fr?"Retour à Afro Atlas":"Back to Afro Atlas"}</Link></section>} />
-        </Routes>
+        </Routes></Suspense></PageBoundary>
       </main>
       {!isInonara && <SiteFooter />}
       {!isInonara && pathname!=="/atlas" && <AskAtlasFab />}

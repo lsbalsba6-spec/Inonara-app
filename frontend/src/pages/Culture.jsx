@@ -55,6 +55,8 @@ const Culture = () => {
       <p className="overline">{t("page.culture.overline")}</p>
       <h1 className="font-serif text-5xl md:text-6xl text-bone mt-3 tracking-tight" data-testid="culture-title">{t("page.culture.title")}</h1>
       <p className="text-bone/70 max-w-2xl mt-6 font-light">{t("page.culture.lead")}</p>
+      <div className="mt-6 text-bone"><label>{lang==="fr"?"Rechercher dans le catalogue et les archives du pays sélectionné":"Search the catalogue and selected country archives"}<input value={query} onChange={(event) => {const q=event.target.value;setLimit(18);setQuery(q);const next=new URLSearchParams(searchParams);next.delete("archive");if(q)next.set("q",q);else next.delete("q");setParams(next,{replace:true})}} placeholder={t("culture.search.placeholder")} aria-label={t("culture.search.placeholder")} type="search" className="mt-2 w-full rounded-xl border border-bone/15 bg-ebony px-4 py-3 text-sm text-bone outline-none placeholder:text-bone/35 focus:border-gold/50" /></label>
+        <a className="inline-block underline text-gold mt-4" href="#catalogue">{lang==="fr"?"Voir le catalogue":"View catalogue"} ({filtered.length}) ↓</a></div>
       <ArchivePanel/>
       <MapKey/>
       <Study collection="culture" query={query}/>
@@ -79,8 +81,8 @@ const Culture = () => {
         </div>
       </section>}
 
-      <section className="mt-10 rounded-2xl border border-bone/10 bg-bone/[0.02] p-5">
-        <input value={query} onChange={(event) => {const q=event.target.value;setLimit(18);setQuery(q);const next=new URLSearchParams(searchParams);if(q)next.set("q",q);else next.delete("q");setParams(next,{replace:true})}} placeholder={t("culture.search.placeholder")} aria-label={t("culture.search.placeholder")} className="w-full rounded-xl border border-bone/15 bg-ebony px-4 py-3 text-sm text-bone outline-none placeholder:text-bone/35 focus:border-gold/50" />
+      <section id="catalogue" className="scroll-mt-28 mt-10 rounded-2xl border border-bone/10 bg-bone/[0.02] p-5">
+        <h2 className="font-serif text-3xl text-bone">{lang==="fr"?"Catalogue culturel":"Culture catalogue"}</h2>
         <div className="flex flex-wrap gap-2 mt-4" data-testid="culture-filters">
           {categories.map((c) => (
             <button

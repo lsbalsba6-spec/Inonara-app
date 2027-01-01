@@ -20,7 +20,7 @@ import { GABON_PLACES } from "../data/memoryPlaces";
 import { mergeCountryRegistry, AFRICAN_CODES } from "../data/countryIndex";
 import { COUNTRY_PLACES } from "../data/thematicPlaces";
 import EditorialDossier from "../components/EditorialDossier";
-import { DOSSIERS } from "../data/editorialDossiers";
+
 import CountryDossierView from "../components/CountryDossierView";
 import { useI18n } from "../i18n";
 import { useTranslated } from "../lib/useTranslated";
