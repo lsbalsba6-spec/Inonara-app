@@ -1,3 +1,4 @@
+import Study from "../components/Study";
 import { EditorialCollection, EditorialTopicPage, hasEditorialTopic } from "../components/EditorialCollection";
 import ThematicMap from "../components/ThematicMap";
 import EditorialDossier from "../components/EditorialDossier";
@@ -75,6 +76,7 @@ export const EthnicGroupsList = () => {
       <p className="overline">{t("page.ethnic.overline")}</p>
       <h1 className="font-serif text-5xl md:text-6xl text-bone mt-3 tracking-tight" data-testid="ethnic-groups-title">{t("page.ethnic.title")}</h1>
       <p className="text-bone/70 max-w-2xl mt-6 font-light leading-relaxed">{t("page.ethnic.lead")}</p>
+      <Study collection="people" query={query}/>
       <EditorialCollection module="people" query={query}/>
 
 

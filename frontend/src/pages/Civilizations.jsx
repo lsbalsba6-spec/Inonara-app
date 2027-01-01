@@ -1,3 +1,4 @@
+import Study from "../components/Study";
 import { EditorialCollection, EditorialTopicPage, hasEditorialTopic } from "../components/EditorialCollection";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
@@ -93,6 +94,7 @@ const Civilizations = () => {
       <p className="text-bone/70 max-w-2xl mt-6 font-light leading-relaxed">
         {t("page.civilizations.lead")}
       </p>
+      <Study collection="civilizations" query={query}/>
       <EditorialCollection module="civilizations" query={query}/>
 
 

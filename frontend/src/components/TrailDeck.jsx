@@ -78,7 +78,7 @@ export default function TrailDeck(){
    {active.date&&<p className="overline">{active.date==="~ 6 000 – 4 000"?(fr?"Débuts il y a 6 000 à 4 000 ans":"Began 6,000 to 4,000 years ago"):/^[XIV–]+$/.test(active.date)?(fr?"Siècles · ":"Centuries · ")+active.date:active.date}</p>}
    <h3 className="font-serif text-3xl mt-2">{active.name[l]}</h3>
    {active.body&&<p className="mt-3 text-bone/90">{active.body[l]}</p>}
-   <p className="my-4 text-gold">{active.ask[l]}</p>
+   {active.answer?<details className="my-4"><summary className="text-gold cursor-pointer py-3">{active.ask[l]}</summary><p className="pb-4">{active.answer[l]}</p></details>:<p className="my-4 text-gold">{active.ask[l]}</p>}
    <Link className="underline underline-offset-4" to={active.to}>{active.tag==="pair"?(fr?"Ouvrir les quatre lieux":"Explore all four places"):(fr?"Prolonger la visite":"Continue exploring")} →</Link>
    <details><summary>{fr?"Sources et crédits":"Sources and credits"}</summary>
     {(active.sources||[[active.source,active.url]]).map(([name,url],i)=><p key={i}><a href={url} target="_blank" rel="noreferrer">{name}</a></p>)}

@@ -1,3 +1,4 @@
+import Study from "../components/Study";
 import { EditorialCollection, EditorialTopicPage, hasEditorialTopic } from "../components/EditorialCollection";
 import { Link } from "react-router-dom";
 import { useEffect, useState, useMemo } from "react";
@@ -46,6 +47,7 @@ const Culture = () => {
       <p className="overline">{t("page.culture.overline")}</p>
       <h1 className="font-serif text-5xl md:text-6xl text-bone mt-3 tracking-tight" data-testid="culture-title">{t("page.culture.title")}</h1>
       <p className="text-bone/70 max-w-2xl mt-6 font-light">{t("page.culture.lead")}</p>
+      <Study collection="culture" query={query}/>
       <EditorialCollection module="culture" query={query}/>
 
 

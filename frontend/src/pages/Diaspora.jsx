@@ -1,3 +1,4 @@
+import Study from "../components/Study";
 import { EditorialCollection, EditorialTopicPage, hasEditorialTopic } from "../components/EditorialCollection";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
@@ -91,6 +92,7 @@ export const DiasporaList = () => {
       <p className="overline">{t("page.diaspora.overline")} · {t("nav.diaspora")}</p>
       <h1 className="font-serif text-4xl md:text-6xl text-bone mt-3 tracking-tight" data-testid="diaspora-title">{t("page.diaspora.title")}</h1>
       <p className="text-bone/70 max-w-2xl mt-3 text-sm leading-relaxed">{t("page.diaspora.lead")}</p>
+      <Study collection="diaspora" query={query}/>
       <section className="mt-5">
         <div className="grid gap-4 lg:grid-cols-[1fr_auto]">
           <input value={query} onChange={handleQueryChange} aria-label={t("diaspora.search.placeholder")} placeholder={t("diaspora.search.placeholder")} className="w-full rounded-xl border border-bone/15 bg-ebony px-4 py-3 text-sm text-bone outline-none placeholder:text-bone/35 focus:border-gold/50" />

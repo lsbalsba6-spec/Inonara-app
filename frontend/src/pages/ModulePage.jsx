@@ -1,3 +1,4 @@
+import Study from "../components/Study";
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { fetchModules, fetchCivilizations, fetchStories, fetchCulture } from "../lib/api";
@@ -52,6 +53,7 @@ const ModulePage = () => {
            <div className="room-directions mt-4 grid gap-2">{exhibit.links.map(([href,f,e])=><Link key={href} to={href} className="block border-b border-bone/10 py-3 text-bone hover:text-gold" style={{borderLeft:"2px solid "+exhibit.accent,paddingLeft:12}}>{fr?f:e} <span className="text-gold"> →</span></Link>)}</div>
          </div>
        </div>
+       <Study key={"study-"+id} room={id}/>
        <EditorialDossier key={id} dossierId={exhibit.dossier} accent={exhibit.accent}/>
       </>}
       {id==="diaspora"&&<nav className="flex flex-wrap gap-3 mt-8"><Link className="text-gold underline" to="/countries">Pays et territoires</Link><Link className="text-gold underline" to="/diaspora">Communautés diasporiques</Link><Link className="text-gold underline" to="/people">Peuples</Link></nav>}
