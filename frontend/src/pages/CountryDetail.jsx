@@ -177,8 +177,8 @@ const BESPOKE_COUNTRY_CONTENT = {
       {
         heading: { fr: "Diaspora contemporaine — communauté gabonaise en France", en: "Contemporary diaspora — Gabonese community in France" },
         body: {
-          fr: "Premiers immigrants dans les années 1970. Recensement 2018 : ~15 600 ressortissants, estimations communautaires dépassant 25 000, concentrés en Île-de-France.",
-          en: "Significant Gabonese migration to France developed from the 1970s. A 2018 census figure cited in the existing source set is about 15,600 nationals, while community estimates exceed 25,000, with a strong concentration in the Paris region.",
+          fr: "En France, l’Insee recense 11 600 immigrés nés au Gabon en 2007, 14 000 en 2012 et 18 000 en 2017. Cette série mesure une population selon son pays de naissance. Elle ne dénombre ni tous les ressortissants gabonais ni leurs descendants nés en France.",
+          en: "In France, INSEE counted 11,600 immigrants born in Gabon in 2007, 14,000 in 2012 and 18,000 in 2017. This series classifies immigrants by country of birth. It does not count all Gabonese nationals or their French-born descendants.",
         },
       },
     ],
@@ -187,7 +187,6 @@ const BESPOKE_COUNTRY_CONTENT = {
       { fr: "Document IRD (Sallée, citant Raponda-Walker, 1960)", en: "IRD document (Sallée, citing Raponda-Walker, 1960)" },
       { fr: "Henry Bucher (1977), « The Settlement of the Mpongwe clans in the Gabon estuary »", en: "Henry Bucher (1977), ‘The Settlement of the Mpongwe clans in the Gabon estuary’" },
       { fr: "mjp.univ-perp.fr, Journal officiel de la République française", en: "mjp.univ-perp.fr, Journal officiel de la République française" },
-      { fr: "Wikipédia, « Gabonese people in France », citant l’INSEE", en: "Wikipedia, ‘Gabonese people in France’, citing INSEE" },
     ],
     polityIds: ["gabao-portuguese", "french-equatorial-africa-aef"],
     diasporaIds: ["afro-gabonese-atlantic", "gabonese-france"],
@@ -312,6 +311,7 @@ function CountryDetailContent({ id }) {
         <CountryExploreLinks countryName={localizedValue(bespoke.name, lang)} copy={copy} />
         <div className="mt-12 pt-6 border-t border-[#2A2421]">
           <p className="overline text-bone/50 mb-2">{copy.sources}</p>
+          <a className="block underline text-gold text-sm mb-3" href="https://www.insee.fr/fr/statistiques/4510549">Insee · Immigrés par pays de naissance détaillé · 2007, 2012, 2017 ↗</a>
           {bespoke.sources.map((s, i) => <p key={i} className="text-bone/60 text-xs mb-1"><TranslatedInline text={s} /></p>)}
         </div>
       </div>

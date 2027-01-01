@@ -20,22 +20,25 @@ export default function ArchivePanel({iso,compact=false}){
   const groups=fr?["Afrique","Autres territoires d’Afrique","Diasporas et mobilités dans le monde"]:["Africa","Other African territories","Diasporas and mobility worldwide"];
   const sorted=Object.keys(index).sort((a,b)=>name(a).localeCompare(name(b),lang));
   const [params,setParams]=useSearchParams();
+  const [open,setOpen]=useState(false);
   const [term,setTerm]=useState("");
   const raw=compact?iso:params.get("country");
   const code=sorted.includes(raw)?raw:compact?null:"GA";
   if(!code)return null;
   const [group,docs,language,stats]=index[code];
   const Panel=group===2?sections.world:sections.africa;
-  if(compact)return <Link to={"/culture?country="+code} lang={lang} className="block my-8 border border-gold/40 rounded-xl p-5 hover:bg-gold/10">
+  if(compact)return <section lang={lang}><Link to={"/culture?country="+code} lang={lang} className="block my-8 border border-gold/40 rounded-xl p-5 hover:bg-gold/10">
     <span className="overline">Archives · {name(code)}</span>
     <span className="block my-2 text-bone">{docs} {fr?"notices et références":"records and references"} · {language} {fr?"points de langue":"linguistic features"} · {stats} {fr?"séries statistiques":"statistical series"}</span>
-    <span className="text-gold">{fr?"Consulter les archives":"Explore archives"} →</span></Link>;
+    <span className="text-gold">{fr?"Consulter les archives":"Explore archives"} →</span></Link>
+    <button type="button" className="rounded-full px-4 py-2 mb-4 text-gold border border-gold/50" aria-expanded={open} onClick={()=>setOpen(!open)}>{open?(fr?"Replier":"Collapse"):(fr?"Lire les archives sur cette page":"Read archives on this page")}</button>
+    {open&&<Suspense fallback={<p role="status">…</p>}><Panel key={lang+code} code={code} fr={fr} name={name} term=""/></Suspense>}</section>;
   return <section className="my-12 rounded-2xl border border-gold/30 bg-gold/[0.03] p-4 md:p-8 text-bone" lang={lang} aria-label={fr?"Archives par pays":"Country archives"}>
     <h2 className="font-serif text-4xl mb-3">{fr?"Archives par pays":"Country archives"}</h2>
     <p className="mb-5 text-bone/80">{fr?"Choisissez un pays pour explorer les collections. Dans le monde, certaines fiches documentent uniquement les migrations ou l’asile. Ces chiffres ne permettent pas de recenser une diaspora.":"Select a country. Some records cover migration or asylum only. These statistics cannot establish the size of a diaspora."}</p>
     <div className="grid gap-3 md:grid-cols-2">
       <label>{fr?"Pays ou territoire":"Country or territory"}<select className="block mt-1 w-full bg-[#281b12] rounded-lg p-3 border border-gold/40" value={code}
-       onChange={e=>{setTerm("");setParams({country:e.target.value})}}>
+       onChange={e=>{setTerm("");const next=new URLSearchParams(params);next.set("country",e.target.value);setParams(next)}}>
        {groups.map((label,i)=><optgroup key={label} label={label}>{sorted.filter(k=>index[k][0]===i).map(k=><option key={k} value={k}>{name(k)}</option>)}</optgroup>)}</select></label>
       <label>{fr?"Rechercher dans les archives de ce pays":"Search this country’s archives"}<input type="search" className="block mt-1 w-full bg-[#281b12] rounded-lg p-3 border border-gold/40" placeholder={fr?"Nom, lieu, instrument, année…":"Name, place, instrument, year…"} value={term} onChange={e=>setTerm(e.target.value)}/></label>
     </div>

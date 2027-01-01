@@ -25,6 +25,7 @@ const Culture = () => {
   const { t, lang } = useI18n();
   const [catalog, setItems] = useState(catalogue);
   const items=useMemo(()=>[...countryExhibits,...catalog],[catalog]);
+  const [limit,setLimit]=useState(18);
   const [cat, setCat] = useState("all");
   const [searchParams,setParams] = useSearchParams();
   const [query, setQuery] = useState(() => searchParams.get("q") || "");
@@ -74,18 +75,18 @@ const Culture = () => {
         <div className="rounded-xl border border-bone/10 bg-bone/[0.025] p-5">
           <p className="overline">{t("culture.visual.label")}</p>
           <p className="mt-2 font-serif text-3xl text-bone">{illustrated}</p>
-          <p className="mt-1 text-xs text-bone/50">{lang==="fr"?"photographies référencées, cartes de situation pour les autres notices":"credited photographs, locator maps for other entries"}</p>
+          <p className="mt-1 text-xs text-bone/50">{lang==="fr"?"entrées illustrées · les autres proposent une carte ou un document écrit":"illustrated entries · other records feature maps or texts"}</p>
         </div>
       </section>}
 
       <section className="mt-10 rounded-2xl border border-bone/10 bg-bone/[0.02] p-5">
-        <input value={query} onChange={(event) => {const q=event.target.value;setQuery(q);setParams(q?{q}:{},{replace:true})}} placeholder={t("culture.search.placeholder")} aria-label={t("culture.search.placeholder")} className="w-full rounded-xl border border-bone/15 bg-ebony px-4 py-3 text-sm text-bone outline-none placeholder:text-bone/35 focus:border-gold/50" />
+        <input value={query} onChange={(event) => {const q=event.target.value;setLimit(18);setQuery(q);const next=new URLSearchParams(searchParams);if(q)next.set("q",q);else next.delete("q");setParams(next,{replace:true})}} placeholder={t("culture.search.placeholder")} aria-label={t("culture.search.placeholder")} className="w-full rounded-xl border border-bone/15 bg-ebony px-4 py-3 text-sm text-bone outline-none placeholder:text-bone/35 focus:border-gold/50" />
         <div className="flex flex-wrap gap-2 mt-4" data-testid="culture-filters">
           {categories.map((c) => (
             <button
               key={c}
               type="button"
-              onClick={() => setCat(c)}
+              onClick={() => {setLimit(18);setCat(c)}}
               aria-pressed={cat === c}
               className={`px-4 py-2 text-xs uppercase tracking-[0.2em] border transition-colors ${
                 cat === c ? "bg-gold text-ebony border-gold" : "border-[#2A2421] text-bone/70 hover:border-gold/50"
@@ -100,7 +101,7 @@ const Culture = () => {
       </section>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
-        {filtered.map((i, index) => {
+        {filtered.slice(0,limit).map((i, index) => {
           const title = localizedValue(i.title, lang);
           const credit = localizedValue(i.image_credit, lang);
           const wikipediaTitle = localizedValue(i.wikipedia_title, lang) || i.wikipedia_title;
@@ -125,6 +126,7 @@ const Culture = () => {
         })}
         {items.length>0&&filtered.length === 0 && <p className="text-bone/50">{t("culture.empty")}</p>}
       </div>
+      {limit<filtered.length&&<button type="button" className="my-6 rounded-full border border-gold p-3 text-gold" onClick={()=>setLimit(n=>n+18)}>{lang==="fr"?"Afficher la suite":"Show more"} · {filtered.length-limit}</button>}
     </div>
   );
 };

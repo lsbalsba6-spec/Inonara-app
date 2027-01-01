@@ -66,7 +66,14 @@ export default function CountryArchive({data,code,name,term,fr}){
  const [active,setActive]=useState(categories.find(t=>matches[t].length)||categories[0]);
  const [limit,setLimit]=useState(6);
  const rows=matches[active];
+ const [selected,setSelected]=useState(0);
+ const samples=matches.un?.length?matches.un:matches.as||[];
+ const record=samples[Math.min(selected,samples.length-1)];
+ const observations=record?.[5]||[];
+ const first=observations[0],last=observations[observations.length-1];
+ const fmt=n=>n.toLocaleString(fr?"fr-FR":"en-GB");
  return <div>
+ {!country.stories&&record&&first&&<aside className="rounded-xl border border-gold/40 p-4 my-4"><h3 className="font-serif text-2xl">{fr?"Lire une trajectoire statistique":"Read a statistical series"}</h3><select className="max-w-full my-3 p-2 bg-ebony text-bone" value={Math.min(selected,samples.length-1)} aria-label={fr?"Série":"Series"} onChange={e=>setSelected(Number(e.target.value))}>{samples.map((row,i)=><option key={i} value={i}>{row[0]}</option>)}</select><p>{matches.un?.length?(fr?"Migrants internationaux":"International migrants"):(fr?"Réfugiés et situations assimilées":"Refugees and people in refugee-like situations")}</p><p className="text-gold text-xl">{first[0]} · {fmt(first[1])}{last[0]!==first[0]&&<> → {last[0]} · {fmt(last[1])}</>}</p><p className="my-3">{fr?"Ces effectifs reflètent les observations disponibles. La différence entre deux dates ne mesure pas les arrivées. Les descendants nés sur place ne peuvent pas être dénombrés à partir de cette seule série.":"These are available observations. The difference between two dates does not measure arrivals. This series alone cannot identify locally born descendants."}</p><Source url={record[3]}>{record[2]}</Source></aside>}
  {!fr&&["stories","work"].includes(active)&&<p className="my-3 text-sm">Automatic translations where available. Search original French titles and terms.</p>}<div className="flex flex-wrap gap-2 my-5">{categories.map(t=><button type="button" className={"rounded-full border border-gold/40 px-4 py-3 "+(t===active?"bg-gold text-black":"text-bone hover:bg-gold/10")} key={t} aria-pressed={t===active} onClick={()=>{setActive(t);setLimit(6)}}>{labels[t]} · {matches[t].length}</button>)}</div>
  <h3 aria-live="polite" className="font-serif text-3xl">{name(code)} · {labels[active]} ({rows.length})</h3>
  <p className="mt-3 mb-5 text-bone/80">{notes[active]}</p>
