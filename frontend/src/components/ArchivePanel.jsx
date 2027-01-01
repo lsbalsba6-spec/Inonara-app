@@ -1,3 +1,4 @@
+import {useI18n} from "../i18n";
 import React, {lazy, Suspense, useState} from "react";
 import {Link, useSearchParams} from "react-router-dom";
 import index from "../data/atlasIndex.json";
@@ -12,11 +13,12 @@ const sections = {
     return {default: props => <m.default {...props} data={data}/>};
   }))
 };
-const regions = new Intl.DisplayNames(["fr"],{type:"region"});
-const name = code => regions.of(code);
-const groups = ["Afrique","Autres territoires d’Afrique","Diasporas et mobilités dans le monde"];
-const sorted = Object.keys(index).sort((a,b)=>name(a).localeCompare(name(b),"fr"));
 export default function ArchivePanel({iso,compact=false}){
+  const {lang}=useI18n(),fr=lang==="fr";
+  const regions=new Intl.DisplayNames([lang],{type:"region"});
+  const name=code=>regions.of(code);
+  const groups=fr?["Afrique","Autres territoires d’Afrique","Diasporas et mobilités dans le monde"]:["Africa","Other African territories","Diasporas and mobility worldwide"];
+  const sorted=Object.keys(index).sort((a,b)=>name(a).localeCompare(name(b),lang));
   const [params,setParams]=useSearchParams();
   const [term,setTerm]=useState("");
   const raw=compact?iso:params.get("country");
@@ -24,19 +26,19 @@ export default function ArchivePanel({iso,compact=false}){
   if(!code)return null;
   const [group,docs,language,stats]=index[code];
   const Panel=group===2?sections.world:sections.africa;
-  if(compact)return <Link to={"/culture?country="+code} lang="fr" className="block my-8 border border-gold/40 rounded-xl p-5 hover:bg-gold/10">
+  if(compact)return <Link to={"/culture?country="+code} lang={lang} className="block my-8 border border-gold/40 rounded-xl p-5 hover:bg-gold/10">
     <span className="overline">Archives · {name(code)}</span>
-    <span className="block my-2 text-bone">{docs} notices et références · {language} points de langue · {stats} séries statistiques</span>
-    <span className="text-gold">Consulter les archives →</span></Link>;
-  return <section className="my-12 rounded-2xl border border-gold/30 bg-gold/[0.03] p-4 md:p-8 text-bone" lang="fr" aria-label="Archives par pays">
-    <h2 className="font-serif text-4xl mb-3">Archives par pays</h2>
-    <p className="mb-5 text-bone/80">Choisissez un pays pour explorer les collections. Dans le monde, certaines fiches documentent uniquement les migrations ou l’asile. Ces chiffres ne permettent pas de recenser une diaspora.</p>
+    <span className="block my-2 text-bone">{docs} {fr?"notices et références":"records and references"} · {language} {fr?"points de langue":"linguistic features"} · {stats} {fr?"séries statistiques":"statistical series"}</span>
+    <span className="text-gold">{fr?"Consulter les archives":"Explore archives"} →</span></Link>;
+  return <section className="my-12 rounded-2xl border border-gold/30 bg-gold/[0.03] p-4 md:p-8 text-bone" lang={lang} aria-label={fr?"Archives par pays":"Country archives"}>
+    <h2 className="font-serif text-4xl mb-3">{fr?"Archives par pays":"Country archives"}</h2>
+    <p className="mb-5 text-bone/80">{fr?"Choisissez un pays pour explorer les collections. Dans le monde, certaines fiches documentent uniquement les migrations ou l’asile. Ces chiffres ne permettent pas de recenser une diaspora.":"Select a country. Some records cover migration or asylum only. These statistics cannot establish the size of a diaspora."}</p>
     <div className="grid gap-3 md:grid-cols-2">
-      <label>Pays ou territoire<select className="block mt-1 w-full bg-[#281b12] rounded-lg p-3 border border-gold/40" value={code}
+      <label>{fr?"Pays ou territoire":"Country or territory"}<select className="block mt-1 w-full bg-[#281b12] rounded-lg p-3 border border-gold/40" value={code}
        onChange={e=>{setTerm("");setParams({country:e.target.value})}}>
        {groups.map((label,i)=><optgroup key={label} label={label}>{sorted.filter(k=>index[k][0]===i).map(k=><option key={k} value={k}>{name(k)}</option>)}</optgroup>)}</select></label>
-      <label>Rechercher dans les archives de ce pays<input type="search" className="block mt-1 w-full bg-[#281b12] rounded-lg p-3 border border-gold/40" placeholder="Nom, lieu, instrument, année…" value={term} onChange={e=>setTerm(e.target.value)}/></label>
+      <label>{fr?"Rechercher dans les archives de ce pays":"Search this country’s archives"}<input type="search" className="block mt-1 w-full bg-[#281b12] rounded-lg p-3 border border-gold/40" placeholder={fr?"Nom, lieu, instrument, année…":"Name, place, instrument, year…"} value={term} onChange={e=>setTerm(e.target.value)}/></label>
     </div>
-    <Suspense fallback={<p role="status">Ouverture des archives…</p>}><Panel key={code+":"+term} code={code} name={name} term={term}/></Suspense>
+    <Suspense fallback={<p role="status">{fr?"Ouverture des archives…":"Opening archives…"}</p>}><Panel fr={fr} key={lang+":"+code+":"+term} code={code} name={name} term={term}/></Suspense>
   </section>;
 }

@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState } from "react";
 import { useI18n } from "../i18n";
 import { api } from "./api";
 
@@ -67,7 +67,7 @@ export const useTranslated = (value) => {
   const sourceText = resolved.text;
   const alreadyLocalized = resolved.localized;
   const [out, setOut] = useState(sourceText);
-  const last = useRef("");
+
 
   useEffect(() => {
     if (!sourceText) {
@@ -79,9 +79,7 @@ export const useTranslated = (value) => {
       return;
     }
 
-    const key = `${lang}::${sourceText}`;
-    if (last.current === key) return;
-    last.current = key;
+
     setOut(sourceText); // optimistic: show source while loading
     let alive = true;
     fetchTranslation(sourceText, lang).then((translated) => {

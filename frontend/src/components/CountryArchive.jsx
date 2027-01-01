@@ -1,9 +1,10 @@
+import {Translated} from "../lib/useTranslated";
 import React,{useState} from "react";
 import workshop from "../data/atlasWorkshop.json";
 const {lang,topics,answers}=workshop;
 
-const labels={stories:"Récits",so:"Archives musicales",la:"Langues",work:"Atelier APiCS",wals:"Comparaisons WALS",un:"Migrations",as:"Refuge"};
-const notes={
+const labelsFr={stories:"Récits",so:"Archives musicales",la:"Langues",work:"Atelier APiCS",wals:"Comparaisons WALS",un:"Migrations",as:"Refuge"};
+const notesFr={
  stories:"Chaque récit renvoie à un document à consulter. Une pratique peut être partagée entre plusieurs pays.",
  so:"Notices de collecte sans diffusion sonore. Titres et catégories historiques du catalogue, parfois datés. Le rattachement géographique reprend celui du groupe documenté et peut différer du lieu de prise de son.",
  la:"Le catalogue inclut aussi des langues historiques. Les pays associés ne délimitent ni un peuple ni l’usage actuel de sa langue.",
@@ -17,25 +18,25 @@ const un="https://www.un.org/development/desa/pd/content/International-migrant-s
 const hcr="https://www.unhcr.org/refugee-statistics/methodology/data-content/";
 const fold=v=>String(v).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 function Source({url,children}){return <a target="_blank" rel="noopener noreferrer" className="text-gold underline underline-offset-4" href={url}>{children} ↗</a>}
-function entry(type,r,code,name){
+function entry(type,r,code,name,fr){
  const [a,b,c,d,e,f,g,h,i]=r;
  if(type==="stories")return [a,b,c,d];
- if(type==="so")return [b,[c,g,d,e,f&&"Collecte · "+f,h,i].filter(Boolean).join(" · "),"Global Jukebox · "+a,gj];
- if(type==="la")return [b,[d&&"Famille · "+d,"ISO 639-3 · "+c,"Territoires indexés · "+e.map(name).join(", ")].filter(Boolean).join(" — "),"Glottolog · "+a,"https://glottolog.org/resource/languoid/id/"+a];
+ if(type==="so")return [b,[c,g,d,e,f&&(fr?"Collecte · ":"Collected · ")+f,h,i].filter(Boolean).join(" · "),"Global Jukebox · "+a,gj];
+ if(type==="la")return [b,[d&&(fr?"Famille · ":"Family · ")+d,"ISO 639-3 · "+c,(fr?"Territoires indexés · ":"Indexed territories · ")+e.map(name).join(", ")].filter(Boolean).join(" — "),"Glottolog · "+a,"https://glottolog.org/resource/languoid/id/"+a];
  if(type==="work"){
    const [title,question]=topics[b];
    const words=answers[b]||answers[b>=112?112:79];
    return [lang[a][0]+" · "+title,question,lang[a][1]+" · APiCS "+a+"-"+b,"https://apics-online.info/valuesets/"+a+"-"+b,c.map(v=>words[v]).join(" · ")];
  }
- if(type==="wals")return [b+" · "+c,"Référence · "+e,"WALS · "+a,"https://wals.info/valuesets/"+a,d];
+ if(type==="wals")return [b+" · "+c,(fr?"Référence · ":"Reference · ")+e,"WALS · "+a,"https://wals.info/valuesets/"+a,d];
  const origin=type==="un"?c:b;
  const route=(origin?[code,a]:[a,code]).map(name).join(" → ");
  const pairs=type==="un"?b.map((v,j)=>[(d?[1990,1995,2000,2005,2010,2015,2019]:[1990,1995,2000,2005,2010,2015,2020,2024])[j],v]).filter(x=>x[1]>0):Array.from(new Map([c,d,e]));
- return [route,pairs.map(([year,v])=>year+" · "+v.toLocaleString("fr-FR")).join("  /  "),type==="un"?"ONU DESA · édition "+(d||2024):"HCR · méthode",type==="un"?un:hcr,null,pairs];
+ return [route,pairs.map(([year,v])=>year+" · "+v.toLocaleString(fr?"fr-FR":"en-GB")).join("  /  "),type==="un"?(fr?"ONU DESA · édition ":"UN DESA · ")+(d||2024):(fr?"HCR · méthode":"UNHCR · methodology"),type==="un"?un:hcr,null,pairs];
 }
-function Credits(){
+function Credits({fr}){
  return <details className="mt-6 text-sm leading-6 text-bone/80">
- <summary className="cursor-pointer text-gold py-2">Sources, licences et méthode de sélection</summary>
+ <summary className="cursor-pointer text-gold py-2">{fr?"Sources, licences et méthode de sélection":"Sources, licences and selection criteria · French documentation"}</summary><div lang="fr">
  <p>Les récits sont des synthèses originales. Une référence musicale correspond à un titre de collecte, une langue à un identifiant. Les exercices sur une même langue sont décomptés séparément des notices. Les résultats d’un pays ne s’additionnent pas avec ceux des autres. Une même source peut concerner plusieurs pays.</p>
  <p>Sélections et adaptations sous <Source url="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</Source> pour les catalogues suivants, consultés le 1ᵉʳ janvier 2027.</p>
  <ul className="list-disc ml-5 my-3 space-y-2">
@@ -46,27 +47,37 @@ function Credits(){
  <li><Source url={hcr}>HCR</Source>, séries annuelles via <Source url="https://github.com/PopulationStatistics/refugees">PopulationStatistics</Source>.</li>
  <li>ONU DESA, Division de la population, International Migrant Stock, édition 2019 via <Source url="https://github.com/open-numbers/ddf--unpop--international_migrant_stock">Open Numbers</Source> pour les couples absents de la sélection 2024.</li></ul>
  <p><Source url={un}>ONU DESA, Division de la population, International Migrant Stock 2024</Source>, via <Source url="https://github.com/datasets/international-migrant-stock">DataHub</Source>, <Source url="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</Source>. Sélection et mise en forme par INONARA sans approbation de l’ONU. Les séries portent sur des origines africaines. Les estimations de différentes éditions peuvent être révisées.</p>
- </details>;
+ </div></details>;
 }
-export default function CountryArchive({data,code,name,term}){
+export default function CountryArchive({data,code,name,term,fr}){
+ const labels=fr?labelsFr:{stories:"Stories",so:"Music records",la:"Languages",work:"APiCS workshop",wals:"WALS comparisons",un:"Migration",as:"Refugees"};
+ const notes=fr?notesFr:{
+ stories:"Each story links to a source. Traditions may be shared by several countries.",
+ so:"Catalogue descriptions only, without audio. Historical titles and categories may be outdated. The community’s location may differ from the recording location.",
+ la:"Includes historical languages. Country associations describe neither ethnic boundaries nor current usage.",
+ work:"Open a question to see the researcher’s answer for a specific language variety. Several forms may coexist.",
+ wals:"These features relate to languages associated with this country. Research may have taken place elsewhere. Technical terms follow the catalogue.",
+ un:"Migrant stocks by birthplace or citizenship. Only positive figures are shown, from one edition per series. Do not add years together.",
+ as:"UNHCR refugees and people in refugee-like situations. First, highest and latest counts of at least ten people in 1951–2025. Dates do not indicate the start or end of displacement. Figures may overlap migration series."
+ };
  const country=data[code];
  const categories=Object.keys(labels).filter(t=>country[t]);
- const matches=Object.fromEntries(categories.map(t=>[t,country[t].map(r=>entry(t,r,code,name)).filter(row=>fold([labels[t],...row]).includes(fold(term.trim())))]));
+ const matches=Object.fromEntries(categories.map(t=>[t,country[t].map(r=>entry(t,r,code,name,fr)).filter(row=>fold([labels[t],...row]).includes(fold(term.trim())))]));
  const [active,setActive]=useState(categories.find(t=>matches[t].length)||categories[0]);
  const [limit,setLimit]=useState(6);
  const rows=matches[active];
  return <div>
- <div className="flex flex-wrap gap-2 my-5">{categories.map(t=><button type="button" className={"rounded-full border border-gold/40 px-4 py-3 "+(t===active?"bg-gold text-black":"text-bone hover:bg-gold/10")} key={t} aria-pressed={t===active} onClick={()=>{setActive(t);setLimit(6)}}>{labels[t]} · {matches[t].length}</button>)}</div>
+ {!fr&&["stories","work"].includes(active)&&<p className="my-3 text-sm">Automatic translations where available. Search original French titles and terms.</p>}<div className="flex flex-wrap gap-2 my-5">{categories.map(t=><button type="button" className={"rounded-full border border-gold/40 px-4 py-3 "+(t===active?"bg-gold text-black":"text-bone hover:bg-gold/10")} key={t} aria-pressed={t===active} onClick={()=>{setActive(t);setLimit(6)}}>{labels[t]} · {matches[t].length}</button>)}</div>
  <h3 aria-live="polite" className="font-serif text-3xl">{name(code)} · {labels[active]} ({rows.length})</h3>
  <p className="mt-3 mb-5 text-bone/80">{notes[active]}</p>
- {!rows.length&&<p>Aucun résultat dans cette rubrique. Essayez un autre terme ou une autre rubrique.</p>}
+ {!rows.length&&<p>{fr?"Aucun résultat dans cette rubrique. Essayez un autre terme ou une autre rubrique.":"No matches here. Try another term or category."}</p>}
  <div className={"grid gap-4 "+(active==="stories"?"":"md:grid-cols-2")}>
  {rows.slice(0,limit).map(([title,body,label,url,answer,pairs],idx)=><article key={active+idx} className="min-w-0 p-5 rounded-xl border border-gold/20 bg-black/20" style={{overflowWrap:"anywhere"}}>
- <h4 className="text-2xl font-serif">{title}</h4>
- {pairs?<dl className="my-4 grid grid-cols-2 gap-2">{pairs.map(([year,n])=><div key={year} className="p-2 rounded bg-white/5"><dt className="text-gold">{year}</dt><dd>{n.toLocaleString("fr-FR")}</dd><div aria-hidden="true" className="mt-1 h-1 bg-gold" style={{width:100*n/Math.max(...pairs.map(p=>p[1]))+"%"}}/></div>)}</dl>:<p className="leading-7 my-3">{body}</p>}
- {answer&&<details className="my-3"><summary className="text-gold cursor-pointer py-2">Découvrir la réponse</summary><p>{answer}</p></details>}
+ <h4 className="text-2xl font-serif">{["stories","work"].includes(active)?<Translated>{title}</Translated>:title}</h4>
+ {pairs?<dl className="my-4 grid grid-cols-2 gap-2">{pairs.map(([year,n])=><div key={year} className="p-2 rounded bg-white/5"><dt className="text-gold">{year}</dt><dd>{n.toLocaleString(fr?"fr-FR":"en-GB")}</dd><div aria-hidden="true" className="mt-1 h-1 bg-gold" style={{width:100*n/Math.max(...pairs.map(p=>p[1]))+"%"}}/></div>)}</dl>:<p className="leading-7 my-3">{["stories","work"].includes(active)?<Translated>{body}</Translated>:body}</p>}
+ {answer&&<details className="my-3"><summary className="text-gold cursor-pointer py-2">{fr?"Découvrir la réponse":"Reveal answer"}</summary><p><Translated>{answer}</Translated></p></details>}
  <Source url={url}>{label}</Source></article>)}
  </div>
- {limit<rows.length&&<button type="button" className="mt-5 border rounded-full px-5 py-3 text-gold" onClick={()=>setLimit(limit+6)}>Afficher la suite · {rows.length-limit} restantes</button>}
- <Credits/></div>;
+ {limit<rows.length&&<button type="button" className="mt-5 border rounded-full px-5 py-3 text-gold" onClick={()=>setLimit(limit+6)}>{fr?"Afficher la suite":"Show more"} · {rows.length-limit} {fr?"restantes":"remaining"}</button>}
+ <Credits fr={fr}/></div>;
 }
