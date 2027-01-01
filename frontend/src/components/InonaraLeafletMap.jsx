@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { CircleMarker, GeoJSON, MapContainer, Pane, TileLayer, Tooltip, useMap, useMapEvents } from "react-leaflet";
 
 import { feature } from "topojson-client";
@@ -57,10 +57,23 @@ export default function InonaraLeafletMap({
   maxZoom = 11,
   scrollWheelZoom = true,
   ariaLabel,
+  cinematic = false,
 }) {
   const base = useMemo(() => baseGeography(bounds), [bounds]);
+  const filterId = "inonara-terrain-" + useId().replace(/[^a-zA-Z0-9_-]/g,"");
   return (
-    <div className="inonara-atlas-map relative isolate z-0 overflow-hidden rounded-xl border border-[#b8cad8] bg-[#eef5f8]" aria-label={ariaLabel}>
+    <div className={"inonara-atlas-map relative isolate z-0 overflow-hidden rounded-xl border " + (cinematic ? "inonara-cinematic-map border-[#9e8151]/65 bg-[#244b46]" : "border-[#b8cad8] bg-[#eef5f8]")} aria-label={ariaLabel}
+      style={cinematic ? {"--inonara-tile-filter": 'url("#'+filterId+'")'} : undefined}>
+      {cinematic && <svg aria-hidden="true" width="0" height="0" style={{position:"absolute",pointerEvents:"none"}} xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          {/* Recolour only map pixels; the source tiles, text and geometry remain unchanged.
+              Water becomes petroleum green, vegetation stays green, neutral land becomes ochre,
+              dark source labels become light ink. sRGB keeps the mapping predictable. */}
+          <filter id={filterId} x="0%" y="0%" width="100%" height="100%" colorInterpolationFilters="sRGB">
+            <feColorMatrix type="matrix" values="2.344 -2.625 -0.426 0 1.128  1.137 -1.349 -0.506 0 1.087  0.647 -1.324 -0.052 0 0.977  0 0 0 1 0"/>
+          </filter>
+        </defs>
+      </svg>}
       <MapContainer
         bounds={bounds}
         minZoom={minZoom}
@@ -70,7 +83,7 @@ export default function InonaraLeafletMap({
       >
         <FitBounds bounds={bounds} />
         <Pane name="native-geography" style={{ zIndex: 190 }}>
-          <GeoJSON data={base} interactive={false} style={{color:"#a1aba4",weight:1,fillColor:"#e6e5d7",fillOpacity:1}} attribution="Natural Earth" />
+          <GeoJSON data={base} interactive={false} style={cinematic ? {color:"#9f8757",weight:1,fillColor:"#88754b",fillOpacity:1} : {color:"#a1aba4",weight:1,fillColor:"#e6e5d7",fillOpacity:1}} attribution="Natural Earth" />
         </Pane>
         <TileLayer attribution={TILE_ATTRIBUTION} url={TILE_URL} keepBuffer={1} noWrap />
         {children}

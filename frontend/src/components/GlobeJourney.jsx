@@ -33,7 +33,7 @@ export default function GlobeJourney({ outline, onReplay, children }) {
   }, [phase, still]);
 
   useEffect(() => {
-    const next = { turn: ["approach", 1450], approach: ["reveal", 1150], reveal: ["ready", 420] }[phase];
+    const next = { turn: ["approach", 1450], approach: ["reveal", 1350], reveal: ["ready", 750] }[phase];
     if (still || !next) return;
     const timer = window.setTimeout(() => setPhase(next[0]), next[1]);
     return () => window.clearTimeout(timer);
@@ -59,7 +59,7 @@ export default function GlobeJourney({ outline, onReplay, children }) {
         <div inert={active || undefined} aria-hidden={active || undefined}>{children}</div>
         {active && (
           <div data-testid="gabon-globe-intro" aria-hidden="true" className="absolute inset-0 z-[600] flex items-center justify-center overflow-hidden bg-[#101917] pointer-events-auto"
-            style={{ opacity: phase === "reveal" ? 0 : 1, transition: "opacity 420ms ease" }}>
+            style={{ opacity: phase === "reveal" ? 0 : 1, transition: "opacity 750ms ease-in-out" }}>
             <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse at center, #51402e 0%, #142320 45%, #101917 80%)" }} />
             <div className="relative flex justify-center w-full" style={{ width: "min(100%, 360px)" }}>
               <Orb decorative fr={fr} paused={phase === "waiting"} lon={phase === "waiting" ? -65 : 11.7} lat={phase === "waiting" ? 14 : -0.75} cameraScale={approaching ? 13 : 1} highlight={outline} style={{width:"100%", maxWidth:"360px",background:"none"}} />
