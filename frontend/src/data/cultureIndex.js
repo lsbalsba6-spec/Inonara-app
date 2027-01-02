@@ -78,9 +78,22 @@ const rows=[
 ];
 export const labels={art:["Arts","Arts"],media:["Médias","Media"],heritage:["Patrimoine","Heritage"],knowledge:["Savoirs","Knowledge"],sport:["Sport","Sport"],food:["Cuisine","Food"],music:["Musique","Music"],ritual:["Rituels","Rituals"],language:["Langues","Languages"],spiritual:["Spiritualité","Spirituality"],clothing:["Vêtements","Clothing"],proverbs:["Proverbes","Proverbs"]};
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");
+const illustratedTitles={
+ "Injera": "C1",
+ "Jollof Rice": "C2",
+ "The Kora": "C3",
+ "Candombe": "C4",
+ "Mancala — an algorithmic mathematics": "C5",
+ "Braai": "C7",
+ "Gumboot dancing": "C8",
+ "Cumbia": "C9",
+ "Seswaa": "C10",
+ "Ndebele Beadwork": "C11",
+ "Tango": "C13"
+};
 export const catalogue=rows.map(([original,fr,en,code,category,f,e,reference,url])=>{
  const [rf,re,x,y]=regions[code];
- return {id:"guide-"+norm(original),original,title:{fr,en},blurb:{fr:f,en:e},region:{fr:rf,en:re},category,code,x,y,reference:reference.replace(/^# /,""),url,refs:original==="Jollof Rice"?[[reference,url],["UNESCO · Ceebu jën · Décision 16.COM 8.b.36","https://ich.unesco.org/en/Decisions/16.com/8.b.36"]]:undefined,photo:original==="Kente Cloth"?"bonwire":original==="Capoeira"?"capoeira":null};
+ return {id:"guide-"+norm(original),original,title:{fr,en},blurb:{fr:f,en:e},region:{fr:rf,en:re},category,code,x,y,reference:reference.replace(/^# /,""),url,refs:original==="Jollof Rice"?[[reference,url],["UNESCO · Ceebu jën · Décision 16.COM 8.b.36","https://ich.unesco.org/en/Decisions/16.com/8.b.36"]]:undefined,photo:illustratedTitles[original]||(original==="Kente Cloth"?"bonwire":original==="Capoeira"?"capoeira":null)};
 });
 const known=new Set(catalogue.flatMap(d=>[d.original,d.title.fr,d.title.en].map(norm)));
 known.add(norm("Poésie de louange et izibongo"));
