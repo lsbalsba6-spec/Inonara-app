@@ -1,3 +1,4 @@
+import StoryFinder from "../components/StoryFinder";
 import {countryExhibits} from "../data/countryExhibits";
 import {reportUnavailable} from "../lib/availability";
 import ArchivePanel from "../components/ArchivePanel";
@@ -55,9 +56,10 @@ const Culture = () => {
       <p className="overline">{t("page.culture.overline")}</p>
       <h1 className="font-serif text-5xl md:text-6xl text-bone mt-3 tracking-tight" data-testid="culture-title">{t("page.culture.title")}</h1>
       <p className="text-bone/70 max-w-2xl mt-6 font-light">{t("page.culture.lead")}</p>
-      <div className="mt-6 text-bone"><label>{lang==="fr"?"Rechercher dans le catalogue et les archives du pays sélectionné":"Search the catalogue and selected country archives"}<input value={query} onChange={(event) => {const q=event.target.value;setLimit(18);setQuery(q);const next=new URLSearchParams(searchParams);next.delete("archive");if(q)next.set("q",q);else next.delete("q");setParams(next,{replace:true})}} placeholder={t("culture.search.placeholder")} aria-label={t("culture.search.placeholder")} type="search" className="mt-2 w-full rounded-xl border border-bone/15 bg-ebony px-4 py-3 text-sm text-bone outline-none placeholder:text-bone/35 focus:border-gold/50" /></label>
+      <div className="mt-6 text-bone"><label>{lang==="fr"?"Rechercher dans le catalogue, les récits du monde et les archives du pays sélectionné":"Search the catalogue, worldwide stories and selected country archives"}<input value={query} onChange={(event) => {const q=event.target.value;setLimit(18);setQuery(q);const next=new URLSearchParams(searchParams);next.delete("archive");if(q)next.set("q",q);else next.delete("q");setParams(next,{replace:true})}} placeholder={t("culture.search.placeholder")} aria-label={t("culture.search.placeholder")} type="search" className="mt-2 w-full rounded-xl border border-bone/15 bg-ebony px-4 py-3 text-sm text-bone outline-none placeholder:text-bone/35 focus:border-gold/50" /></label>
         <a className="inline-block underline text-gold mt-4" href="#catalogue">{lang==="fr"?"Voir le catalogue":"View catalogue"} ({filtered.length}) ↓</a></div>
-      <div id="country-archives" className="scroll-mt-28"><ArchivePanel/></div>
+      <StoryFinder lang={lang} query={query}/>
+      <div tabIndex={-1} id="country-archives" className="scroll-mt-28"><ArchivePanel/></div>
       <MapKey/>
       <Study collection="culture" query={query}/>
       <EditorialCollection module="culture" query={query}/>
