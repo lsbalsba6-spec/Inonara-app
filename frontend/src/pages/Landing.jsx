@@ -205,6 +205,7 @@ const Landing = () => {
               <p className="overline">{explore.overline}</p>
               <h2 className="font-serif text-4xl md:text-5xl text-bone mt-3 leading-tight">{explore.title}</h2>
               <p className="text-bone/65 mt-5 max-w-lg font-light leading-relaxed">{explore.body}</p>
+              <Link className="block mt-5 text-gold underline" to="/asia?section=connections">{lang==="fr"?"Présences africaines en Asie":"African lives in Asia"} →</Link>
             </div>
             <div className="grid sm:grid-cols-2 gap-px bg-bone/10 border border-bone/10">
               {explore.links.map(([to, title, body], index) => (

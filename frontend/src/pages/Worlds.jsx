@@ -100,7 +100,7 @@ const Worlds = () => {
           <Link to="/asia" className="inonara-card relative overflow-hidden rounded-xl flex flex-col justify-end min-h-[310px] border border-gold/30 p-7" style={{background:"radial-gradient(ellipse at 80% 10%, #42675a, #122f29 48%, #0e1717 87%)"}}>
            <span className="text-gold uppercase tracking-widest text-xs">02 · {lang==="fr"?"Première sélection":"First selection"}</span>
            <h2 className="font-serif text-5xl text-bone mt-4">Asia Atlas</h2>
-           <p className="mt-4 text-bone/90">{lang==="fr"?"Présences africaines en Asie · 9 escales du Deccan à Hong Kong":"African lives in Asia · 9 stops from the Deccan to Hong Kong"}</p>
+           <p className="mt-4 text-bone/90">{lang==="fr"?"Peuples, territoires et diasporas asiatiques dans le monde":"Peoples, places and Asian diasporas around the world"}</p>
            <span className="text-gold mt-6">{lang==="fr"?"Explorer":"Explore"} →</span>
           </Link>
           {/* Inactive worlds — locked, coming soon */}

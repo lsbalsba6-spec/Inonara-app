@@ -54,7 +54,7 @@ export default function Inonara(){
     <Orb points={cities} choose={select} lon={place[3]} lat={place[2]} paused={paused} fr={fr}/>
     <div className="ino-picker">
      <button type="button" onClick={()=>change(-1)} aria-label={fr?"Lieu précédent":"Previous place"}>←</button>
-     <div aria-live="polite"><Link key={index} aria-label={title(place,fr)+" · "+(fr?"Dossier du pays":"Country dossier")} to={"/country/"+(place[0]==="GA"?"gabon":place[0].toLowerCase())}>
+     <div aria-live="polite"><Link key={index} aria-label={title(place,fr)+" · "+(fr?"Dossier du pays":"Country dossier")} to={["ID","MY","TR","JP","CN","KR","IQ","TJ","IN","PK","IR","NP","SA","HK","LK","AM","KG","UZ","TH","PH","QA","SG"].includes(place[0])?"/asia?country="+place[0]:"/country/"+(place[0]==="GA"?"gabon":place[0].toLowerCase())}>
       <span>{country(place,fr)} · {role(place,fr)}</span>
       <strong>{title(place,fr)} ↗</strong>
       <em>{place[fr?5:6]}</em>
