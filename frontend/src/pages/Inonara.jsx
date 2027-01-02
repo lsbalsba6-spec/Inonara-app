@@ -17,10 +17,10 @@ function Directory({fr,select,close}){
   el.showModal();document.body.style.overflow="hidden";
   return ()=>{el.close();document.body.style.overflow=prev};
  },[]);
- return <dialog className="city-directory" ref={ref} onCancel={close} aria-label={fr?"Villes africaines":"African cities"}>
+ return <dialog className="city-directory" ref={ref} onCancel={close} aria-label={fr?"Villes d’Afrique et d’Asie":"African and Asian cities"}>
   <div className="city-head">
    <button type="button" className="float-right text-gold p-2" onClick={close}>{fr?"Fermer":"Close"} ×</button>
-   <h2 className="font-serif text-3xl">{fr?"Villes d’Afrique":"Cities of Africa"}</h2>
+   <h2 className="font-serif text-3xl">{fr?"Villes d’Afrique et d’Asie":"Cities of Africa and Asia"}</h2>
    <input type="search" autoFocus aria-label={fr?"Ville ou pays":"City or country"} placeholder={fr?"Ville ou pays…":"City or country…"} value={query} onChange={e=>{search(e.target.value);ref.current.scrollTop=0}}/>
    <label><input type="checkbox" checked={cap} onChange={e=>{filter(e.target.checked);ref.current.scrollTop=0}}/> {fr?"Capitales uniquement":"Capitals only"}</label>
    <span role="status"> · {matches.length}</span>

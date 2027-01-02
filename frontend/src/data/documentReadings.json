@@ -214,5 +214,37 @@
   "bodyEn": "In the UN series shown here, estimates associated with Mayotte are identical in 2020 and 2024. INSEE notes that Wallis and Futuna uses its own five-year census schedule. Equal estimates cannot establish that the same people remained in place or that no one moved.",
   "source": "Insee · Les résultats des recensements de la population",
   "url": "https://www.insee.fr/fr/information/2008354"
+ },
+ "CN": {
+  "fr": "Xiaobei, une rue à lire",
+  "en": "Reading the streets of Xiaobei",
+  "body": "À Guangzhou, le quartier de Xiaobei a accueilli des commerçants venus d’Afrique, du Moyen-Orient et d’Asie du Sud. Chonglong Gu étudie les langues et les signes visibles dans la rue. Une enseigne de restaurant renseigne sur les clients qu’un établissement espère attirer. Elle ne permet pas d’en déduire la nationalité des habitants. Que laisse de côté le surnom « Petite Afrique » ?",
+  "bodyEn": "In Guangzhou, Xiaobei has attracted traders from Africa, the Middle East and South Asia. Chonglong Gu studies the languages and signs visible on its streets. A restaurant sign can suggest the customers a business hopes to attract. It cannot establish the nationality of residents. What does the nickname “Little Africa” leave out?",
+  "source": "Chonglong Gu · The (un)making and (re)making of Guangzhou’s ‘Little Africa’ · Language Policy 24, 51–84 (2025)",
+  "url": "https://link.springer.com/article/10.1007/s10993-024-09689-4"
+ },
+ "LK": {
+  "fr": "Un cerf-volant dans une chanson",
+  "en": "A kite in a song",
+  "body": "À Sirambiadiya, des familles afro-sri-lankaises transmettent un répertoire appelé maanja. Une communication universitaire de 2022 évoque des chants sur la mer, les oiseaux et les jeux d’enfants, dont le vol d’un cerf-volant. Ces thèmes situent les chansons dans la vie du village. Le résumé décrit les questions de recherche. Pour entendre les variations de voix et de rythme, il faudrait aussi consulter des enregistrements.",
+  "bodyEn": "In Sirambiadiya, Afro-Sri Lankan families pass on a repertoire called maanja. A 2022 conference abstract describes songs about the sea, birds and childhood games, including flying a kite. Such themes place the songs in village life. The abstract outlines the research questions. Recordings would also be needed to hear variations in voice and rhythm.",
+  "source": "University of Kelaniya · International Postgraduate Research Conference 2022 · Abstract Book, p. 57",
+  "url": "https://conf.kln.ac.lk/iprc/media/attachments/2023/08/19/iprc_abstract_book-2022.pdf#page=57"
+ },
+ "SG": {
+  "fr": "Les invitations d’une association",
+  "en": "An association’s invitations",
+  "body": "À Singapour, l’Africa Society présente sur son site un bal annuel et des collectes pour des associations en Afrique. L’invitation datée de 2021 montre comment les organisateurs s’adressent aussi à des personnes qui partagent un intérêt pour le continent. Cette archive renseigne sur un projet associatif. Elle ne dit ni qui a effectivement participé au bal ni combien de résidents sont originaires d’Afrique.",
+  "bodyEn": "In Singapore, the Africa Society describes an annual ball and fundraising for charities in Africa. Its 2021 invitation shows how organisers also appeal to people with a shared interest in the continent. This record documents an association’s aims. It does not establish who attended or how many residents came from Africa.",
+  "source": "The Africa Society of Singapore · Our Purpose / Annual Ball 2021",
+  "url": "https://www.africasocietysg.com/"
+ },
+ "QA": {
+  "fr": "Retrouver une voix dans un formulaire",
+  "en": "Finding a voice in a form",
+  "body": "La Qatar Digital Library présente la déposition d’Isma’il bin Mubarak. Enlevé à Zanzibar à six ans à la fin du XIXᵉ siècle, il a vécu plus de trente ans en esclavage. Sa parole nous parvient par les questions et la transcription d’une administration britannique. Le repère au Qatar désigne ici une collection documentaire sur le Golfe. Il ne situe pas le lieu de captivité d’Isma’il.",
+  "bodyEn": "The Qatar Digital Library presents the statement of Isma’il bin Mubarak. Kidnapped in Zanzibar at six in the late nineteenth century, he spent over thirty years in slavery. His words reach us through questions and transcription by British officials. The Qatar marker identifies a documentary collection about the Gulf. It does not locate Isma’il’s captivity.",
+  "source": "Qatar Digital Library · Manumission Statements: Insights into the Lives of the Gulf’s Enslaved Population",
+  "url": "https://qdl.qa/en/manumission-statements-insights-lives-gulf%E2%80%99s-enslaved-population"
  }
 }
