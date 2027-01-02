@@ -103,6 +103,7 @@ export const AskAtlasFab = ({ contextCivId = null }) => {
               <div ref={endRef} />
             </div>
 
+            {messages.length>0&&<button type="button" disabled={loading} onClick={()=>{setMessages([]);setSessionId(null);setQuestion("")}} className="px-3 py-2 text-gold underline text-sm disabled:opacity-50">{lang==="fr"?"Effacer la discussion à l’écran et recommencer":"Clear this conversation on screen and start again"}</button>}
             <p className="px-3 pt-2 text-xs text-bone/90">{lang==="fr"?"Question transmise à un service d’IA externe. Évite toute donnée personnelle et vérifie les réponses avec les sources.":"Your question goes to an external AI service. Avoid personal data and check answers against sources."}</p>
 <div className="border-t border-[#2A2421] p-3 flex gap-2">
               <input

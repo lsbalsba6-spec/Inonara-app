@@ -1,3 +1,4 @@
+import {useTranslationPreference,mayTranslate} from "./translationPreference";
 import { useEffect, useState } from "react";
 import { useI18n } from "../i18n";
 import { api } from "./api";
@@ -38,6 +39,7 @@ const resolveLocalizedValue = (value, lang) => {
 };
 
 const fetchTranslation = async (text, target) => {
+  if(!mayTranslate())return text;
   const key = `${target}::${text}`;
   if (cache.has(key)) return cache.get(key);
   if (inflight.has(key)) return inflight.get(key);
@@ -63,6 +65,7 @@ const fetchTranslation = async (text, target) => {
  */
 export const useTranslated = (value) => {
   const { lang } = useI18n();
+  const enabled=useTranslationPreference();
   const resolved = resolveLocalizedValue(value, lang);
   const sourceText = resolved.text;
   const alreadyLocalized = resolved.localized;
@@ -74,7 +77,7 @@ export const useTranslated = (value) => {
       setOut("");
       return;
     }
-    if (alreadyLocalized) {
+    if (alreadyLocalized || !enabled) {
       setOut(sourceText);
       return;
     }
@@ -88,9 +91,9 @@ export const useTranslated = (value) => {
     return () => {
       alive = false;
     };
-  }, [sourceText, lang, alreadyLocalized]);
+  }, [sourceText, lang, alreadyLocalized, enabled]);
 
-  return out;
+  return enabled?out:sourceText;
 };
 
 export const Translated = ({ children, as: As = "span", ...rest }) => {
