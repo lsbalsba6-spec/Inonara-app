@@ -158,6 +158,27 @@ function normalizePlace(place = {}) {
   return { ...place, lon, lat, displayName: place.name || place.label || place.title || "" };
 }
 
+// Only show markers inside the current frame. Leave space for the text of neighbouring labels.
+function Gazetteer({places,hidden,focus,lang}){
+ const map=useMap();
+ const [,refresh]=useState(0);
+ useMapEvents({moveend:()=>refresh(n=>n+1)});
+ if(!Number.isFinite(map.getZoom()))return null;
+ const z=map.getZoom(),bounds=map.getBounds(),taken=[],pins=[];
+ for(const p of places){
+   const selected=p.id===focus?.id;
+   if(hidden[p.kind]||(!selected&&z<p.minZoom)||!bounds.contains([p.lat,p.lon]))continue;
+   const {x,y}=map.latLngToContainerPoint([p.lat,p.lon]);
+   if(!selected&&taken.some(([a,b])=>Math.abs(x-a)<132&&Math.abs(y-b)<48))continue;
+   taken.push([x,y]);
+   const color=p.kind==="river"?"#77dfff":p.kind==="region"?"#ffce76":"#fff2d8";
+   pins.push(<CircleMarker key={p.id} center={[p.lat,p.lon]} radius={selected?6:3.5} pathOptions={{color:"#132b26",weight:1.3,fillColor:color,fillOpacity:1}}>
+     <Tooltip permanent direction="top" offset={[0,-4]}>{localizedValue(p.displayName,lang)}</Tooltip>
+   </CircleMarker>);
+   if(pins.length===24)break;
+ }
+ return <>{pins}</>;
+}
 function PlaceMarker({ permanent, detailZoom, label, href, ...props }) {
   const map = useMap();
   const [zoom, setZoom] = useState(map.getZoom());
@@ -200,12 +221,23 @@ function CountryScene({
   const focusCenter=meta?.center || (outline?geoCentroid(outline).reverse():[0,0]);
   const mapPlaces = gabon ? [...new Map([...GABON_PLACES, ...(COUNTRY_PLACES.GA || []), ...places].map((place,index)=>[place.id || index,place])).values()] : places;
   const normalizedPlaces = mapPlaces.map(normalizePlace).filter((place) => Number.isFinite(place.lon) && Number.isFinite(place.lat));
+  const [index,setIndex]=useState(null);
+  const [attempt,retry]=useState(0);
+  useEffect(()=>{
+    if(!pilot)return;
+    let active=true;
+    import("../data/mapIndex.json").then(m=>{if(active)setIndex(m.default[iso2]||[])}).catch(()=>{if(active)setIndex(false)});
+    return ()=>{active=false};
+  },[pilot,iso2,attempt]);
+  const additional=(index||[]).filter(([kind,n])=>!normalizedPlaces.some(p=>(kind===p.kind||(kind==="city"&&p.kind==="capital"))&&fold(localizedValue(p.displayName,lang))===fold(n)))
+    .map(([kind,n,lat,lon,minZoom])=>({id:"ne-"+kind+n,name:n,displayName:n,kind,lat,lon,minZoom}));
+  const catalog=[...normalizedPlaces,...additional];
   const provinces = gabon ? Object.entries(GABON_PROVINCES).map(([id,name])=>({name,place:normalizedPlaces.find(p=>p.id===id)})).filter(p=>p.place) : [];
-  const searchResults = pilot && query.trim() ? normalizedPlaces.filter(p=>fold(localizedValue(p.displayName,lang)+" "+(gabon&&GABON_PROVINCES[p.id]||"")).includes(fold(query))).slice(0,8) : [];
+  const searchResults = pilot && query.trim() ? catalog.filter(p=>fold(localizedValue(p.displayName,lang)+" "+(gabon&&GABON_PROVINCES[p.id]||"")).includes(fold(query.trim()))).sort((a,b)=>Number(fold(localizedValue(b.displayName,lang))===fold(query.trim()))-Number(fold(localizedValue(a.displayName,lang))===fold(query.trim()))).slice(0,8) : [];
   const reset = () => {setFocus({reset:true});setQuery("");setProvinceChoice("");};
   const go = place => {
     setHidden(h=>({...h,[place.kind||"city"]:false}));
-    setFocus({lat:place.lat,lon:place.lon});
+    setFocus({lat:place.lat,lon:place.lon,id:place.id,kind:place.kind,name:localizedValue(place.displayName,lang)});
     setQuery("");
   };
 
@@ -238,6 +270,7 @@ function CountryScene({
         </ZoomAwareLabel>
       )}
 
+      {pilot&&additional.length>0&&<Gazetteer places={additional.slice().sort((a,b)=>Number(b.id===focus?.id)-Number(a.id===focus?.id)||a.minZoom-b.minZoom)} focus={focus} lang={lang} hidden={hidden}/>}
       {normalizedPlaces.filter(p=>!hidden[p.kind||"city"]).map((place, index) => {
         const styles = pilot && cinematic ? CINEMATIC_KIND_STYLE : KIND_STYLE;
         const style = styles[place.kind] || styles.city;
@@ -264,10 +297,12 @@ function CountryScene({
     </InonaraLeafletMap>;
   return (<div>
     {pilot && <div className="space-y-2 mb-3">
-      {normalizedPlaces.length>0&&<input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder={lang==="fr"?"Rechercher un lieu ou une province…":"Find a place or province…"} aria-label={lang==="fr"?"Rechercher un lieu ou une province":"Find a place or province"} className="w-full bg-ebony border border-gold/30 rounded-lg text-bone px-3 py-2 text-sm" />}
+      {catalog.length>0&&<input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder={lang==="fr"?"Rechercher un lieu ou une province…":"Find a place or province…"} aria-label={lang==="fr"?"Rechercher un lieu ou une province":"Find a place or province"} className="w-full bg-ebony border border-gold/30 rounded-lg text-bone px-3 py-2 text-sm" />}
       {query.trim() && <div className="border border-bone/15 rounded-lg max-h-44 overflow-auto">
-        {searchResults.length ? searchResults.map((place,index)=><button type="button" key={place.id||index} onClick={()=>go(place)} className="block text-left w-full px-3 py-2 text-sm text-bone hover:bg-gold/10">{localizedValue(place.displayName,lang)}{gabon&&GABON_PROVINCES[place.id]?" · "+GABON_PROVINCES[place.id]:""}</button>) : <p className="p-3 text-xs text-bone/60">{lang==="fr"?"Aucun repère indexé. Les autres localités restent accessibles en zoomant.":"No indexed location. Other localities can still be explored by zooming."}</p>}
+        {searchResults.length ? searchResults.map((place,index)=><button type="button" key={place.id||index} onClick={()=>go(place)} className="block text-left w-full px-3 py-2 text-sm text-bone hover:bg-gold/10">{localizedValue(place.displayName,lang)}{" · "}{layers[place.kind||"city"]?.[lang==="fr"?0:1]}{gabon&&GABON_PROVINCES[place.id]?" · "+GABON_PROVINCES[place.id]:""}</button>) : <p className="p-3 text-xs text-bone/60">{lang==="fr"?"Aucun repère indexé. Les autres localités restent accessibles en zoomant.":"No indexed location. Other localities can still be explored by zooming."}</p>}
       </div>}
+      {focus?.name&&<p role="status" className="text-sm text-gold">{focus.name} · {layers[focus.kind||"city"]?.[lang==="fr"?0:1]}</p>}
+      {index===false&&<button type="button" className="underline" onClick={()=>{setIndex(null);retry(n=>n+1)}}>{lang==="fr"?"Recharger les repères":"Reload map labels"}</button>}
       {gabon&&<select value={provinceChoice} onChange={e=>{setProvinceChoice(e.target.value);const item=provinces.find(p=>p.name===e.target.value);if(item)go(item.place);}} className="w-full bg-ebony border border-gold/30 rounded-lg text-bone px-3 py-2 text-sm" aria-label={lang==="fr"?"Explorer les provinces":"Explore provinces"}>
         <option value="">{lang==="fr"?"Les 9 provinces · choisir un chef-lieu":"9 provinces · choose a provincial seat"}</option>
         {provinces.map(({name,place})=><option key={name} value={name}>{name} — {localizedValue(place.displayName,lang)}</option>)}
@@ -277,12 +312,18 @@ function CountryScene({
         <button type="button" aria-pressed={cinematic} onClick={()=>setCinematic(v=>!v)} className="rounded-full border border-gold/30 px-3 py-1.5 text-xs text-gold">{cinematic ? (lang==="fr"?"Carte claire":"Light map") : (lang==="fr"?"Ambiance INONARA":"INONARA style")}</button>
       </div>
     </div>}
-    <div><div className="flex flex-wrap gap-2 mb-3">{[...(outline?["borders"]:[]),...new Set(normalizedPlaces.map(p=>p.kind||"city"))].map(k=><button key={k} aria-pressed={!hidden[k]} onClick={()=>setHidden(h=>({...h,[k]:!h[k]}))} className={"rounded-full border px-3 py-1.5 text-xs "+(hidden[k]?"border-bone/10 text-bone/40":"border-gold/30 text-gold")}>{k==="borders"?(lang==="fr"?"Frontière":"Boundary"):(layers[k]?.[lang==="fr"?0:1]||k)}</button>)}</div>
+    <div><div className="flex flex-wrap gap-2 mb-3">{[...(outline?["borders"]:[]),...new Set(catalog.map(p=>p.kind||"city"))].map(k=><button key={k} aria-pressed={!hidden[k]} onClick={()=>setHidden(h=>({...h,[k]:!h[k]}))} className={"rounded-full border px-3 py-1.5 text-xs "+(hidden[k]?"border-bone/10 text-bone/40":"border-gold/30 text-gold")}>{k==="borders"?(lang==="fr"?"Frontière":"Boundary"):(layers[k]?.[lang==="fr"?0:1]||k)}</button>)}</div>
     </div>{pilot ? <GlobeJourney key={iso2} center={focusCenter} name={countryName} scale={Math.max(2,Math.min(20,105/Math.max(1,meta.bounds[1][0]-meta.bounds[0][0])))} outline={outline} onReplay={reset}>
-      {terrain&&<TerrainView places={normalizedPlaces.filter(p=>!hidden[p.kind||"city"]).map(p=>({...p,label:localizedValue(p.displayName,lang)}))} view={view} center={focusCenter} focus={focus} bounds={meta.bounds} fr={lang==="fr"} name={countryName} />}{detailedMap}
+      {terrain&&<TerrainView places={catalog.filter(p=>!hidden[p.kind||"city"]).map(p=>({...p,label:localizedValue(p.displayName,lang)}))} view={view} center={focusCenter} focus={focus} bounds={meta.bounds} fr={lang==="fr"} name={countryName} />}{detailedMap}
     </GlobeJourney> : detailedMap}
     {pilot&&<button type="button" aria-pressed={terrain} className="my-3 border border-gold/50 text-gold rounded-full px-4 py-2" onClick={()=>{updateView(null);setTerrain(!terrain)}}>{terrain?(lang==="fr"?"Fermer le relief":"Close terrain"):(lang==="fr"?"Explorer le relief 3D":"Explore 3D terrain")}</button>}
     {meta.windowOnly&&<p className="text-xs text-bone/80">{lang==="fr"?"Cadrage indicatif, certaines îles ou dépendances peuvent se trouver hors champ.":"Indicative view. Some islands or dependencies may lie outside this frame."} {iso2==="UM"?"Midway":iso2==="BQ"?"Bonaire":""}</p>}
+    {pilot&&index&&<details className="text-xs text-bone/80 my-3">
+      <summary className="cursor-pointer py-2">{lang==="fr"?"Repères de la carte":"Map index"} · {catalog.length}</summary>
+      <p>{lang==="fr"?"Les points indiquent des localités, des positions approximatives de noms de régions et des tronçons de cours d’eau. Les découpages peuvent avoir changé. Les points ne définissent ni une frontière ni la source d’un fleuve.":"Points mark settlements, approximate regional label positions and sections of waterways. Divisions may have changed. Points do not define borders or river sources."}</p>
+      <p className="my-2"><a className="underline" href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/">Natural Earth 1:10m</a> · <a className="underline" href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/">Hydrographie / Hydrography</a> · <a className="underline" href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" className="underline">CC BY 4.0</a>)</p>
+      <div className="max-h-48 overflow-y-auto grid grid-cols-2 gap-1">{catalog.slice().sort((a,b)=>localizedValue(a.displayName,lang).localeCompare(localizedValue(b.displayName,lang),lang)).map((p,i)=><button type="button" key={i} onClick={()=>go(p)} className="p-2 text-left hover:bg-gold/10">{localizedValue(p.displayName,lang)} · {layers[p.kind||"city"]?.[lang==="fr"?0:1]}</button>)}</div>
+    </details>}
     {gabon && <p className="mt-2 text-xs text-bone/55">{lang==="fr"?"Neuf chefs-lieux repérés. Les contours administratifs, cours d’eau, villages et quartiers dépendent des données du fond cartographique.":"Nine provincial seats indexed. Administrative boundaries, rivers, villages and neighborhoods depend on the basemap data."} <a href="https://interieur.gouv.ga/decoupage-administratif/" className="underline text-gold" target="_blank" rel="noreferrer">{lang==="fr"?"Source administrative":"Administrative source"}</a></p>}
     <p className="text-xs text-bone/50 mt-2">{lang==="fr"?"Le fond OpenStreetMap affiche progressivement régions, villes, routes, cours d’eau et localités. Les couches thématiques correspondent aux repères documentés disponibles.":"OpenStreetMap progressively displays regions, cities, routes, watercourses and localities. Thematic layers show available documented reference points."}</p></div>
   );
