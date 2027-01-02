@@ -1,6 +1,6 @@
 import stories from "../data/archiveStories.json";
 import CultureVisual from "./CultureVisual";
-const archiveImages={ML:"ml-0",SD:"sd-1",TZ:"kilwa",BW:"bwRock",GH:"bonwire",ZW:"zwTower",TG:"takienta",BJ:"abomey",US:"great",BR:"capoeira"};
+const archiveImages={BI:"BI0",LY:"LY1",NA:"NA0",ER:"ER0",LR:"LR0",GW:"GW0",ML:"ml-0",SD:"sd-1",TZ:"kilwa",BW:"bwRock",GH:"bonwire",ZW:"zwTower",TG:"takienta",BJ:"abomey",US:"great",BR:"capoeira"};
 import {Translated} from "../lib/useTranslated";
 import React,{useState} from "react";
 import workshop from "../data/atlasWorkshop.json";

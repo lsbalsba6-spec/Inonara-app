@@ -1,3 +1,4 @@
+import {collectionPhoto} from "../data/collectionPhoto";
 import {dialogues} from "../data/dialogues";
 import {placePhoto} from "../data/placePhotos";
 import { useState, useEffect } from "react";
@@ -117,7 +118,7 @@ export default function EditorialDossier({dossierId,narrativeCover=false,hideHea
  const introPhoto=localPhoto(dossierId,archiveImages[dossierId])||((dossierId==="out-of-africa")?MUSEUM_PHOTOS.origin:null);
  const move=(index)=>{setChapter(index);if(mode==="continuous")document.getElementById("dossier-"+dossierId+"-"+index)?.scrollIntoView({block:"start",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});};
  const photoFor=(c,i)=>{
-   const image=placePhoto(d.points?.[i]?.id,fr);
+   const image=(!["AO","CM"].includes(dossierId)&&collectionPhoto(dossierId+i,fr))||placePhoto(d.points?.[i]?.id,fr);
    if(image)return image;
    const id=c.photo||CHAPTER_PHOTOS[dossierId]?.[i];
    return narrativeCover&&c.photo===narrativeCover?null:localPhoto(id,MUSEUM_PHOTOS[id]);

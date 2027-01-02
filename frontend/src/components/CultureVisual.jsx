@@ -1,3 +1,5 @@
+import {collectionPhoto} from "../data/collectionPhoto";
+import ArchiveFigure from "./ArchiveFigure";
 import {placePhoto} from "../data/placePhotos";
 import {useState} from "react";
 import {geoEquirectangular,geoPath,geoGraticule10} from "d3-geo";
@@ -15,6 +17,8 @@ export function MapKey(){
 export default function CultureVisual({item,lang}){
  const [failed,fail]=useState(false),[zoom,toggle]=useState(false);
  const fr=lang==="fr",photo=MUSEUM_PHOTOS[item.photo]||placePhoto(item.photo,fr);
+ const exhibit=collectionPhoto(item.photo,fr);
+ if(exhibit)return <div className="px-3"><ArchiveFigure compact photo={exhibit}/></div>;
  if(photo&&!failed)return <figure className="relative"><img className="aspect-[2/1] w-full object-cover" alt={photo.caption} src={photo.src} loading="lazy" decoding="async" onError={()=>fail(true)}/>
  <figcaption className="bg-black/80 text-bone text-xs px-3 py-2">{photo.caption} · <a className="underline" href={photo.page} target="_blank" rel="noreferrer">{photo.credit}</a> · <a className="underline" href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.license}</a></figcaption></figure>;
  if(!Number.isFinite(item.x)||!Number.isFinite(item.y))return <p className="p-4 bg-[#102322] text-gold">{item.region[lang]} · {fr?"Document écrit":"Written record"}</p>;

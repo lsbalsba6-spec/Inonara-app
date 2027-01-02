@@ -1,3 +1,4 @@
+import images from "./collectionImages.json";
 import {DOSSIERS} from "./editorialDossiers";
 import {placePhoto} from "./placePhotos";
 import {countryDirectory} from "./countryIndex";
@@ -15,7 +16,7 @@ export const countryExhibits=countryDirectory.flatMap(({iso2,name})=>{
  return d.chapters.flatMap((chapter,i)=>{
   const place=d.points?.[i];
   const id=place?.id;
-  const photo=photos[iso2]?.[i]||(placePhoto(id,true)?id:null);
+  const photo=images[iso2+i]?iso2+i:photos[iso2]?.[i]||(placePhoto(id,true)?id:null);
   if(!photo&&!place&&i!==0&&!d.points)return [];
   const [reference,url]=chapter.sources[0];
   return [{id:"collection-"+iso2+i,country:iso2,original:chapter.title,category:"heritage",
