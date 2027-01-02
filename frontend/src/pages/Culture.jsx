@@ -27,6 +27,7 @@ const Culture = () => {
   const [catalog, setItems] = useState(catalogue);
   const items=useMemo(()=>[...countryExhibits,...catalog],[catalog]);
   const [limit,setLimit]=useState(18);
+  const imagesOnly=searchParams.get("images")==="1";
   const [cat, setCat] = useState("all");
   const [searchParams,setParams] = useSearchParams();
   const [query, setQuery] = useState(() => searchParams.get("q") || "");
@@ -37,11 +38,12 @@ const Culture = () => {
     const needle = searchableText(query).trim();
     const base = cat === "all" ? items : items.filter((i) => i.category === cat);
     return sortAlphabetically(base.filter((i) => {
+      if(imagesOnly&&!i.photo&&!i.image_url)return false;
       if(i.original)return cultureMatches(i,needle);
       const haystack = searchableText(i.title, i.blurb, i.region, i.category);
       return !needle || haystack.includes(needle);
     }), "title", lang);
-  }, [items, cat, query, lang]);
+  }, [items, cat, query, lang, imagesOnly]);
 
   const regions = useMemo(() => {
     const unique = new Set(items.map((i) => searchableText(i.region)).filter(Boolean));
@@ -85,6 +87,7 @@ const Culture = () => {
 
       <section id="catalogue" className="scroll-mt-28 mt-10 rounded-2xl border border-bone/10 bg-bone/[0.02] p-5">
         <h2 className="font-serif text-3xl text-bone">{lang==="fr"?"Catalogue culturel":"Culture catalogue"}</h2>
+        <label className="inline-flex items-center gap-3 text-gold py-4 cursor-pointer"><input type="checkbox" className="w-5 h-5" checked={imagesOnly} onChange={e=>{const next=new URLSearchParams(searchParams);if(e.target.checked)next.set("images","1");else next.delete("images");setLimit(18);setParams(next,{replace:true})}}/>{lang==="fr"?"Uniquement les notices illustrées":"Illustrated records only"} · {illustrated}</label>
         <div className="flex flex-wrap gap-2 mt-4" data-testid="culture-filters">
           {categories.map((c) => (
             <button

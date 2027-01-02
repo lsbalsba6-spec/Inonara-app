@@ -1,10 +1,10 @@
 import stories from "../data/archiveStories.json";
 import CultureVisual from "./CultureVisual";
 const archiveImages={BI:"BI0",LY:"LY1",NA:"NA0",ER:"ER0",LR:"LR0",GW:"GW0",ML:"ml-0",SD:"sd-1",TZ:"kilwa",BW:"bwRock",GH:"bonwire",ZW:"zwTower",TG:"takienta",BJ:"abomey",US:"great",BR:"capoeira"};
-import {Translated} from "../lib/useTranslated";
+import workshopEn from "../data/workshopEnglish.json";
 import React,{useState} from "react";
 import workshop from "../data/atlasWorkshop.json";
-const {lang,topics,answers}=workshop;
+const {lang}=workshop;
 
 const labelsFr={stories:"Récits",so:"Archives musicales",la:"Langues",work:"Atelier APiCS",wals:"Comparaisons WALS",un:"Migrations",as:"Refuge"};
 const notesFr={
@@ -31,6 +31,7 @@ function entry(type,r,code,name,fr){
  if(type==="so")return [b,[c,g,d,e,f&&(fr?"Collecte · ":"Collected · ")+f,h,i].filter(Boolean).join(" · "),"Global Jukebox · "+a,gj];
  if(type==="la")return [b,[d&&(fr?"Famille · ":"Family · ")+d,"ISO 639-3 · "+c,(fr?"Territoires indexés · ":"Indexed territories · ")+e.map(name).join(", ")].filter(Boolean).join(" — "),"Glottolog · "+a,"https://glottolog.org/resource/languoid/id/"+a];
  if(type==="work"){
+   const {topics,answers}=fr?workshop:workshopEn;
    const [title,question]=topics[b];
    const words=answers[b]||answers[b>=112?112:79];
    return [lang[a][0]+" · "+title,question,lang[a][1]+" · APiCS "+a+"-"+b,"https://apics-online.info/valuesets/"+a+"-"+b,c.map(v=>words[v]).join(" · ")];
@@ -81,16 +82,16 @@ export default function CountryArchive({data,code,name,term,fr}){
  const fmt=n=>n.toLocaleString(fr?"fr-FR":"en-GB");
  return <div>
  {!country.stories&&record&&first&&<aside className="rounded-xl border border-gold/40 p-4 my-4"><h3 className="font-serif text-2xl">{fr?"Lire une trajectoire statistique":"Read a statistical series"}</h3><select className="max-w-full my-3 p-2 bg-ebony text-bone" value={Math.min(selected,samples.length-1)} aria-label={fr?"Série":"Series"} onChange={e=>setSelected(Number(e.target.value))}>{samples.map((row,i)=><option key={i} value={i}>{row[0]}</option>)}</select><p>{matches.un?.length?(fr?"Migrants internationaux":"International migrants"):(fr?"Réfugiés et situations assimilées":"Refugees and people in refugee-like situations")}</p><p className="text-gold text-xl">{first[0]} · {fmt(first[1])}{last[0]!==first[0]&&<> → {last[0]} · {fmt(last[1])}</>}</p><p className="my-3">{fr?"Ces effectifs reflètent les observations disponibles. La différence entre deux dates ne mesure pas les arrivées. Les descendants nés sur place ne peuvent pas être dénombrés à partir de cette seule série.":"These are available observations. The difference between two dates does not measure arrivals. This series alone cannot identify locally born descendants."}</p><Source url={record[3]}>{record[2]}</Source></aside>}
- {!fr&&(active==="work")&&<p className="my-3 text-sm">Automatic translations where available. Search original French titles and terms.</p>}<div className="flex flex-wrap gap-2 my-5">{categories.map(t=><button type="button" className={"rounded-full border border-gold/40 px-4 py-3 "+(t===active?"bg-gold text-black":"text-bone hover:bg-gold/10")} key={t} aria-pressed={t===active} onClick={()=>{setActive(t);setLimit(6)}}>{labels[t]} · {matches[t].length}</button>)}</div>
+ <div className="flex flex-wrap gap-2 my-5">{categories.map(t=><button type="button" className={"rounded-full border border-gold/40 px-4 py-3 "+(t===active?"bg-gold text-black":"text-bone hover:bg-gold/10")} key={t} aria-pressed={t===active} onClick={()=>{setActive(t);setLimit(6)}}>{labels[t]} · {matches[t].length}</button>)}</div>
  <h3 aria-live="polite" className="font-serif text-3xl">{name(code)} · {labels[active]} ({rows.length})</h3>
  <p className="mt-3 mb-5 text-bone/80">{notes[active]}</p>
  {!rows.length&&<p>{fr?"Aucun résultat dans cette rubrique. Essayez un autre terme ou une autre rubrique.":"No matches here. Try another term or category."}</p>}
  <div className={"grid gap-4 "+(active==="stories"?"":"md:grid-cols-2")}>
  {rows.slice(0,limit).map(([title,body,label,url,answer,pairs,otherTitle,otherBody],idx)=><article key={active+idx} className="min-w-0 p-5 rounded-xl border border-gold/20 bg-black/20" style={{overflowWrap:"anywhere"}}>
  {active==="stories"&&archiveImages[code]&&<div className="mb-4 max-w-xl overflow-hidden rounded-lg"><CultureVisual item={{photo:archiveImages[code],region:{fr:name(code),en:name(code)}}} lang={fr?"fr":"en"}/></div>}
- <h4 className="text-2xl font-serif">{(active==="work")?<Translated>{title}</Translated>:title}</h4>
- {pairs?<dl className="my-4 grid grid-cols-2 gap-2">{pairs.map(([year,n])=><div key={year} className="p-2 rounded bg-white/5"><dt className="text-gold">{year}</dt><dd>{n.toLocaleString(fr?"fr-FR":"en-GB")}</dd><div aria-hidden="true" className="mt-1 h-1 bg-gold" style={{width:100*n/Math.max(...pairs.map(p=>p[1]))+"%"}}/></div>)}</dl>:<p className="leading-7 my-3">{(active==="work")?<Translated>{body}</Translated>:body}</p>}
- {answer&&<details className="my-3"><summary className="text-gold cursor-pointer py-2">{fr?"Découvrir la réponse":"Reveal answer"}</summary><p><Translated>{answer}</Translated></p></details>}
+ <h4 className="text-2xl font-serif">{title}</h4>
+ {pairs?<dl className="my-4 grid grid-cols-2 gap-2">{pairs.map(([year,n])=><div key={year} className="p-2 rounded bg-white/5"><dt className="text-gold">{year}</dt><dd>{n.toLocaleString(fr?"fr-FR":"en-GB")}</dd><div aria-hidden="true" className="mt-1 h-1 bg-gold" style={{width:100*n/Math.max(...pairs.map(p=>p[1]))+"%"}}/></div>)}</dl>:<p className="leading-7 my-3">{body}</p>}
+ {answer&&<details className="my-3"><summary className="text-gold cursor-pointer py-2">{fr?"Découvrir la réponse":"Reveal answer"}</summary><p>{answer}</p></details>}
  {otherTitle&&<details className="my-4"><summary className="text-gold cursor-pointer">{fr?"Lire en anglais":"Read the French original"}</summary><div className="mt-3 leading-relaxed" lang={fr?"en":"fr"}><strong>{otherTitle}</strong><p>{otherBody}</p></div></details>}
  <Source url={url}>{label}</Source></article>)}
  </div>

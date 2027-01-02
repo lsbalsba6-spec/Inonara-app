@@ -20,8 +20,9 @@ export default function ArchiveFigure({photo,compact=false}){
    if(e.key==="+")setZoom(z=>Math.min(4,z+.5));
    if(e.key==="-")setZoom(z=>Math.max(1,z-.5));
  };
- const credit=<>{caption} · <a className="text-gold underline" href={photo.page} target="_blank" rel="noreferrer">{fr?"Notice originale":"Original record"}</a> · <a className="underline" href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.license}</a>{photo.prompt&&(fr?" · Copie redimensionnée":" · Resized copy")}</>;
+ const credit=<>{caption} · <a className="text-gold underline" href={photo.page} target="_blank" rel="noreferrer">{fr?"Notice originale":"Original record"}</a> · <a className="underline" href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.license}</a>{(photo.prompt||photo.resized)&&(fr?" · Copie redimensionnée":" · Resized copy")}</>;
  return <figure className="rounded-xl overflow-hidden border border-bone/10 bg-[#17130f] my-5" data-testid="archive-figure">
+  {failed&&<p role="status" className="p-4 text-gold">{fr?"Image indisponible. La notice originale reste accessible ci-dessous.":"Image unavailable. See the original record below."}</p>}
   {!failed&&<button type="button" className="relative block w-full bg-[#100e0c]" aria-label={(fr?"Examiner — ":"Examine — ")+photo.caption}
    onClick={()=>{photo.prompt?detail():reset();dialog.current?.showModal()}}>
    <span className="relative inline-block max-w-full align-middle">
