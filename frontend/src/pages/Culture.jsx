@@ -57,7 +57,7 @@ const Culture = () => {
       <p className="text-bone/70 max-w-2xl mt-6 font-light">{t("page.culture.lead")}</p>
       <div className="mt-6 text-bone"><label>{lang==="fr"?"Rechercher dans le catalogue et les archives du pays sélectionné":"Search the catalogue and selected country archives"}<input value={query} onChange={(event) => {const q=event.target.value;setLimit(18);setQuery(q);const next=new URLSearchParams(searchParams);next.delete("archive");if(q)next.set("q",q);else next.delete("q");setParams(next,{replace:true})}} placeholder={t("culture.search.placeholder")} aria-label={t("culture.search.placeholder")} type="search" className="mt-2 w-full rounded-xl border border-bone/15 bg-ebony px-4 py-3 text-sm text-bone outline-none placeholder:text-bone/35 focus:border-gold/50" /></label>
         <a className="inline-block underline text-gold mt-4" href="#catalogue">{lang==="fr"?"Voir le catalogue":"View catalogue"} ({filtered.length}) ↓</a></div>
-      <ArchivePanel/>
+      <div id="country-archives" className="scroll-mt-28"><ArchivePanel/></div>
       <MapKey/>
       <Study collection="culture" query={query}/>
       <EditorialCollection module="culture" query={query}/>
@@ -126,7 +126,7 @@ const Culture = () => {
             </div>
           );
         })}
-        {items.length>0&&filtered.length === 0 && <p className="text-bone/50">{t("culture.empty")}</p>}
+        {items.length>0&&filtered.length === 0 && <p className="text-bone/50">{lang==="fr"?"Aucun résultat dans le catalogue. Les archives du pays ont leurs propres résultats.":"No catalogue matches. Country archives have separate results."} <a className="underline text-gold" href="#country-archives">{lang==="fr"?"Voir les archives":"View archives"} ↑</a></p>}
       </div>
       {limit<filtered.length&&<button type="button" className="my-6 rounded-full border border-gold p-3 text-gold" onClick={()=>setLimit(n=>n+18)}>{lang==="fr"?"Afficher la suite":"Show more"} · {filtered.length-limit}</button>}
     </div>

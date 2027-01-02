@@ -65,7 +65,7 @@ const ComparisonBody = ({ civ, t, lang }) => {
 const Column = ({ selected,civs, civ, onChange, side, t, lang }) => (
   <div className="flex-1 min-w-0" data-testid={`compare-column-${side}`}>
     <select
-      value={selected}
+      disabled={!civs.length} value={selected}
       onChange={(e) => onChange(e.target.value)}
       className="w-full bg-[#12100E] border border-[#2A2421] text-bone px-4 py-3 text-sm uppercase tracking-[0.15em] focus:border-gold/60 outline-none"
       aria-label={t("compare.selectCiv")+" "+side} data-testid={`compare-select-${side}`}
@@ -118,7 +118,15 @@ const Compare = () => {
   const leftId=safe("left","mali"),rightId=safe("right","songhai");
   const choose=key=>value=>{const next=new URLSearchParams(params);next.set(key,value);change(next)};
   const left=useCivilization(leftId),right=useCivilization(rightId);
-  useEffect(() => { fetchCivilizations().then(setCivs).catch(reportUnavailable); }, []);
+  const [phase,phaseChange]=useState("loading");
+  useEffect(() => {
+    let active=true;
+    fetchCivilizations().then(data=>{
+      if(active){setCivs(data);phaseChange("ready")}
+    }).catch(()=>{if(active){phaseChange("failed");reportUnavailable()}});
+    return ()=>{active=false};
+  }, []);
+  const progress=phase==="loading"?(lang==="fr"?"Chargement des civilisations…":"Loading civilizations…"):(lang==="fr"?"Liste indisponible":"List unavailable");
   return (
     <div className="pt-32 pb-24 max-w-[1600px] mx-auto px-6 md:px-10" data-testid="compare-page">
       <p className="overline">{t("page.compare.overline")}</p>
@@ -128,8 +136,8 @@ const Compare = () => {
       <section className="mt-10 grid gap-4 md:grid-cols-3">
         <div className="rounded-xl border border-gold/20 bg-gold/[0.05] p-5">
           <p className="overline text-gold">{t("compare.corpus.label")}</p>
-          <p className="mt-2 font-serif text-3xl text-bone">{civs.length}</p>
-          <p className="mt-1 text-xs text-bone/50">{t("compare.corpus.copy")}</p>
+          <p className="mt-2 font-serif text-3xl text-bone">{phase==="ready"?civs.length:<span className="text-base" role="status">{progress}</span>}</p>
+          <p className="mt-1 text-xs text-bone/50">{phase==="ready"?t("compare.corpus.copy"):""}</p>
         </div>
         <Link to="/timeline" className="rounded-xl border border-bone/10 bg-bone/[0.025] p-5 transition hover:border-gold/40">
           <p className="overline">{t("compare.time.label")}</p><p className="mt-2 font-serif text-xl text-bone">{t("compare.time.title")}</p>

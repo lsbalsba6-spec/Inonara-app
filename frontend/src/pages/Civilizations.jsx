@@ -55,7 +55,15 @@ const Civilizations = () => {
   const [query, setQuery] = useState(() => searchParams.get("q") || "");
   const connections = CONNECTION_COPY[lang] || CONNECTION_COPY.en;
 
-  useEffect(() => { fetchCivilizations().then(setCivs).catch(reportUnavailable); }, []);
+  const [phase,phaseChange]=useState("loading");
+  useEffect(() => {
+    let active=true;
+    fetchCivilizations().then(data=>{
+      if(active){setCivs(data);phaseChange("ready")}
+    }).catch(()=>{if(active){phaseChange("failed");reportUnavailable()}});
+    return ()=>{active=false};
+  }, []);
+  const progress=phase==="loading"?(lang==="fr"?"Chargement des civilisations…":"Loading civilizations…"):(lang==="fr"?"Liste indisponible":"List unavailable");
   useEffect(() => {
     const urlQuery = searchParams.get("q") || "";
     setQuery((current) => current === urlQuery ? current : urlQuery);
@@ -102,7 +110,7 @@ const Civilizations = () => {
       {civs.length>0&&<section className="mt-10 grid gap-4 md:grid-cols-3">
         <div className="rounded-xl border border-gold/20 bg-gold/[0.05] p-5">
           <p className="overline text-gold">{t("civilizations.corpus.label")}</p>
-          <p className="mt-2 font-serif text-3xl text-bone">{civs.length}</p>
+          <p className="mt-2 font-serif text-3xl text-bone">{phase==="ready"?civs.length:<span className="text-base" role="status">{progress}</span>}</p>
           <p className="mt-1 text-xs text-bone/50">{t("civilizations.corpus.copy")}</p>
         </div>
         <div className="rounded-xl border border-bone/10 bg-bone/[0.025] p-5">
@@ -137,7 +145,7 @@ const Civilizations = () => {
             ))}
           </div>
         </div>
-        <p className="mt-4 text-xs text-bone/45">{visible.length} {visible.length > 1 ? t("civilizations.results.many") : t("civilizations.results.one")}</p>
+        {phase==="ready"?<p className="mt-4 text-xs text-bone/45">{visible.length} {visible.length > 1 ? t("civilizations.results.many") : t("civilizations.results.one")}</p>:<p className="mt-4 text-bone" role="status">{progress}</p>}
       </section>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
@@ -159,7 +167,7 @@ const Civilizations = () => {
           </Link>
         ))}
       </div>
-      {!visible.length && (
+      {phase==="ready"&&!visible.length && (
         <div className="mt-8 rounded-xl border border-bone/10 p-6 text-bone/60">
           {t("civilizations.empty")}
         </div>
