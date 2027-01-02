@@ -27,9 +27,12 @@ const Culture = () => {
   const [catalog, setItems] = useState(catalogue);
   const items=useMemo(()=>[...countryExhibits,...catalog],[catalog]);
   const [limit,setLimit]=useState(18);
-  const imagesOnly=searchParams.get("images")==="1";
   const [cat, setCat] = useState("all");
   const [searchParams,setParams] = useSearchParams();
+  const imagesOnly=searchParams.get("images")==="1";
+  useEffect(()=>{
+    if(window.location.hash==="#catalogue")document.getElementById("catalogue")?.scrollIntoView();
+  },[]);
   const [query, setQuery] = useState(() => searchParams.get("q") || "");
   useEffect(() => { fetchCulture().then(setItems).catch(reportUnavailable); }, []);
   useEffect(() => { setQuery(searchParams.get("q") || ""); }, [searchParams]);
