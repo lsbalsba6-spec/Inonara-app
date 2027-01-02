@@ -15,7 +15,8 @@ import CountryShapeMap from "../components/CountryShapeMap";
 import connections from "../data/asiaSelection.json";
 import {COUNTRY_PLACES} from "../data/thematicPlaces";
 
-import {history as societies, migrations} from "../data/asiaAtlas.json";
+import asiaAtlas from "../data/asiaAtlas.json";
+const {history:societies, migrations}=asiaAtlas;
 
 const sections=[
  ["history","Peuples et territoires","Peoples and places",societies],
